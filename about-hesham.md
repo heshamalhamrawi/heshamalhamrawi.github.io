@@ -13,7 +13,7 @@ Hesham Alghamrawi, MBA is an Egyptian Learning & Development (L&D) leader, Senio
 ## Key Verified Metrics
 - 12+ years in training, L&D, and people development (2012–present)
 - 5,000+ trainees across Egypt and the Gulf
-- 15+ organizations served (including Raya Holding, Raya Trade, Raya CX, Impact Investment Holding, SEDCO Holding, Talaat Moustafa Group, Cartona, Financial Regulatory Authority, Ministry of Youth & Sports, The British University in Egypt, ESLSCA University, Basamh Trading Company, Ithra United Business Services, Al-Mansour Automotive, Universal Group, Enactus Egypt, Helm Academy, Tamkein)
+- 20+ organizations served (including Baheya Hospital, Orion Digital Solutions, Raya Holding, Raya Trade, Raya CX, Impact Investment Holding, SEDCO Holding, Talaat Moustafa Group, Cartona, Financial Regulatory Authority, Ministry of Youth & Sports, The British University in Egypt, ESLSCA University, Basamh Trading Company, Ithra United Business Services, Al-Mansour Automotive, Universal Group, Enactus Egypt, Helm Academy, Tamkein)
 - 12 cohorts delivered in the nationwide Retail Sales Consultant Program 2026 at Raya Trade
 - ~60 trainers certified as Lead Trainer for the Financial Regulatory Authority (FRA) & Ministry of Youth & Sports Financial Awareness Trainer Program
 - 30% faster onboarding achieved through structured learning design

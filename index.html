@@ -525,6 +525,27 @@ em.g{font-style:italic;background:var(--gold-grad);-webkit-background-clip:text;
 .res-actions{display:flex;flex-wrap:wrap;gap:10px}
 @media (max-width: 520px){.res-top{grid-template-columns:1fr;justify-items:start}.bar{grid-template-columns:1fr 1.3fr 36px}}
 
+
+/* case study */
+.cs-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(36px, 6vw, 80px);align-items:start}
+.cs-copy{display:grid;gap:22px;min-width:0}
+.cs-copy h2{font-size:var(--s-h2)}
+.cs-lead{color:var(--muted);font-size:1.06rem;max-width:62ch}
+.cs-steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.cs-steps li{display:grid;grid-template-columns:120px 1fr;gap:6px 24px;padding-block:18px;border-bottom:1px solid var(--line)}
+.cs-steps b{color:var(--gold-text);font-weight:500;font-size:.95rem}
+.cs-steps p{color:var(--muted);font-size:.95rem;line-height:1.7}
+.cs-card{position:sticky;top:120px;background:var(--surface);border:1px solid var(--line-strong);padding:clamp(24px, 3vw, 34px);display:grid;gap:22px;min-width:0}
+.cs-big b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(3.4rem, 6vw, 4.6rem);line-height:1;font-weight:600;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent;direction:ltr;unicode-bidi:isolate}
+[dir="rtl"] .cs-big b{text-align:right}
+.cs-big b i{font-style:normal}
+.cs-big span{color:var(--muted);font-size:.95rem}
+.cs-parts{display:flex;flex-wrap:wrap;gap:8px}
+.cs-parts span{font-size:.85rem;padding:.4em .9em;border:1px solid var(--line-strong);border-radius:var(--r);color:var(--fg)}
+.cs-note{font-size:.84rem;color:var(--faint);border-top:1px solid var(--line);padding-top:16px}
+@media (max-width: 900px){.cs-grid{grid-template-columns:1fr}.cs-card{position:static}}
+@media (max-width: 520px){.cs-steps li{grid-template-columns:1fr}}
+
 /* feature */
 .feature{background:var(--bg-2);border-block:1px solid var(--line)}
 .feature-grid{display:grid;grid-template-columns:minmax(0, 1.55fr) minmax(0, 1fr);gap:clamp(28px, 4vw, 48px);align-items:start}
@@ -805,6 +826,22 @@ footer .brand b{font-size:1.05rem;color:var(--fg)}
   </div>
 </section>
 
+<section id="case">
+  <div class="wrap cs-grid">
+    <div class="cs-copy">
+      <span class="label" data-t="cs.label">دراسة حالة</span>
+      <h2 data-t="cs.h">منصة تعلّم ذكية لأكثر من 800 مستشار مبيعات</h2>
+      <p class="cs-lead" data-t="cs.p"></p>
+      <ol class="cs-steps" id="csSteps"></ol>
+    </div>
+    <aside class="cs-card">
+      <div class="cs-big"><b>800<i>+</i></b><span data-t="cs.big">مستشار مبيعات على المنصة</span></div>
+      <div class="cs-parts" id="csParts"></div>
+      <p class="cs-note" data-t="cs.note"></p>
+    </aside>
+  </div>
+</section>
+
 <section id="programs">
   <div class="wrap">
     <div class="sec-head">
@@ -964,9 +1001,10 @@ ar:{
  'nav.about':'من أنا','nav.services':'الخدمات','nav.work':'أعمال مختارة','nav.tna':'تشخيص TNA','tna.label':'تشخيص مجاني','tna.h':'شخّص الاحتياج التدريبي لفريقك في 5 دقائق','tna.p':'تحليل الاحتياجات التدريبية (TNA) هو أول خطوة في أي برنامج ناجح. أجب عن أسئلة قصيرة عن فريقك وأهدافك، واحصل فورًا على تقرير يحدد أولويات التدريب ومستوى نضج التعلّم في مؤسستك.','nav.gallery':'المعرض','nav.journey':'المسيرة','nav.contact':'تواصل','nav.cta':'احجز استشارة',
  'hero.label':'هشام الغمراوي · مدير أول تدريب وتطوير ومستشار استراتيجية تعلّم',
  'hero.h1':'أحوّل التدريب إلى <em class="g">نتائج أعمال</em> تُقاس',
- 'hero.lede':'حاصل على <strong>ماجستير إدارة الأعمال (MBA) تخصص موارد بشرية</strong>، وأكثر من 12 سنة في بناء فرق المبيعات وخدمة العملاء والقيادات في مصر والخليج. أصمّم برامج تُحاسَب على أثرها في الأرقام، وليس على عدد ساعاتها.',
+ 'hero.lede':'حاصل على <strong>ماجستير إدارة الأعمال (MBA) تخصص موارد بشرية</strong>، وأكثر من 12 سنة في بناء فرق المبيعات وخدمة العملاء والقيادات في مصر والخليج. بنيت منصة تعلّم ذكية يستخدمها أكثر من 800 مستشار مبيعات، وأصمّم برامج تُحاسَب على أثرها في الأرقام، وليس على عدد ساعاتها.',
  'hero.cta1':'اطلب برنامجًا لفريقك','hero.cta2':'شاهد من داخل القاعة','hero.cap':'القاهرة · الرياض',
- 'cl.head':'جهات عملت معها أو درّبت فرقها',
+ 'cs.label':'دراسة حالة','cs.h':'منصة تعلّم ذكية لأكثر من 800 مستشار مبيعات','cs.p':'المستشار في الفرع يحتاج إجابة عن المنتج وطريقة البيع في اللحظة التي يقف فيها العميل أمامه، وليس في قاعة تدريب بعد أسبوع. لذلك بنيت منصة على الموبايل داخل تطبيق راية، تجمع المعرفة والممارسة وقياس الاستخدام في مكان واحد.','cs.big':'مستشار مبيعات في فروع راية تريد على المنصة','cs.note':'المنصة جزء من أكاديمية راية للتجزئة، وتعمل بجانب برنامج مستشار المبيعات 2026 وكبسولات «مهارة في كبسولة» الأسبوعية.',
+ 'cl.head':'أكثر من 20 جهة عملت معها أو درّبت فرقها',
  'ab.label':'من أنا',
  'ab.quote':'الناس هم أقوى ميزة تنافسية لأي مؤسسة. ومهمتي أن أصمّم الأنظمة التي تجعلهم يزدهرون.','ab.sig':'هشام الغمراوي',
  'ab.p1':'بدأت من أرض الميدان: ممثل خدمة عملاء، ثم مدير فريق، ثم مدرب. لذلك أعرف ما يحتاجه الموظف أمام العميل فعلًا، وليس ما تقوله الكتب فقط.',
@@ -995,9 +1033,10 @@ en:{
  'nav.about':'About','nav.services':'Services','nav.work':'Selected work','nav.tna':'TNA diagnostic','tna.label':'Free diagnostic','tna.h':'Diagnose your team’s training needs in 5 minutes','tna.p':'A Training Needs Analysis (TNA) is the first step of every program that works. Answer short questions about your team and goals, and get an instant report on your training priorities and your organization’s learning maturity.','nav.gallery':'Gallery','nav.journey':'Journey','nav.contact':'Contact','nav.cta':'Book a consultation',
  'hero.label':'Hesham Alghamrawi, MBA · Senior Training Manager & Learning Strategy Consultant',
  'hero.h1':'I turn training into <em class="g">measurable</em> business results',
- 'hero.lede':'An <strong>MBA in Human Resources</strong> with 12+ years building sales, customer-service and leadership teams across Egypt and the Gulf. I design programs that answer for their effect on the numbers, not for the hours delivered.',
+ 'hero.lede':'An <strong>MBA in Human Resources</strong> with 12+ years building sales, customer-service and leadership teams across Egypt and the Gulf. I built an AI-enabled learning platform used by 800+ sales consultants, and I design programs that answer for their effect on the numbers, not for the hours delivered.',
  'hero.cta1':'Request a program for your team','hero.cta2':'See inside the room','hero.cap':'Cairo · Riyadh',
- 'cl.head':'Organizations I have worked with or trained',
+ 'cs.label':'Case study','cs.h':'An AI-enabled learning platform for 800+ sales consultants','cs.p':'A branch consultant needs the product answer and the selling move while the customer is standing in front of them, not in a classroom a week later. So I built a mobile platform inside the Raya app that brings knowledge, practice and usage tracking into one place.','cs.big':'sales consultants across Raya Trade branches use the platform','cs.note':'Part of the Raya Retail Academy, running alongside the 2026 Sales Consultant Program and the weekly “Skill in a Pill” capsules.',
+ 'cl.head':'20+ organizations I have worked with or trained',
  'ab.label':'About',
  'ab.quote':"People are an organization's strongest competitive advantage. My mission is to design the systems that help them thrive.",'ab.sig':'Hesham Alghamrawi',
  'ab.p1':'I started on the front line: customer-service representative, then team manager, then trainer. That is why I know what an employee facing a customer actually needs, not just what the textbooks say.',
@@ -1024,10 +1063,19 @@ en:{
 
 const D = {
  sign:[{ar:'مصر والخليج',en:'Egypt & the Gulf'},{ar:'عربي وإنجليزي',en:'Arabic & English'},{ar:'حضوري وأونلاين',en:'In person & online'}],
+ cs:{
+  steps:[
+   {ar:['التحدي','مئات المنتجات المتغيرة، وأداء بيع غير متساوٍ بين الفروع، ووقت محدود لسحب المستشارين من أرض البيع.'],en:['Challenge','Hundreds of changing products, uneven selling performance across branches, and little time to pull consultants off the floor.']},
+   {ar:['ما بنيته','دليل منتجات بصيغة خاصية/ميزة/فائدة، ودليل للبيع المتقاطع والأعلى، ودليل المستشار، وشات بوت يجيب فورًا، ولعبة تدريبية مبنية على الدليل.'],en:['What I built','A product guide in feature/advantage/benefit form, a cross-sell and upsell guide, the consultant guide, an instant-answer chatbot and a training game built on the guide.']},
+   {ar:['النطاق','أكثر من 800 مستشار مبيعات، على الموبايل داخل Raya Super App، بدون تحميل أي تطبيق إضافي.'],en:['Scale','800+ sales consultants, on mobile inside the Raya Super App, with nothing extra to install.']},
+   {ar:['القياس','لوحة متابعة تعرض من استخدم ماذا وماذا سأل، حسب الفرع والمستشار، لربط الاستخدام بإنجاز مبيعات الفروع.'],en:['Measurement','A dashboard showing who used what and what they asked, by branch and consultant, to link usage to branch sales.']}
+  ],
+  parts:{ar:['دليل المنتجات FAB','البيع المتقاطع والأعلى','شات بوت بالذكاء الاصطناعي','لوحة استخدام','لعبة تدريبية','على الموبايل'],en:['FAB product guide','Cross-sell & upsell','AI chatbot','Usage dashboard','Training game','Mobile-first']}
+ },
  numbers:[
   {v:'5,000',s:'+',ar:'متدرب في مصر والخليج',en:'trainees across Egypt and the Gulf'},
   {v:'12',s:'+',ar:'سنة في التدريب وتطوير الأفراد',en:'years in training and people development'},
-  {v:'15',s:'+',ar:'جهة وشركة تعاملت معها',en:'organizations served'},
+  {v:'800',s:'+',ar:'مستشار مبيعات على منصة التعلّم الذكية التي بنيتها',en:'sales consultants on the AI learning platform I built'},
   {v:'12',s:'',ar:'دفعة في برنامج مبيعات التجزئة 2026',en:'cohorts in the 2026 retail sales program'},
   {v:'30',s:'%',ar:'أسرع في تهيئة الموظفين الجدد',en:'faster onboarding through learning design'},
   {v:'~60',s:'',ar:'مدربًا اعتمدتهم للرقابة المالية',en:'trainers certified for the FRA'}
@@ -1038,7 +1086,8 @@ const D = {
   {n:'Ministry of Youth & Sports',logo:'img/logos/mys.png'},{n:'The British University in Egypt',logo:'img/logos/bue.png'},{n:'Basamh Trading Company',logo:'img/logos/basamh.png'},
   {n:'Ithra United Business Services',logo:'img/logos/ithra.png'},{n:'ESLSCA University',logo:'img/logos/eslsca.webp',cover:1},{n:'Helm',logo:'img/logos/helm.png'},{n:'EgyFarm',logo:'img/logos/egyfarm.webp',cover:1},
   {n:'Leadership Factory',logo:'img/logos/leadership-factory.png'},{n:'Tick & Talk',logo:'img/logos/ticktalk.png'},{n:'Estedama Solutions Center',logo:'img/logos/estedama.png'},{n:'Universal Group',logo:'img/logos/universal.png'},{n:'Al-Mansour Automotive',logo:'img/logos/mansour.webp',cover:1},{n:'Impact Learning & Development',logo:'img/logos/impact-ld.webp',cover:1},
-  {n:'Enactus Egypt',logo:'img/logos/enactus.png'},{n:'Tamkein',logo:'img/logos/tamkein.png'}
+  {n:'Enactus Egypt',logo:'img/logos/enactus.png'},{n:'Tamkein',logo:'img/logos/tamkein.png'},
+  {n:'Baheya Hospital',logo:'img/logos/baheya.png',a:'B'},{n:'Orion Digital Solutions',logo:'img/logos/orion.png',a:'OD'}
  ],
  edu:[
   {ar:['ماجستير إدارة الأعمال (MBA)','تخصص موارد بشرية'],en:['Master of Business Administration (MBA)','Human Resources concentration']},
@@ -1170,8 +1219,12 @@ function renderTop(){
   $('#heroSign').innerHTML = D.sign.map(s => '<span>'+esc(s[lang])+'</span>').join('');
   $('#numbers').innerHTML = D.numbers.map(n => '<div class="num"><b>'+esc(n.v)+(n.s?'<i>'+n.s+'</i>':'')+'</b><span>'+esc(n[lang])+'</span></div>').join('');
   const half = Math.ceil(D.clients.length/2);
-  const tile = c => '<div class="logo"><div class="logo-tile'+(c.cover?' cover':'')+'">'+(c.logo?'<img src="'+c.logo+'" alt="'+esc(c.n)+'" loading="lazy">':'<div class="mono">'+esc(c.a)+'</div>')+'</div><span>'+esc(c.n)+'</span></div>';
+  const tile = c => '<div class="logo"><div class="logo-tile'+(c.cover?' cover':'')+'">'+(c.logo?'<img src="'+c.logo+'" alt="'+esc(c.n)+'" data-a="'+esc(c.a||c.n.charAt(0))+'" loading="lazy" onerror="var d=document.createElement(\'div\');d.className=\'mono\';d.textContent=this.dataset.a;this.replaceWith(d)">':'<div class="mono">'+esc(c.a)+'</div>')+'</div><span>'+esc(c.n)+'</span></div>';
   [[D.clients.slice(0,half),'#mq1'],[D.clients.slice(half),'#mq2']].forEach(([arr,id]) => { const h = arr.map(tile).join(''); document.querySelector(id+' .mq-track').innerHTML = h + h; });
+}
+function renderCase(){
+  $('#csSteps').innerHTML = D.cs.steps.map(x => '<li><b>'+esc(x[lang][0])+'</b><p>'+esc(x[lang][1])+'</p></li>').join('');
+  $('#csParts').innerHTML = D.cs.parts[lang].map(x => '<span>'+esc(x)+'</span>').join('');
 }
 function renderAbout(){
   $('#eduList').innerHTML = D.edu.map(e => '<div class="cred"><b>'+esc(e[lang][0])+'</b><span>'+esc(e[lang][1])+'</span></div>').join('');
@@ -1404,7 +1457,7 @@ wizEl.addEventListener('click', e => {
   if (act==='again'){ Object.assign(TA,{teams:[],rate:{},mat:{},goal:-1,format:-1,language:-1,notes:''}); tnaStep=0; tnaDone=false; tnaMode='diag'; tnaSendState='idle'; tnaErr=''; TA.who=0; renderTNA(); }
 });
 
-function renderAll(){ applyStatic(); renderTNA(); renderTop(); renderAbout(); renderServices(); renderFeature(); renderPrograms(); renderGallery(); renderJourney(); renderContact(); }
+function renderAll(){ applyStatic(); renderTNA(); renderTop(); renderCase(); renderAbout(); renderServices(); renderFeature(); renderPrograms(); renderGallery(); renderJourney(); renderContact(); }
 function setLang(l){
   lang = l; document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
   try{ localStorage.setItem('ha-lang', l); }catch(e){}
