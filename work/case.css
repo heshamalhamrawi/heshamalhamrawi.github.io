@@ -1,8 +1,8 @@
 /* Case-study pages: same identity as the homepage — obsidian navy, ivory type, champagne gold. */
 :root{
-  --bg:#070B14; --bg-2:#0A1020; --surface:#0E1627; --line:rgba(212,180,131,.13); --line-strong:rgba(212,180,131,.30);
-  --fg:#F3EDE2; --muted:#AEB3BF; --faint:#727A8A; --gold:#D4B483; --gold-text:#E2C796; --on-gold:#070B14;
-  --gold-grad:linear-gradient(120deg,#F3E2BC 0%,#D4B483 42%,#B08A50 72%,#E9D3A4 100%);
+  --bg:#0B1120; --bg-2:#0F172A; --surface:#141E33; --line:rgba(226,200,150,.12); --line-strong:rgba(226,200,150,.26);
+  --fg:#F1EEE8; --muted:#A8B0C0; --faint:#7C8597; --gold:#C9A465; --gold-text:#DDBF86; --on-gold:#0B1120;
+  --gold-grad:linear-gradient(120deg,#E8D3A6 0%,#C9A465 50%,#B38B4B 100%);
   --f-display:"Cormorant Garamond","El Messiri",Georgia,serif;
   --f-body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;
   color-scheme:dark;
