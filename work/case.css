@@ -2,7 +2,7 @@
 :root{
   --bg:#0B1120; --bg-2:#0F172A; --surface:#141E33; --line:rgba(226,200,150,.12); --line-strong:rgba(226,200,150,.26);
   --fg:#F1EEE8; --muted:#A8B0C0; --faint:#7C8597; --gold:#C9A465; --gold-text:#DDBF86; --on-gold:#0B1120;
-  --gold-grad:linear-gradient(120deg,#E8D3A6 0%,#C9A465 50%,#B38B4B 100%);
+  --gold-grad:linear-gradient(120deg,#E8D3A6 0%,#C9A465 50%,#B38B4B 100%); --teal:#45C7B3;
   --f-display:"Cormorant Garamond","El Messiri",Georgia,serif;
   --f-body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;
   color-scheme:dark;
@@ -87,3 +87,16 @@ html[dir="rtl"] .m b{text-align:right}
 .btn{display:inline-flex;padding:.95em 1.5em;background:var(--gold-grad);color:var(--on-gold);text-decoration:none;border-radius:3px;font-weight:500}
 .foot{padding-block:26px;color:var(--faint);font-size:.85rem}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.rtable{width:100%;border-collapse:collapse;margin-bottom:14px;font-size:.95rem}
+.rtable th{color:var(--faint);font-weight:500;font-size:.8rem;text-align:start;padding:10px 12px;border-bottom:1px solid var(--line-strong)}
+.rtable td{padding:13px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--muted)}
+.rtable td:first-child{color:var(--fg);font-weight:500}
+.rtable td.aft{color:var(--teal,#5FD0C2);font-weight:600}
+.caveat{font-size:.84rem;color:var(--faint);border-inline-start:2px solid var(--gold);padding:6px 12px;margin:6px 0 18px}
+.scope{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:10px}
+.scol{border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.scol h3{margin:0 0 6px;font-size:1rem;color:var(--gold-text);font-weight:500}
+@media (max-width:640px){.scope{grid-template-columns:1fr}.rtable{font-size:.86rem}.rtable td,.rtable th{padding:10px 6px}}
+.m b{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif!important;font-weight:600;letter-spacing:-.01em}
+.m:nth-child(even) b{background:linear-gradient(120deg,#9BE7DA,#45C7B3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.layers li:nth-child(even) .ly-n{color:var(--teal)}
