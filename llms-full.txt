@@ -35,7 +35,7 @@ Hesham Alghamrawi, MBA is an Egyptian Learning & Development (L&D) leader, Senio
 - **2012 – 2016:** Customer Service Representative → Team Manager → Soft-Skills & Product Trainer — Al-Mansour Automotive, Universal Group, Raya Contact Center (Cairo, Egypt)
 
 ## Education & Certifications
-- Master of Business Administration (MBA) — Human Resources Concentration
+- Master of Business Administration (MBA) — Human Resources Concentration, Entrepreneur Business University (2024)
 - Master's Degree in History & Philosophy of Science and Technology — Helwan University
 - Diploma in Social & Emotional Learning (SEL) — North Carolina State University (NC State University)
 - Diploma in International Negotiation — Faculty of Economics and Political Science (FEPS), Cairo University
