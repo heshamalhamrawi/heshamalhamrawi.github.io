@@ -551,6 +551,54 @@ em.g{font-style:italic;background:var(--gold-grad);-webkit-background-clip:text;
 @media (max-width: 900px){.cs-grid{grid-template-columns:1fr}.cs-card{position:static}}
 @media (max-width: 520px){.cs-steps li{grid-template-columns:1fr}}
 
+/* proof */
+.pf-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-top:1px solid var(--line);border-inline-start:1px solid var(--line)}
+.pf-q{display:grid;gap:12px;align-content:start;padding:24px 20px;border-bottom:1px solid var(--line);border-inline-end:1px solid var(--line);text-decoration:none;color:var(--fg);transition:background .3s;min-width:0}
+.pf-q:hover{background:var(--surface)}
+.pf-q i{font-style:normal;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.5rem;line-height:1;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pf-q b{font-family:var(--f-display);font-size:1.12rem;line-height:1.45;font-weight:600}
+.pf-q p{color:var(--muted);font-size:.9rem;line-height:1.65}
+.pf-q span{color:var(--gold-text);font-size:.84rem}
+.pf-sub{font-size:var(--s-h3);margin:clamp(44px,6vw,64px) 0 22px}
+.cap-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cap{padding:24px 22px;background:var(--surface);border:1px solid var(--line-strong);display:grid;gap:12px;align-content:start;min-width:0}
+.cap h4{margin:0;font-family:var(--f-display);font-size:1.2rem;font-weight:600}
+.cap h4 small{display:block;font-family:var(--f-body);font-size:.75rem;color:var(--gold-text);letter-spacing:.12em;text-transform:uppercase;font-weight:400}
+.cap ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.cap li{position:relative;padding-inline-start:16px;color:var(--muted);font-size:.88rem;line-height:1.6}
+.cap li::before{content:"";position:absolute;inset-inline-start:0;top:.65em;width:5px;height:5px;background:var(--gold);transform:rotate(45deg)}
+@media (max-width:1100px){.pf-grid{grid-template-columns:repeat(3,1fr)}.cap-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.pf-grid{grid-template-columns:1fr}.cap-grid{grid-template-columns:1fr}}
+/* work list */
+.wk-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.wk{display:grid;grid-template-columns:90px minmax(0,1.3fr) minmax(0,1fr) auto;gap:20px 36px;align-items:center;padding-block:30px;border-bottom:1px solid var(--line)}
+.wk-n{font-family:"Cormorant Garamond",Georgia,serif;font-size:3rem;line-height:1;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wk-main{display:grid;gap:8px;min-width:0}
+.wk-tag{color:var(--gold-text);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}
+[lang="ar"] .wk-tag{letter-spacing:.02em;font-size:.88rem}
+.wk-main h3{font-size:clamp(1.35rem,2.2vw,1.8rem)}
+.wk-main p{color:var(--muted);font-size:.95rem;max-width:60ch}
+.wk-main small{color:var(--faint);font-size:.82rem}
+.wk-m{display:grid;gap:8px;min-width:0}
+.wk-m div{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
+.wk-m b{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.5rem;font-weight:600;direction:ltr;unicode-bidi:isolate;min-width:56px}
+.wk-m span{color:var(--muted);font-size:.85rem;line-height:1.45}
+@media (max-width:1000px){.wk{grid-template-columns:70px 1fr}.wk-m,.wk .btn{grid-column:2;justify-self:start}}
+@media (max-width:560px){.wk{grid-template-columns:1fr}.wk-m,.wk .btn{grid-column:1}.wk-n{font-size:2.2rem}}
+/* consulting products */
+.prod-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.prod{padding:28px 26px;background:var(--surface);border:1px solid var(--line-strong);display:grid;gap:16px;align-content:start;min-width:0}
+.prod h3{font-size:1.45rem}
+.prod h3 small{display:block;font-family:var(--f-body);font-size:.78rem;color:var(--gold-text);letter-spacing:.1em;text-transform:uppercase;font-weight:400;margin-bottom:4px}
+.prod dl{margin:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.prod dl div{display:grid;grid-template-columns:130px 1fr;gap:4px 16px;padding-block:11px;border-bottom:1px solid var(--line)}
+.prod dt{color:var(--gold-text);font-size:.85rem}
+.prod dd{margin:0;color:var(--muted);font-size:.9rem;line-height:1.6}
+.prod .btn{justify-self:start}
+@media (max-width:900px){.prod-grid{grid-template-columns:1fr}}
+@media (max-width:520px){.prod dl div{grid-template-columns:1fr}}
+.tl .yr em{display:block;font-family:var(--f-body);font-style:normal;font-size:.72rem;font-weight:500;color:var(--faint);letter-spacing:.04em;margin-top:6px}
+
 /* feature */
 .feature{background:var(--bg-2);border-block:1px solid var(--line)}
 .feature-grid{display:grid;grid-template-columns:minmax(0, 1.55fr) minmax(0, 1fr);gap:clamp(28px, 4vw, 48px);align-items:start}
@@ -736,7 +784,7 @@ footer .brand b{font-size:1.05rem;color:var(--fg)}
     </div>
     <figure class="portrait">
       <div class="portrait-frame"><img src="img/hesham.webp" alt="هشام الغمراوي — Hesham Alghamrawi, MBA، مدير أول التدريب والتطوير في راية تريد" width="532" height="909"></div>
-      <div class="portrait-seal" aria-hidden="true"><div><b>12+</b><span data-t="hero.seal">سنة من بناء الفرق</span></div></div>
+      <div class="portrait-seal" aria-hidden="true"><div><b>2</b><span data-t="hero.seal">سوقان: مصر والسعودية</span></div></div>
     </figure>
   </div>
 </section>
@@ -757,6 +805,18 @@ footer .brand b{font-size:1.05rem;color:var(--fg)}
   <div class="marquee" id="mq1"><div class="mq-track"></div></div>
   <div class="marquee rev" id="mq2"><div class="mq-track"></div></div>
   <div>
+  </div>
+</section>
+
+<section class="band" id="proof">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label" data-t="pf.label">خلال دقيقتين</span>
+      <h2 data-t="pf.h">5 أسئلة يسألها صاحب القرار، والدليل على كل منها</h2>
+    </div>
+    <div class="pf-grid" id="pfQs"></div>
+    <h3 class="pf-sub" data-t="pf.sub">أدلة قيادة وظيفة L&amp;D على مستوى المؤسسة</h3>
+    <div class="cap-grid" id="pfCaps"></div>
   </div>
 </section>
 
@@ -811,7 +871,18 @@ footer .brand b{font-size:1.05rem;color:var(--fg)}
   <input name="bot-field"><input name="type"><input name="who"><input name="service"><input name="participants"><textarea name="message"></textarea><input name="company"><input name="contact"><input name="role"><input name="email"><input name="phone"><input name="country"><input name="industry"><input name="size"><input name="teams"><input name="headcount"><input name="goal"><input name="timeline"><input name="format"><input name="language"><textarea name="notes"></textarea><input name="maturity_score"><input name="maturity_level"><textarea name="priorities"></textarea><textarea name="ratings"></textarea><textarea name="maturity_answers"></textarea><input name="lang">
 </form>
 
-<section class="feature" id="work">
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label" data-t="wk.label">أعمال مختارة</span>
+      <h2 data-t="wk.h">5 مشاريع تثبت قيادة وظيفة تعلّم كاملة</h2>
+      <p data-t="wk.p">كل مشروع له دراسة حالة كاملة: التحدي، والتشخيص، والاستراتيجية، والهيكل، والتنفيذ، والقياس، والأثر، والدروس.</p>
+    </div>
+    <ol class="wk-list" id="wkList"></ol>
+  </div>
+</section>
+
+<section class="feature" id="academy">
   <div class="wrap">
     <div class="sec-head">
       <span class="label" data-t="ft.label">أعمال مختارة</span>
@@ -831,30 +902,6 @@ footer .brand b{font-size:1.05rem;color:var(--fg)}
   </div>
 </section>
 
-<section id="case">
-  <div class="wrap">
-    <div class="split-head">
-      <div class="sec-head">
-        <span class="label" data-t="cs.label">دراسات حالة</span>
-        <h2 data-t="cs.h">مشكلات حقيقية، وحلول قابلة للقياس</h2>
-      </div>
-      <div class="tabs" role="tablist" id="csTabs"></div>
-    </div>
-    <div class="cs-grid" role="tabpanel">
-      <div class="cs-copy">
-        <span class="cs-client" id="csClient"></span>
-        <h3 class="cs-title" id="csTitle"></h3>
-        <p class="cs-lead" id="csLead"></p>
-        <ol class="cs-steps" id="csSteps"></ol>
-      </div>
-      <aside class="cs-card">
-        <div class="cs-big"><b id="csBig"></b><span id="csBigL"></span></div>
-        <div class="cs-nums" id="csNums"></div>
-        <div class="cs-parts" id="csParts"></div>
-      </aside>
-    </div>
-  </div>
-</section>
 
 <section id="programs">
   <div class="wrap">
@@ -1012,11 +1059,11 @@ const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 
 const T = {
 ar:{
- 'brand':'هشام الغمراوي','hero.seal':'سنة من بناء الفرق','brand.sub':'التعلّم والتطوير',
+ 'brand':'هشام الغمراوي','hero.seal':'سوقان: مصر والسعودية','brand.sub':'التعلّم والتطوير',
  'nav.about':'من أنا','nav.services':'الخدمات','nav.work':'أعمال مختارة','nav.tna':'تشخيص TNA','tna.label':'تشخيص مجاني','tna.h':'شخّص الاحتياج التدريبي لفريقك في 5 دقائق','tna.p':'تحليل الاحتياجات التدريبية (TNA) هو أول خطوة في أي برنامج ناجح. أجب عن أسئلة قصيرة عن فريقك وأهدافك، واحصل فورًا على تقرير يحدد أولويات التدريب ومستوى نضج التعلّم في مؤسستك.','nav.gallery':'المعرض','nav.journey':'المسيرة','nav.contact':'تواصل','nav.cta':'احجز استشارة',
  'hero.label':'هشام الغمراوي · مدير أول تدريب وتطوير ومستشار استراتيجية تعلّم',
  'hero.h1':'أحوّل التدريب إلى <em class="g">نتائج أعمال</em> تُقاس',
- 'hero.lede':'حاصل على <strong>ماجستير إدارة الأعمال (MBA) تخصص موارد بشرية</strong>، وأكثر من 12 سنة في بناء فرق المبيعات وخدمة العملاء والقيادات في مصر والخليج. بنيت منصة تعلّم ذكية يستخدمها أكثر من 800 مستشار مبيعات، وأصمّم برامج تُحاسَب على أثرها في الأرقام، وليس على عدد ساعاتها.',
+ 'hero.lede':'حاصل على <strong>ماجستير إدارة الأعمال (MBA) تخصص موارد بشرية</strong>، وأكثر من 12 سنة في بناء فرق المبيعات وخدمة العملاء والقيادات في مصر والخليج. أقود منظومة تعلّم تجزئة لأكثر من 800 مستشار مبيعات، وبنيت لها منصة معرفة ذكية، وأصمّم برامج تُحاسَب على أثرها في الأرقام، وليس على عدد ساعاتها.',
  'hero.cta1':'اطلب برنامجًا لفريقك','hero.cta2':'شاهد من داخل القاعة','hero.cap':'القاهرة · الرياض',
  'cs.label':'دراسات حالة','cs.h':'مشكلات حقيقية، وحلول قابلة للقياس',
  'cl.head':'أكثر من 20 جهة عملت معها أو درّبت فرقها',
@@ -1026,10 +1073,11 @@ ar:{
  'ab.p2':'أعمل اليوم <strong>مدير أول للتدريب والتطوير في راية تريد</strong> و<strong>مستشار استراتيجية تعلّم</strong> في مصر والخليج. بنيت وظائف التعلّم والتطوير والـ People &amp; Culture من الصفر في أكثر من مؤسسة، وصمّمت أطر كفاءات مدمجة في التوظيف والتدريب وتقييم الأداء.',
  'ab.p3':'بخلفية أكاديمية في إدارة الأعمال والموارد البشرية، أجمع بين استراتيجية الموارد البشرية، وتصميم التعلّم، وتحليل بيانات الأفراد، وأدوات الذكاء الاصطناعي.',
  'ab.edu':'التعليم','ab.certs':'شهادات مهنية',
- 'sv.label':'الخدمات','sv.h':'كيف يمكن أن نعمل معًا','pc.h':'طريقة العمل في كل برنامج',
- 'ft.label':'أعمال مختارة','ft.h':'برنامج مستشار مبيعات التجزئة 2026',
+ 'sv.label':'الخدمات','sv.h':'4 منتجات استشارية + خط تدريب مستقل','pc.h':'طريقة العمل في كل برنامج',
+ 'wk.label':'أعمال مختارة','wk.h':'5 مشاريع تثبت قيادة وظيفة تعلّم كاملة','wk.p':'كل مشروع له دراسة حالة كاملة: التحدي، والتشخيص، والاستراتيجية، والهيكل، والتنفيذ، والقياس، والأثر، والدروس.','wk.read':'اقرأ دراسة الحالة','pf.label':'خلال دقيقتين','pf.h':'5 أسئلة يسألها صاحب القرار، والدليل على كل منها','pf.sub':'أدلة قيادة وظيفة L&amp;D على مستوى المؤسسة','pf.see':'شاهد الدليل','sv.start':'ابدأ بالتشخيص',
+ 'ft.label':'من داخل الأكاديمية','ft.h':'برنامج مستشار مبيعات التجزئة 2026',
  'ft.p':'برنامج على مستوى الجمهورية لبناء قدرات مستشاري المبيعات في فروع راية تريد، نُفّذ على 12 دفعة في محافظات مصر. التعلّم فيه مبني على الممارسة: أطر بيع واضحة، لعب أدوار، وكوتشينج حيّ داخل القاعة.',
- 'pr.label':'برامج بارزة','pr.h':'من الوزارة إلى الجامعة إلى مجالس الإدارة',
+ 'pr.label':'تدريب مستقل · برامج مختارة','pr.h':'من الوزارة إلى الجامعة إلى مجالس الإدارة',
  'ga.label':'المعرض','ga.h':'لحظات من القاعة','ga.more':'عرض كل الصور','ga.less':'عرض أقل',
  'jr.label':'المسيرة','jr.h':'من خط خدمة العملاء إلى استراتيجية التعلّم','jr.p':'رحلة بدأت عام 2012 في التعامل المباشر مع العملاء، ووصلت إلى قيادة التعلّم والثقافة المؤسسية في مصر والسعودية.','jr.li':'الملف الكامل على LinkedIn','jr.cv':'حمّل السيرة الذاتية (PDF)',
  'rc.label':'تكريمات','rc.h':'تقدير أعتز به',
@@ -1044,11 +1092,11 @@ ar:{
  'ft.rights':'جميع الحقوق محفوظة'
 },
 en:{
- 'brand':'Hesham Alghamrawi','hero.seal':'years building teams','brand.sub':'Learning & Development',
+ 'brand':'Hesham Alghamrawi','hero.seal':'markets: Egypt & Saudi Arabia','brand.sub':'Learning & Development',
  'nav.about':'About','nav.services':'Services','nav.work':'Selected work','nav.tna':'TNA diagnostic','tna.label':'Free diagnostic','tna.h':'Diagnose your team’s training needs in 5 minutes','tna.p':'A Training Needs Analysis (TNA) is the first step of every program that works. Answer short questions about your team and goals, and get an instant report on your training priorities and your organization’s learning maturity.','nav.gallery':'Gallery','nav.journey':'Journey','nav.contact':'Contact','nav.cta':'Book a consultation',
  'hero.label':'Hesham Alghamrawi, MBA · Senior Training Manager & Learning Strategy Consultant',
  'hero.h1':'I turn training into <em class="g">measurable</em> business results',
- 'hero.lede':'An <strong>MBA in Human Resources</strong> with 12+ years building sales, customer-service and leadership teams across Egypt and the Gulf. I built an AI-enabled learning platform used by 800+ sales consultants, and I design programs that answer for their effect on the numbers, not for the hours delivered.',
+ 'hero.lede':'An <strong>MBA in Human Resources</strong> with 12+ years building sales, customer-service and leadership teams across Egypt and the Gulf. I lead a retail learning system for 800+ sales consultants, built an AI knowledge platform for it, and I design programs that answer for their effect on the numbers, not for the hours delivered.',
  'hero.cta1':'Request a program for your team','hero.cta2':'See inside the room','hero.cap':'Cairo · Riyadh',
  'cs.label':'Case studies','cs.h':'Real problems, measurable solutions',
  'cl.head':'20+ organizations I have worked with or trained',
@@ -1058,10 +1106,11 @@ en:{
  'ab.p2':'Today I am <strong>Senior Training &amp; Development Manager at Raya Trade</strong> and a <strong>Learning Strategy Consultant</strong> across Egypt and the Gulf. I have built L&amp;D and People &amp; Culture functions from scratch in several organizations and designed competency frameworks wired into hiring, training and performance.',
  'ab.p3':'With an academic grounding in business and human resources, I combine HR strategy, learning design, people analytics and AI-powered tools.',
  'ab.edu':'Education','ab.certs':'Professional certifications',
- 'sv.label':'Services','sv.h':'How we can work together','pc.h':'How every program runs',
- 'ft.label':'Selected work','ft.h':'Retail Sales Consultant Program 2026',
+ 'sv.label':'Services','sv.h':'4 consulting products + an independent training line','pc.h':'How every program runs',
+ 'wk.label':'Selected work','wk.h':'5 projects that prove full L&D function leadership','wk.p':'Each project has a full case study: challenge, diagnosis, strategy, architecture, execution, measurement, impact and lessons.','wk.read':'Read the case study','pf.label':'In two minutes','pf.h':'5 questions a decision-maker asks, and the evidence for each','pf.sub':'Evidence of leading an enterprise L&amp;D function','pf.see':'See the evidence','sv.start':'Start with a diagnosis',
+ 'ft.label':'Inside the academy','ft.h':'Retail Sales Consultant Program 2026',
  'ft.p':"A nationwide capability program for Raya Trade's branch sales consultants, delivered to 12 cohorts across Egypt's governorates. Learning is practice-based: clear selling frameworks, role plays and live coaching in the room.",
- 'pr.label':'Signature programs','pr.h':'From ministries to universities to boardrooms',
+ 'pr.label':'Independent training · selected programs','pr.h':'From ministries to universities to boardrooms',
  'ga.label':'Gallery','ga.h':'Moments from the room','ga.more':'Show all photos','ga.less':'Show fewer',
  'jr.label':'Journey','jr.h':'From the customer-service floor to learning strategy','jr.p':'A path that began in 2012 serving customers directly and led to heading learning and culture in Egypt and Saudi Arabia.','jr.li':'Full profile on LinkedIn','jr.cv':'Download CV (PDF)',
  'rc.label':'Recognition','rc.h':'Recognition I am proud of',
@@ -1078,50 +1127,27 @@ en:{
 
 const D = {
  sign:[{ar:'مصر والخليج',en:'Egypt & the Gulf'},{ar:'عربي وإنجليزي',en:'Arabic & English'},{ar:'حضوري وأونلاين',en:'In person & online'}],
- cases:[
-  {tab:{ar:'منصة تعلّم ذكية',en:'AI learning platform'},
-   client:{ar:'مشروع منصة تعلّم رقمية · قطاع التجزئة · 2026',en:'Digital learning platform project · Retail · 2026'},
-   title:{ar:'منصة تعلّم ذكية لأكثر من 800 مستشار مبيعات',en:'An AI-enabled learning platform for 800+ sales consultants'},
-   lead:{ar:'المستشار في الفرع يحتاج إجابة عن المنتج وطريقة البيع في اللحظة التي يقف فيها العميل أمامه، وليس في قاعة تدريب بعد أسبوع. فبنيت منظومة تعلّم على الموبايل تجمع المعرفة والممارسة والقياس في مكان واحد.',en:'A branch consultant needs the product answer and the selling move while the customer is in front of them, not in a classroom a week later. So I built a mobile learning system that puts knowledge, practice and measurement in one place.'},
-   steps:[
-    {ar:['التحدي','مئات المنتجات المتغيرة، وأداء بيع غير متساوٍ بين الفروع، ووقت محدود لسحب المستشارين من أرض البيع.'],en:['Challenge','Hundreds of changing products, uneven selling performance across branches, and little time to pull consultants off the floor.']},
-    {ar:['الحل','منصة على الموبايل داخل تطبيق الشركة: دليل منتجات بصيغة خاصية/ميزة/فائدة، ودليل للبيع المتقاطع والأعلى، وشات بوت يجيب فورًا، ولعبة تدريبية، وكبسولات أسبوعية مع تشخيص سريع من مدير الفرع.'],en:['Solution','A mobile platform inside the company app: a feature/advantage/benefit product guide, a cross-sell and upsell guide, an instant-answer chatbot, a training game, and weekly capsules with a quick branch-manager diagnosis.']},
-    {ar:['التطبيق','تشغيل على الموبايل لكل مستشاري الفروع بدون أي تطبيق إضافي، مع كبسولات أسبوعية وكوتشينج ميداني موجّه للفروع التي تقل عن 70% في تقييم المتسوّق الخفي.'],en:['Rollout','Live on mobile for every branch consultant with nothing extra to install, plus weekly capsules and field coaching aimed at branches below 70% on mystery shopping.']},
-    {ar:['القياس','لوحة متابعة تعرض من استخدم ماذا وماذا سأل، حسب الفرع والمستشار، لربط التعلّم مباشرة بإنجاز مبيعات الفروع.'],en:['Measurement','A dashboard showing who used what and what they asked, by branch and consultant, to tie learning directly to branch sales.']}
-   ],
-   big:{v:'800+',ar:'مستشار مبيعات على المنصة',en:'sales consultants on the platform'},
-   nums:[{v:'6',ar:'أدوات تعلّم في منصة واحدة',en:'learning tools in one platform'},{v:'1',ar:'كبسولة مهارة كل أسبوع منذ فبراير 2026',en:'skill capsule every week since Feb 2026'},{v:'<70%',ar:'حد التدخل بالكوتشينج الميداني للفروع',en:'mystery-shopper threshold that triggers field coaching'}],
-   parts:{ar:['شات بوت بالذكاء الاصطناعي','دليل FAB','البيع المتقاطع','لعبة تدريبية','لوحة استخدام','على الموبايل'],en:['AI chatbot','FAB guide','Cross-sell','Training game','Usage dashboard','Mobile-first']}},
-  {tab:{ar:'بناء L&D من الصفر',en:'L&D from zero'},
-   client:{ar:'شركة قابضة استثمارية · الرياض · 2025–2026',en:'Investment holding company · Riyadh · 2025–2026'},
-   title:{ar:'بناء وظيفة التعلّم والثقافة من الصفر',en:'Building the learning and culture function from zero'},
-   lead:{ar:'شركة تنمو بسرعة بلا استراتيجية تعلّم ولا لغة مشتركة للكفاءات. المطلوب لم يكن دورات، بل نظام يربط التوظيف والتهيئة والتدريب والأداء بمعيار واحد.',en:'A fast-growing company with no learning strategy and no shared language for capability. The need was not courses but one system linking hiring, onboarding, training and performance.'},
-   steps:[
-    {ar:['التحدي','لا توجد وظيفة L&D، وخطط التدريب منفصلة عن أهداف الإدارات وعن التنظيمات المطلوبة لفرق العمليات.'],en:['Challenge','No L&D function, and training plans detached from departmental goals and from the compliance needs of operations teams.']},
-    {ar:['الحل','تقييم احتياجات مبني على البيانات، ونماذج كفاءات مدعومة بالذكاء الاصطناعي، وإطار كفاءات أساسي، وبرامج تحوّل ثقافي، وتعلّم بين الأقران بمحتوى ينتجه الموظفون.'],en:['Solution','A data-driven needs assessment, AI-supported competency models, a core competency framework, culture-transformation programs, and peer learning with employee-generated content.']},
-    {ar:['التطبيق','خطط تدريب متكاملة لفرق العمليات الأرضية عبر منظومة الخدمة كلها، ومعايير موحّدة للاتصال الداخلي ونبرة الخطاب.'],en:['Rollout','End-to-end training plans for ground-operations staff across the service ecosystem, plus unified internal-communication and tone-of-voice standards.']},
-    {ar:['النتيجة','إطار الكفاءات أصبح جزءًا من 4 عمليات موارد بشرية، واستمر التعاون معي كمستشار لاستراتيجية التعلّم بعد التسليم.'],en:['Outcome','The competency framework now runs through 4 HR processes, and I was retained as Learning Strategy Consultant after handover.']}
-   ],
-   big:{v:'4',ar:'عمليات موارد بشرية يربطها إطار كفاءات واحد',en:'HR processes linked by one competency framework'},
-   nums:[{v:'0',ar:'وظيفة تعلّم قائمة عند البدء: بُنيت بالكامل من الصفر',en:'L&D function in place at the start: built entirely from zero'},{v:'11',ar:'شهرًا من التأسيس حتى التسليم',en:'months from set-up to handover'},{v:'2026',ar:'مستمر كمستشار استراتيجية تعلّم',en:'retained as learning-strategy consultant'}],
-   parts:{ar:['تحليل احتياج بالبيانات','نماذج كفاءات بالـ AI','تحوّل ثقافي','تعلّم بين الأقران'],en:['Data-driven TNA','AI competency models','Culture change','Peer learning']}},
-  {tab:{ar:'مدربو التوعية المالية',en:'Financial-awareness TOT'},
-   client:{ar:'الهيئة العامة للرقابة المالية × وزارة الشباب والرياضة · مصر',en:'Financial Regulatory Authority × Ministry of Youth & Sports · Egypt'},
-   title:{ar:'إعداد أول دفعة من مدربي التوعية المالية',en:'Preparing the first cohort of financial-awareness trainers'},
-   lead:{ar:'للوصول بالتوعية المالية إلى الشباب على مستوى الجمهورية، كان المطلوب مدربين قادرين على التبسيط والتقديم، وليس محاضرات. كنت المدرب الرئيسي للبرنامج.',en:'To take financial awareness to young people nationwide, the need was trainers who can simplify and deliver, not lectures. I was the program’s lead trainer.'},
-   steps:[
-    {ar:['التحدي','محتوى مالي وتنظيمي معقّد يجب أن يصل لجمهور شاب بلغة بسيطة، عبر مدربين جدد.'],en:['Challenge','Complex financial and regulatory content had to reach young audiences in plain language, through new trainers.']},
-    {ar:['الحل','برنامج تدريب مدربين (TOT) يجمع المحتوى المالي مع مهارات العرض والتبسيط والتقييم.'],en:['Solution','A train-the-trainer program combining the financial content with presenting, simplifying and assessment skills.']},
-    {ar:['النتيجة','اعتماد الدفعة الأولى، بحضور وزير الشباب والرياضة د. أشرف صبحي ورئيس الهيئة د. محمد عمران.'],en:['Outcome','The first cohort was certified in the presence of Minister Dr. Ashraf Sobhy and FRA Chairman Dr. Mohamed Omran.']}
-   ],
-   big:{v:'~60',ar:'مدربًا معتمدًا في الدفعة الأولى',en:'trainers certified in the first cohort'},
-   nums:[{v:'1st',ar:'أول دفعة في البرنامج',en:'first cohort of the program'},{v:'2',ar:'جهتان حكوميتان شريكتان',en:'government partners'}],
-   parts:{ar:['TOT','توعية مالية','تبسيط المحتوى','تقييم المدربين'],en:['TOT','Financial literacy','Content simplification','Trainer assessment']}}
- ],
+ work:[{"slug": "retail-learning-academy", "n": "01", "tag": {"ar": "أولوية العرض الأولى", "en": "Flagship"}, "title": {"ar": "بناء أكاديمية تعلّم للتجزئة", "en": "Building a Retail Learning Academy"}, "short": {"ar": "من برامج تدريب متفرقة إلى أكاديمية قدرات بيع متكاملة: برنامج تأسيسي، ومسارات تعلّم، وتقييم، وتطبيق ميداني.", "en": "From scattered training events to an integrated sales-capability academy: a foundation program, learning paths, assessment and field application."}, "type": {"ar": "دوام كامل", "en": "Full-time"}, "m": [{"v": "800+", "ar": "مستشار مبيعات ضمن نطاق الأكاديمية", "en": "sales consultants in the academy’s scope"}, {"v": "12", "ar": "دفعة على مستوى الجمهورية خلال 5 شهور", "en": "nationwide cohorts in 5 months"}, {"v": "5", "ar": "فئات منتجات في التقييم الإلكتروني", "en": "product categories in the online assessment"}]}, {"slug": "microlearning-performance-system", "n": "02", "tag": {"ar": "أقوى دليل على أثر التعلّم", "en": "Strongest learning-impact evidence"}, "title": {"ar": "منظومة تعلّم مصغّر وأداء قابلة للتوسّع: Skill in a Pill", "en": "A Scalable Microlearning & Performance System: Skill in a Pill"}, "short": {"ar": "دورة أسبوعية تربط المهارة بالاختبار والتطبيق ومتابعة المدير، وتجمع بيانات التعلّم والأداء في تقرير واحد.", "en": "A weekly cycle that links one skill to a test, real application and manager follow-up, with learning and performance data in one report."}, "type": {"ar": "دوام كامل", "en": "Full-time"}, "m": [{"v": "1", "ar": "مهارة كل أسبوع منذ فبراير 2026", "en": "skill every week since Feb 2026"}, {"v": "6", "ar": "مصادر بيانات في تقرير واحد", "en": "data sources in one report"}, {"v": "3", "ar": "مستويات تُقاس: مستشار، مدير فرع، مدير منطقة", "en": "levels ranked: consultant, branch & area manager"}]}, {"slug": "ai-knowledge-platform", "n": "03", "tag": {"ar": "ميزة تنافسية", "en": "Differentiator"}, "title": {"ar": "منصة معرفة ذكية للتجزئة مدعومة بالذكاء الاصطناعي", "en": "AI-Powered Retail Knowledge Platform"}, "short": {"ar": "«مستشارك الذكي»: معرفة معتمدة في جيب المستشار، وشات بوت يجيب من المصادر الرسمية فقط، ولوحة تقيس الاستخدام.", "en": "“Your smart consultant”: approved knowledge in the consultant’s pocket, a chatbot that answers only from official sources, and a usage dashboard."}, "type": {"ar": "مشروع داخلي", "en": "In-house build"}, "m": [{"v": "800+", "ar": "مستشار مبيعات ضمن نطاق المنصة", "en": "sales consultants in the platform’s scope"}, {"v": "6", "ar": "أدوات في منصة واحدة", "en": "tools in one platform"}, {"v": "1", "ar": "مصدر معرفة معتمد", "en": "approved source of truth"}]}, {"slug": "enterprise-learning-strategy", "n": "04", "tag": {"ar": "قيادة وظيفة L&D", "en": "L&D function leadership"}, "title": {"ar": "استراتيجية تعلّم مؤسسية وإطار كفاءات", "en": "Enterprise Learning Strategy & Competency Framework"}, "short": {"ar": "بناء وظيفة التعلّم من الصفر في شركة قابضة بالرياض، وإطار كفاءات يربط التوظيف والتهيئة والتدريب والأداء.", "en": "Building the learning function from zero at a Riyadh holding company, with a competency framework linking hiring, onboarding, training and performance."}, "type": {"ar": "دوام كامل، ثم استشارات", "en": "Full-time, then consulting"}, "m": [{"v": "4", "ar": "عمليات موارد بشرية يربطها إطار كفاءات واحد", "en": "HR processes linked by one competency framework"}, {"v": "11", "ar": "شهرًا من التأسيس حتى التسليم", "en": "months from set-up to handover"}, {"v": "2", "ar": "سوقان: السعودية ومصر", "en": "markets: Saudi Arabia and Egypt"}]}, {"slug": "leadership-people-transformation", "n": "05", "tag": {"ar": "الناس والقيادة", "en": "People & leadership"}, "title": {"ar": "تطوير القيادات وتحوّل الموارد البشرية", "en": "Leadership Development & People Transformation"}, "short": {"ar": "People & Culture في شركة تقنية سريعة النمو، وإدارة التدريب والميزانيات والموردين، وتقييم الوظائف وبرامج القيادة كاستشاري.", "en": "People & Culture at a fast-scaling tech company, training budgets and vendors, and job evaluation and leadership programs as a consultant."}, "type": {"ar": "دوام كامل + استشارات مستقلة", "en": "Full-time + independent consulting"}, "m": [{"v": "82", "ar": "وظيفة في مشروع تقييم وظائف بمنهجية Hay", "en": "positions in a Hay job-evaluation project"}, {"v": "16", "ar": "ساعة في برنامج العرض التنفيذي للقادة", "en": "hours in the executive presentation program"}, {"v": "3", "ar": "سنوات رئيسًا للتدريب والتطوير", "en": "years as Head of HR Training & Development"}]}],
+ proof:{
+  qs:[
+   {ar:['هل يستطيع بناء استراتيجية L&D مرتبطة بأهداف الشركة؟','بنيت استراتيجية التعلّم وإطار الكفاءات من الصفر في شركة قابضة بالرياض، والإطار يعمل في 4 عمليات موارد بشرية.'],en:['Can he build an L&D strategy tied to business goals?','Built the learning strategy and competency framework from zero at a Riyadh holding company; the framework runs through 4 HR processes.'],u:'work/enterprise-learning-strategy.html'},
+   {ar:['هل يستطيع قيادة فريق وتوسيع منظومة تعلّم؟','أكاديمية تجزئة لأكثر من 800 مستشار، و12 دفعة على مستوى الجمهورية في 5 شهور، وقيادة فرق مدربين ومراقبي جودة.'],en:['Can he lead a team and scale a learning system?','A retail academy for 800+ consultants, 12 nationwide cohorts in 5 months, and teams of trainers and QA staff led.'],u:'work/retail-learning-academy.html'},
+   {ar:['هل يستطيع إثبات أثر التعلّم بالأرقام؟','تقرير أسبوعي يجمع اختبارات التعلّم وتشخيص المدير مع المبيعات وNPS والمتسوّق الخفي، ويرتّب 3 مستويات إدارية.'],en:['Can he prove learning impact with numbers?','A weekly report combining learning tests and manager diagnosis with sales, NPS and mystery shopper, ranking 3 management levels.'],u:'work/microlearning-performance-system.html'},
+   {ar:['هل يفهم التحوّل الرقمي والذكاء الاصطناعي في التعلّم؟','بنيت منصة معرفة ذكية بشات بوت يجيب من المصادر المعتمدة فقط ولوحة استخدام، دون ترخيص منصة خارجية.'],en:['Does he understand digital and AI in learning?','Built a smart knowledge platform with a chatbot grounded on approved sources and a usage dashboard, with no external platform licence.'],u:'work/ai-knowledge-platform.html'},
+   {ar:['هل يستطيع تقديم حل مؤسسي متكامل؟','4 منتجات استشارية واضحة، من تقييم وظيفة التعلّم حتى تصميم الأكاديمية، تبدأ كلها بتشخيص.'],en:['Can he deliver an integrated enterprise solution?','4 clear consulting products, from an L&D function assessment to academy design, all starting with a diagnosis.'],u:'#services'}
+  ],
+  caps:[
+   {k:'Learning Governance',ar:['حوكمة التعلّم','خطة تدريب وتحليل احتياج سنوي، واعتماد المدربين، وعمليات اختبار وتقييم.|أنظمة إدارة جودة ومراجعات ومؤشرات فعالية للتدريب.|إطار كفاءات يحكم التوظيف والتهيئة والتدريب والأداء.|اختيار مدربين مساعدين لكل فئة منتجات بمعايير.'],en:['Learning governance','Annual training plan and needs analysis, trainer certification, testing and evaluation processes.|Quality-management systems, audits and training-effectiveness KPIs.|A competency framework governing hiring, onboarding, training and performance.|Co-trainers selected per product category against criteria.']},
+   {k:'Learning Analytics',ar:['تحليلات التعلّم','تقارير أسبوعية وشهرية وربع سنوية تربط 6 مصادر بيانات.|لوحة استخدام لمنصة المعرفة حسب الفرع والمستشار.|تقييم إلكتروني بنتائج حسب الفرع ومدير المنطقة والفئة.|قياس الأثر بمستويات كيركباتريك الأربعة.'],en:['Learning analytics','Weekly, monthly and quarterly reports linking 6 data sources.|A knowledge-platform usage dashboard by branch and consultant.|Online assessment results by branch, area manager and category.|Impact measured across the four Kirkpatrick levels.']},
+   {k:'Budget & Vendor Management',ar:['الميزانيات والموردون','ميزانية تدريب بمستحقات تُراجع شهريًا مع المالية.|اختيار الموردين الخارجيين وإدارة أدائهم.|منصة معرفة كاملة بأدوات منخفضة التكلفة دون ترخيص خارجي.'],en:['Budgets & vendors','A training budget with accruals reviewed monthly with finance.|Selecting external vendors and managing their performance.|A full knowledge platform built with low-cost tools and no external licence.']},
+   {k:'Saudi Market',ar:['السوق السعودي','أكثر من 4 سنوات مع شركات في الرياض: إثراء (2021–2024) وImpact (2025–الآن).|برامج في جدة والرياض والمدينة المنورة مع سدكو القابضة.|عملاء سعوديون: Tick & Talk، ومركز حلول الاستدامة، وباسمح.'],en:['Saudi market','4+ years with Riyadh companies: Ithra (2021–2024) and Impact (2025–present).|Programs in Jeddah, Riyadh and Madinah with SEDCO Holding.|Saudi clients: Tick & Talk, Estedama Solutions Center and Basamh.']}
+  ]
+ },
+
  numbers:[
   {v:'5,000',s:'+',ar:'متدرب في مصر والخليج',en:'trainees across Egypt and the Gulf'},
   {v:'12',s:'+',ar:'سنة في التدريب وتطوير الأفراد',en:'years in training and people development'},
-  {v:'800',s:'+',ar:'مستشار مبيعات على منصة التعلّم الذكية التي بنيتها',en:'sales consultants on the AI learning platform I built'},
+  {v:'800',s:'+',ar:'مستشار مبيعات ضمن نطاق مسؤوليتي التعليمية',en:'sales consultants within my learning scope'},
   {v:'12',s:'',ar:'دفعة في برنامج مبيعات التجزئة 2026',en:'cohorts in the 2026 retail sales program'},
   {v:'30',s:'%',ar:'أسرع في تهيئة الموظفين الجدد',en:'faster onboarding through learning design'},
   {v:'~60',s:'',ar:'مدربًا اعتمدتهم للرقابة المالية',en:'trainers certified for the FRA'}
@@ -1150,26 +1176,19 @@ const D = {
   {ar:['قياس','تقييم الأثر والعائد، ومتابعة حتى يتحول التعلّم إلى سلوك.'],en:['Measure','Impact and ROI evaluation, with follow-up until learning becomes behaviour.']}
  ],
  services:{
-  corp:{tab:{ar:'للشركات',en:'Companies'},intro:{ar:'لقادة الموارد البشرية والمبيعات والعمليات الذين يريدون أثرًا واضحًا على الأداء.',en:'For HR, sales and operations leaders who want a visible effect on performance.'},items:[
-   {i:'cart',ar:['برامج مبيعات التجزئة وB2B','من مستشار المبيعات في الفرع إلى المشرفين ومديري المبيعات.','مهارات البيع · الاعتراضات · الإغلاق'],en:['Retail & B2B sales programs','From branch sales consultants to supervisors and sales managers.','Selling · Objections · Closing']},
-   {i:'smile',ar:['تجربة العملاء','برامج خدمة عملاء لمراكز الاتصال والفروع، مبنية على ممارسات COPC.','الخدمة · الشكاوى · الجودة'],en:['Customer experience','Service programs for contact centers and branches, built on COPC practice.','Service · Complaints · Quality']},
-   {i:'compass',ar:['استراتيجية التعلّم والتطوير','خطة L&D سنوية من تحليل الاحتياج حتى الميزانية ومؤشرات القياس.','TNA · خطط سنوية · ROI'],en:['L&D strategy','An annual L&D plan from needs analysis through budget and KPIs.','TNA · Annual plans · ROI']},
-   {i:'layers',ar:['أطر الكفاءات','إطار كفاءات مدمج في التوظيف والتهيئة والتدريب وتقييم الأداء.','التوظيف · التهيئة · الأداء'],en:['Competency frameworks','A framework embedded in hiring, onboarding, training and performance.','Hiring · Onboarding · Performance']},
-   {i:'users',ar:['تأسيس People & Culture','بناء الوظيفة من الصفر: الثقافة، الاتصال الداخلي، والارتباط الوظيفي.','الثقافة · الاتصال الداخلي · Employer branding'],en:['People & Culture setup','Building the function from zero: culture, internal comms and engagement.','Culture · Internal comms · Employer branding']},
-   {i:'spark',ar:['التعلّم المدعوم بالذكاء الاصطناعي','منظومة تعلّم تستخدم أدوات AI لتسريع إنتاج المحتوى والتقييم.','AI for business · E-learning · Peer learning'],en:['AI-enhanced learning','A learning ecosystem that uses AI to speed up content and assessment.','AI for business · E-learning · Peer learning']}
+  consult:{tab:{ar:'استشارات مؤسسية',en:'Consulting'},intro:{ar:'كل منتج استشاري يبدأ بتشخيص المشكلة، وينتهي بمخرج مكتوب ومؤشر نجاح متفق عليه.',en:'Every consulting product starts by diagnosing the problem and ends with a written deliverable and an agreed success measure.'},items:[
+   {n:'L&D Function Assessment',ar:['تقييم وظيفة التعلّم والتطوير','مدير الموارد البشرية أو CHRO','ميزانية تدريب تُصرف بلا ربط واضح بأهداف العمل، ولا صورة عن نضج الوظيفة.','مقابلات مع القيادات، ومراجعة الخطط والميزانية والأنظمة والقياس، وتقييم النضج في 6 محاور: الاستراتيجية، والحوكمة، والكفاءات، والتنفيذ، والتقنية، والقياس.','تقرير نضج + خارطة تطوير لمدة 12 شهرًا بأولويات ومسؤوليات.','خارطة معتمدة من الإدارة، ولكل أولوية مؤشر ومالك.'],en:['L&D Function Assessment','HR Director or CHRO','Training budget spent without a clear link to business goals, and no picture of the function’s maturity.','Leadership interviews; review of plans, budget, systems and measurement; maturity assessment across 6 dimensions: strategy, governance, competencies, delivery, technology and measurement.','A maturity report + a 12-month roadmap with priorities and owners.','A roadmap approved by leadership, with a KPI and an owner for each priority.']},
+   {n:'Retail Sales Capability Diagnostic',ar:['تشخيص قدرات البيع في التجزئة','مدير التجزئة أو مدير المبيعات','أداء غير متساوٍ بين الفروع في التحويل ورضا العملاء والمتسوّق الخفي.','زيارات تشخيص ميدانية، وتقييم المستشارين في البيع والمنتج، ومقابلات مديري الفروع، وتحليل مؤشرات كل فرع.','خريطة فجوات لكل فرع + خطة تحسين: تدريب، وكوتشينج، وأدوات دعم.','مؤشرات متفق عليها قبل وبعد: المتسوّق الخفي، ومعدل التحويل، والبيع الإضافي.'],en:['Retail Sales Capability Diagnostic','Retail or Sales Director','Uneven branch performance in conversion, customer satisfaction and mystery shopping.','Field diagnosis visits, consultant assessment in selling and product, branch-manager interviews and per-branch KPI analysis.','A gap map per branch + an improvement plan: training, coaching and support tools.','Agreed before/after KPIs: mystery shopper, conversion rate and attach rate.']},
+   {n:'Learning Academy Design',ar:['تصميم أكاديمية تعلّم','الشركات الكبيرة ذات الفرق الميدانية','تدريب في شكل أحداث متفرقة، بلا مسارات ولا اعتماد ولا قياس.','هيكل تعلّم حسب الأدوار، ومسارات، وتقييم واعتماد، وتعلّم مصغّر، واختيار التقنية (LMS والذكاء الاصطناعي)، ونموذج الفريق والحوكمة.','Learning Architecture & Roadmap، مع دعم الإطلاق عند الحاجة.','مسارات مفعّلة، ونسب الإكمال والاجتياز، ومؤشر عمل لكل مسار.'],en:['Learning Academy Design','Large companies with frontline teams','Training as scattered events, with no paths, certification or measurement.','Role-based learning architecture, paths, assessment and certification, microlearning, technology choice (LMS and AI), and the team and governance model.','A Learning Architecture & Roadmap, with launch support if needed.','Live paths, completion and pass rates, and a business KPI per path.']},
+   {n:'Leadership Development Programs',ar:['برامج تطوير القيادات','القيادات والمديرون','مديرون يُرقَّون بدون أدوات قيادة، فيتأثر أداء الفرق والاحتفاظ بالموظفين.','تحليل احتياج، وتصميم برنامج (التوجيه، والتفويض، والتغذية الراجعة، والتفكير الاستراتيجي)، ومشروعات تطبيق، ومتابعة مع المدير المباشر.','برنامج كامل + تقرير قياس التطبيق في العمل.','نسبة التطبيق بعد 60–90 يومًا، وتقييم المدير المباشر.'],en:['Leadership Development Programs','Leaders and managers','Managers promoted without leadership tools, hurting team performance and retention.','Needs analysis, program design (coaching, delegation, feedback, strategic thinking), application projects and follow-up with the line manager.','A complete program + an on-the-job application report.','Application rate at 60–90 days and line-manager assessment.']}
   ]},
-  prov:{tab:{ar:'لمراكز ومنصات التدريب',en:'Training providers'},intro:{ar:'لمراكز التدريب والمنصات التعليمية التي تبحث عن مدرب لبرامج جاهزة أو مخصّصة، حضوريًا أو أونلاين.',en:'For training centers and learning platforms that need a trainer for ready-made or custom programs, in person or online.'},items:[
-   {i:'board',ar:['مهارات العرض التنفيذي','برنامج 16 ساعة: السرد، الهيكل البصري، والحضور أمام الإدارة العليا.','Executive presence · Storytelling'],en:['Executive presentation skills','A 16-hour program: narrative, visual structure and presence with senior management.','Executive presence · Storytelling']},
-   {i:'mic',ar:['العرض والإقناع والتواصل','جلسات تفاعلية في العرض، الـ Pitching، والتواصل الفعّال.','Pitching · Public speaking'],en:['Presenting, pitching & communication','Interactive sessions on presenting, pitching and effective communication.','Pitching · Public speaking']},
-   {i:'users',ar:['تدريب المدربين TOT','تأهيل مدربين قادرين على التصميم والتقديم والتقييم.','التصميم · التقديم · التقييم'],en:['Train-the-Trainer','Qualifying trainers who can design, deliver and evaluate.','Design · Delivery · Evaluation']},
-   {i:'target',ar:['القيادة والإدارة','للمشرفين والقادة الجدد: التوجيه، التفويض، وإدارة الأداء.','Coaching · Delegation · Feedback'],en:['Leadership & management','For supervisors and new leaders: coaching, delegation and performance.','Coaching · Delegation · Feedback']},
-   {i:'chat',ar:['المهارات الناعمة','حل المشكلات، كتابة التقارير، والذكاء العاطفي بأسلوب عملي.','حل المشكلات · التقارير · EQ'],en:['Soft skills','Problem solving, business writing and emotional intelligence, practically.','Problem solving · Writing · EQ']},
-   {i:'book',ar:['إنتاج محتوى تعليمي','سيناريو وStoryboard وتسجيل كورسات للمنصات الإلكترونية.','Script · Storyboard · E-learning'],en:['Learning content production','Scripts, storyboards and recorded courses for e-learning platforms.','Script · Storyboard · E-learning']}
-  ]},
-  ind:{tab:{ar:'للأفراد والقادة',en:'Individuals'},intro:{ar:'للمديرين والمتخصصين الذين يريدون عملًا فرديًا على حضورهم ومسارهم المهني.',en:'For managers and professionals who want one-to-one work on their presence and career.'},items:[
-   {i:'mic',ar:['كوتشينج العرض والتقديم','تحضير عرض مهم أمام مجلس إدارة أو مستثمرين، مع تدريب أمام الكاميرا.','جلسات فردية'],en:['Presentation coaching','Preparing a high-stakes talk for a board or investors, rehearsed on camera.','1:1 sessions']},
-   {i:'compass',ar:['الإرشاد المهني','للعاملين في التدريب والموارد البشرية: كيف تبني مسارك وتنتقل للمستوى التالي.','Mentoring'],en:['Career mentoring','For L&D and HR professionals: building your path and stepping up a level.','Mentoring']},
-   {i:'target',ar:['تطوير القادة الجدد','برنامج شخصي لأول 90 يومًا في دور قيادي.','أول 90 يومًا'],en:['New-leader development','A personal program for your first 90 days in a leadership role.','First 90 days']}
+  train:{tab:{ar:'تدريب مستقل',en:'Independent training'},intro:{ar:'التدريب يُصمَّم بنتائج تعلّم محددة: ماذا سيستطيع المشارك أن يفعل بعد البرنامج. حضوري أو أونلاين، بالعربي أو الإنجليزي.',en:'Training is designed around specific learning outcomes: what participants can do afterwards. In person or online, in Arabic or English.'},items:[
+   {i:'board',ar:['العرض التنفيذي','يبني المشارك عرضًا أمام الإدارة العليا بسرد واضح وهيكل بصري وحضور واثق.','16 ساعة · Executive presence'],en:['Executive presentation','Participants build a senior-management presentation with a clear narrative, visual structure and confident presence.','16 hours · Executive presence']},
+   {i:'mic',ar:['العرض والإقناع والتواصل','يقدّم المشارك فكرة أو مشروعًا في دقائق ويقنع جمهوره بها.','Pitching · Storytelling'],en:['Presenting, pitching & communication','Participants pitch an idea or project in minutes and win their audience.','Pitching · Storytelling']},
+   {i:'cart',ar:['مهارات البيع الاستشاري','يكتشف المستشار احتياج العميل ويعرض الحل ويتعامل مع الاعتراضات ويغلق البيع.','تجزئة · B2B'],en:['Consultative selling','Consultants uncover needs, present the solution, handle objections and close.','Retail · B2B']},
+   {i:'smile',ar:['التميّز في خدمة العملاء','يدير المشارك الموقف الصعب والشكوى ويحوّلهما إلى ولاء.','الخدمة · الشكاوى'],en:['Customer service excellence','Participants handle difficult situations and complaints and turn them into loyalty.','Service · Complaints']},
+   {i:'users',ar:['تدريب المدربين TOT','يصمم المدرب جلسته ويقدّمها ويقيس أثرها.','التصميم · التقديم · التقييم'],en:['Train-the-Trainer','Trainers design, deliver and evaluate their own sessions.','Design · Delivery · Evaluation']},
+   {i:'compass',ar:['التفكير الاستراتيجي للمديرين','ينتقل المدير من تشغيل اليوم إلى قرارات ذات أثر أبعد.','للمديرين'],en:['Strategic thinking for managers','Managers move from running the day to decisions with longer-term impact.','For managers']}
   ]}
  },
  videos:[
@@ -1226,13 +1245,14 @@ const D = {
   ['p32',1280,960,'lead','جلسة تدريبية، 2020','Training session, 2020']
  ],
  timeline:[
-  {y:'2026 —',ar:['مدير أول التدريب والتطوير','راية تريد','القاهرة','قيادة تدريب فرق مبيعات التجزئة، ومنها برنامج مستشار مبيعات التجزئة على مستوى مصر.'],en:['Senior Training & Development Manager','Raya Trade','Cairo','Leading training for retail sales teams, including the nationwide Retail Sales Consultant Program.']},
-  {y:'2025 —',ar:['رئيس التعلّم والثقافة والاستراتيجية، ثم مستشار استراتيجية التعلّم (دوام جزئي)','Impact Investment Holding','الرياض','بناء استراتيجية التعلّم من الصفر، إطار كفاءات أساسي، وبرامج تحول ثقافي وتعلّم بين الأقران.'],en:['Head of Learning, Culture & Strategy, then Learning Strategy Consultant (part-time)','Impact Investment Holding','Riyadh','Built the L&D strategy from zero, a core competency framework, and culture-transformation and peer-learning programs.']},
-  {y:'2022 — 2025',ar:['مدير التعلّم والتطوير، ثم مدير أول People & Culture','كرتونة','الجيزة','قيادة الـ People & Culture في شركة تقنية سريعة النمو: التدريب، التعاقب الوظيفي، الاتصال الداخلي، والـ Employer branding.'],en:['L&D Manager, then Senior People & Culture Manager','Cartona','Giza','Led People & Culture at a fast-scaling tech company: training, succession, internal comms and employer branding.']},
-  {y:'2021 — 2024',ar:['مدير التدريب والجودة (دوام جزئي)','إثراء المتحدة لخدمات الأعمال','الرياض','برامج تدريب، أنظمة جودة، ومؤشرات فعالية التدريب، مع قيادة فريق مدربين ومراقبي جودة.'],en:['Training & Quality Manager (part-time)','Ithra United Business Services','Riyadh','Training programs, quality systems and effectiveness KPIs, leading trainers and QA staff.']},
-  {y:'2017 — 2022',ar:['أخصائي تدريب، ثم رئيس الموارد البشرية للتدريب والتطوير','راية لخدمات العملاء','القاهرة','تحليل الاحتياج السنوي، خطط التدريب والميزانيات، واعتماد المدربين لمراكز الاتصال.'],en:['Training Specialist, then Head of HR, Training & Development','Raya CX','Cairo','Annual needs analysis, training plans and budgets, and trainer certification for contact centers.']},
-  {y:'2017 — 2021',ar:['مدرب ومستشار','حلم أكاديمي · Leadership Factory · الرقابة المالية','القاهرة','كورسات أونلاين وكتابة سيناريو، وبرامج المهارات الناعمة والتوعية المالية.'],en:['Instructor & consultant','Helm Academy · Leadership Factory · FRA','Cairo','Online courses and scriptwriting, soft-skills and financial-awareness programs.']},
-  {y:'2012 — 2016',ar:['من خدمة العملاء إلى التدريب','المنصور للسيارات · Universal Group · راية لمراكز الاتصال','القاهرة','ممثل خدمة عملاء، ثم مدير فريق، ثم مدرب مهارات ومعرفة منتج.'],en:['From customer service to training','Al-Mansour Automotive · Universal Group · Raya Contact Center','Cairo','Customer-service representative, then team manager, then soft-skills and product trainer.']}
+  {y:'2026 —',t:{ar:'دوام كامل',en:'Full-time'},ar:['مدير أول التدريب والتطوير','راية تريد','القاهرة','قيادة تدريب فرق مبيعات التجزئة، ومنها برنامج مستشار مبيعات التجزئة على مستوى مصر.'],en:['Senior Training & Development Manager','Raya Trade','Cairo','Leading training for retail sales teams, including the nationwide Retail Sales Consultant Program.']},
+  {y:'2025 —',t:{ar:'دوام كامل ← استشارات',en:'Full-time → Consulting'},ar:['رئيس التعلّم والثقافة والاستراتيجية، ثم مستشار استراتيجية التعلّم','Impact Investment Holding','الرياض','بناء استراتيجية التعلّم من الصفر، إطار كفاءات أساسي، وبرامج تحول ثقافي وتعلّم بين الأقران.'],en:['Head of Learning, Culture & Strategy, then Learning Strategy Consultant','Impact Investment Holding','Riyadh','Built the L&D strategy from zero, a core competency framework, and culture-transformation and peer-learning programs.']},
+  {y:'2024 —',t:{ar:'استشارات مستقلة',en:'Independent Consulting'},ar:['مدرب ومستشار مستقل','Tick & Talk · مركز حلول الاستدامة · Impact L&D · تمكين · بهية × NOK · Orion','مصر والسعودية','العرض والإقناع والسرد القصصي، والتفكير الاستراتيجي للمديرين، وتقييم الوظائف بمنهجية Hay.'],en:['Independent trainer & consultant','Tick & Talk · Estedama · Impact L&D · Tamkein · Baheya × NOK · Orion','Egypt & Saudi Arabia','Presenting, pitching and storytelling, strategic thinking for managers, and Hay job evaluation.']},
+  {y:'2022 — 2025',t:{ar:'دوام كامل',en:'Full-time'},ar:['مدير التعلّم والتطوير، ثم مدير أول People & Culture','كرتونة','الجيزة','قيادة الـ People & Culture في شركة تقنية سريعة النمو: التدريب، التعاقب الوظيفي، الاتصال الداخلي، والـ Employer branding.'],en:['L&D Manager, then Senior People & Culture Manager','Cartona','Giza','Led People & Culture at a fast-scaling tech company: training, succession, internal comms and employer branding.']},
+  {y:'2021 — 2024',t:{ar:'دوام جزئي',en:'Part-time'},ar:['مدير التدريب والجودة','إثراء المتحدة لخدمات الأعمال','الرياض','برامج تدريب، أنظمة جودة، ومؤشرات فعالية التدريب، مع قيادة فريق مدربين ومراقبي جودة.'],en:['Training & Quality Manager','Ithra United Business Services','Riyadh','Training programs, quality systems and effectiveness KPIs, leading trainers and QA staff.']},
+  {y:'2017 — 2022',t:{ar:'دوام كامل',en:'Full-time'},ar:['أخصائي تدريب، ثم رئيس الموارد البشرية للتدريب والتطوير','راية لخدمات العملاء','القاهرة','تحليل الاحتياج السنوي، خطط التدريب والميزانيات، واعتماد المدربين لمراكز الاتصال.'],en:['Training Specialist, then Head of HR, Training & Development','Raya CX','Cairo','Annual needs analysis, training plans and budgets, and trainer certification for contact centers.']},
+  {y:'2017 — 2021',t:{ar:'استشارات مستقلة',en:'Independent Consulting'},ar:['مدرب ومستشار','حلم أكاديمي · Leadership Factory · الرقابة المالية','القاهرة','كورسات أونلاين وكتابة سيناريو، وبرامج المهارات الناعمة والتوعية المالية.'],en:['Instructor & consultant','Helm Academy · Leadership Factory · FRA','Cairo','Online courses and scriptwriting, soft-skills and financial-awareness programs.']},
+  {y:'2012 — 2016',t:{ar:'دوام كامل',en:'Full-time'},ar:['من خدمة العملاء إلى التدريب','المنصور للسيارات · Universal Group · راية لمراكز الاتصال','القاهرة','ممثل خدمة عملاء، ثم مدير فريق، ثم مدرب مهارات ومعرفة منتج.'],en:['From customer service to training','Al-Mansour Automotive · Universal Group · Raya Contact Center','Cairo','Customer-service representative, then team manager, then soft-skills and product trainer.']}
  ],
  recog:[
   {img:'img/p30.webp',ar:['وزير الشباب والرياضة','تكريم بحضور د. أشرف صبحي وزير الشباب والرياضة، ود. محمد عمران رئيس الهيئة العامة للرقابة المالية، عند اعتماد الدفعة الأولى من مدربي التوعية المالية.'],en:['Minister of Youth & Sports','Recognized in the presence of Minister Dr. Ashraf Sobhy and FRA Chairman Dr. Mohamed Omran at the certification of the first Financial Awareness trainers.']},
@@ -1252,7 +1272,7 @@ const D = {
 };
 
 let lang = document.documentElement.lang === 'en' ? 'en' : 'ar';
-let svcTab = 'corp', gFilter = 'all', gExpanded = false, curVideo = 0, who = 'company';
+let svcTab = 'consult', gFilter = 'all', gExpanded = false, curVideo = 0, who = 'company';
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const cap = g => lang === 'ar' ? g[4] : g[5];
@@ -1268,26 +1288,29 @@ function renderTop(){
   const tile = c => '<div class="logo"><div class="logo-tile'+(c.cover?' cover':'')+'">'+(c.logo?'<img src="'+c.logo+'" alt="'+esc(c.n)+'" data-a="'+esc(c.a||c.n.charAt(0))+'" loading="lazy" onerror="var d=document.createElement(\'div\');d.className=\'mono\';d.textContent=this.dataset.a;this.replaceWith(d)">':'<div class="mono">'+esc(c.a)+'</div>')+'</div><span>'+esc(c.n)+'</span></div>';
   [[D.clients.slice(0,half),'#mq1'],[D.clients.slice(half),'#mq2']].forEach(([arr,id]) => { const h = arr.map(tile).join(''); document.querySelector(id+' .mq-track').innerHTML = h + h; });
 }
-let csI = 0;
-function renderCase(){
-  $('#csTabs').innerHTML = D.cases.map((c,i) => '<button class="tab" role="tab" type="button" data-i="'+i+'" aria-selected="'+(i===csI)+'">'+esc(c.tab[lang])+'</button>').join('');
-  const c = D.cases[csI];
-  $('#csClient').textContent = c.client[lang]; $('#csTitle').textContent = c.title[lang]; $('#csLead').textContent = c.lead[lang];
-  $('#csSteps').innerHTML = c.steps.map(x => '<li><b>'+esc(x[lang][0])+'</b><p>'+esc(x[lang][1])+'</p></li>').join('');
-  $('#csBig').textContent = c.big.v; $('#csBigL').textContent = c.big[lang];
-  $('#csNums').innerHTML = c.nums.map(n => '<div><b>'+esc(n.v)+'</b><span>'+esc(n[lang])+'</span></div>').join('');
-  $('#csParts').innerHTML = c.parts[lang].map(x => '<span>'+esc(x)+'</span>').join('');
-}
 function renderAbout(){
   $('#eduList').innerHTML = D.edu.map(e => '<div class="cred"><b>'+esc(e[lang][0])+'</b><span>'+esc(e[lang][1])+'</span></div>').join('');
   $('#certList').innerHTML = D.certs[lang].map(c => '<span>'+esc(c)+'</span>').join('');
 }
 function renderServices(){
+  if (!D.services[svcTab]) svcTab = 'consult';
   $('#svcTabs').innerHTML = Object.entries(D.services).map(([k,v]) => '<button class="tab" role="tab" type="button" data-k="'+k+'" aria-selected="'+(k===svcTab)+'">'+esc(v.tab[lang])+'</button>').join('');
   const g = D.services[svcTab];
   $('#svcIntro').textContent = g.intro[lang];
-  $('#svcGrid').innerHTML = g.items.map(it => { const x = it[lang]; return '<article class="svc"><div class="svc-ico">'+svg(it.i)+'</div><h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p><small>'+esc(x[2])+'</small></article>'; }).join('');
+  const L = lang==='ar' ? ['العميل المناسب','المشكلة','ما سأنفذه','ما ستحصل عليه','مقياس النجاح'] : ['Right client','Problem solved','What I deliver','What you get','Success measure'];
+  if (svcTab==='consult'){
+    $('#svcGrid').className = 'prod-grid';
+    $('#svcGrid').innerHTML = g.items.map(it => { const x = it[lang]; return '<article class="prod"><h3><small>'+esc(it.n)+'</small>'+esc(x[0])+'</h3><dl>'+L.map((l,k)=>'<div><dt>'+l+'</dt><dd>'+esc(x[k+1])+'</dd></div>').join('')+'</dl><a class="btn btn-line" href="#contact">'+T[lang]['sv.start']+'</a></article>'; }).join('');
+  } else {
+    $('#svcGrid').className = 'svc-grid';
+    $('#svcGrid').innerHTML = g.items.map(it => { const x = it[lang]; return '<article class="svc"><div class="svc-ico">'+svg(it.i)+'</div><h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p><small>'+esc(x[2])+'</small></article>'; }).join('');
+  }
   $('#steps').innerHTML = D.steps.map(s => '<li><b>'+esc(s[lang][0])+'</b><p>'+esc(s[lang][1])+'</p></li>').join('');
+}
+function renderWork(){
+  $('#wkList').innerHTML = D.work.map(w => '<li class="wk"><span class="wk-n">'+w.n+'</span><div class="wk-main"><span class="wk-tag">'+esc(w.tag[lang])+'</span><h3>'+esc(w.title[lang])+'</h3><p>'+esc(w.short[lang])+'</p><small>'+esc(w.type[lang])+'</small></div><div class="wk-m">'+w.m.map(m=>'<div><b>'+esc(m.v)+'</b><span>'+esc(m[lang])+'</span></div>').join('')+'</div><a class="btn btn-line" href="work/'+w.slug+'.html'+(lang==='en'?'#en':'')+'">'+T[lang]['wk.read']+'</a></li>').join('');
+  $('#pfQs').innerHTML = D.proof.qs.map((q,i) => '<a class="pf-q" href="'+q.u+'"><i>0'+(i+1)+'</i><b>'+esc(q[lang][0])+'</b><p>'+esc(q[lang][1])+'</p><span>'+T[lang]['pf.see']+'</span></a>').join('');
+  $('#pfCaps').innerHTML = D.proof.caps.map(c => '<article class="cap"><h4><small>'+esc(c.k)+'</small>'+esc(c[lang][0])+'</h4><ul>'+c[lang][1].split('|').map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></article>').join('');
 }
 function setVideo(i, play){
   curVideo = i; const v = D.videos[i], p = $('#player');
@@ -1316,7 +1339,7 @@ function renderGallery(){
   mb.textContent = gExpanded ? T[lang]['ga.less'] : T[lang]['ga.more'];
 }
 function renderJourney(){
-  $('#timeline').innerHTML = D.timeline.map(t => { const x = t[lang]; return '<li><span class="yr">'+t.y+'</span><div class="body"><h3>'+esc(x[0])+'</h3><span class="org">'+esc(x[1])+' <small>· '+esc(x[2])+'</small></span><p>'+esc(x[3])+'</p></div></li>'; }).join('');
+  $('#timeline').innerHTML = D.timeline.map(t => { const x = t[lang]; return '<li><span class="yr">'+t.y+(t.t?'<em>'+esc(t.t[lang])+'</em>':'')+'</span><div class="body"><h3>'+esc(x[0])+'</h3><span class="org">'+esc(x[1])+' <small>· '+esc(x[2])+'</small></span><p>'+esc(x[3])+'</p></div></li>'; }).join('');
   $('#recGrid').innerHTML = D.recog.map(r => '<article class="rec-card"><div class="ph"><img src="'+r.img+'" alt="" loading="lazy"></div><h3>'+esc(r[lang][0])+'</h3><p>'+esc(r[lang][1])+'</p></article>').join('');
 }
 function renderContact(){
@@ -1509,7 +1532,7 @@ wizEl.addEventListener('click', e => {
   if (act==='again'){ Object.assign(TA,{teams:[],rate:{},mat:{},goal:-1,format:-1,language:-1,notes:''}); tnaStep=0; tnaDone=false; tnaMode='diag'; tnaSendState='idle'; tnaErr=''; TA.who=0; renderTNA(); }
 });
 
-function renderAll(){ applyStatic(); renderTNA(); renderTop(); renderCase(); renderAbout(); renderServices(); renderFeature(); renderPrograms(); renderGallery(); renderJourney(); renderContact(); }
+function renderAll(){ applyStatic(); renderTNA(); renderTop(); renderAbout(); renderServices(); renderWork(); renderFeature(); renderPrograms(); renderGallery(); renderJourney(); renderContact(); }
 function setLang(l){
   lang = l; document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
   try{ localStorage.setItem('ha-lang', l); }catch(e){}
@@ -1519,7 +1542,7 @@ function setLang(l){
 document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
 $('#menuBtn').addEventListener('click', () => { const o = $('#navLinks').classList.toggle('open'); $('#menuBtn').setAttribute('aria-expanded', o); });
 $('#navLinks').addEventListener('click', e => { if (e.target.closest('a')){ $('#navLinks').classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded', false); } });
-$('#csTabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (b){ csI = +b.dataset.i; renderCase(); } });
+
 $('#svcTabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (b){ svcTab = b.dataset.k; renderServices(); } });
 $('#playlist').addEventListener('click', e => { const b = e.target.closest('.pl-item'); if (b) setVideo(+b.dataset.i, true); });
 $('#filters').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b){ gFilter = b.dataset.f; renderGallery(); } });

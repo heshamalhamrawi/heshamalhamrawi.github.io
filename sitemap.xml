@@ -24,4 +24,10 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url><loc>https://heshamalhamrawi.github.io/work/retail-learning-academy.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://heshamalhamrawi.github.io/work/microlearning-performance-system.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://heshamalhamrawi.github.io/work/ai-knowledge-platform.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://heshamalhamrawi.github.io/work/enterprise-learning-strategy.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://heshamalhamrawi.github.io/work/leadership-people-transformation.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://heshamalhamrawi.github.io/cv/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
