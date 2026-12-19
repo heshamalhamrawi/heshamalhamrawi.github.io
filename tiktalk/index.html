@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- بيانات الدليل (الأسعار والسياسات): بتتعدل من شاشة المشرف جوه الملف، مش من هنا -->
+<!-- ربط الشيت: api = رابط الـ Web app من Apps Script، sheet = رابط الشيت. لو api فاضي الدليل بيشتغل لوحده من غير شيت -->
+<script id="tt-config" type="application/json">{"api":"","sheet":"https://docs.google.com/spreadsheets/d/1h07b8lVRkyNuVPXJ8mzNAfs27hr5TvoSKhGKj31Z9Gs/edit"}</script>
+<script id="tt-facts" type="application/json">
+{
+ "price_group": "2,800",
+ "agent_group": "2,500",
+ "max_group": "2,250",
+ "price_121": "2,000",
+ "agent_121": "1,800",
+ "max_121": "1,500",
+ "discount_rule": "",
+ "offer_group": "",
+ "offer_121": "",
+ "offer_end": "",
+ "payment": "تابي أو تمارا، حتى 6 أشهر",
+ "payment_link": "",
+ "dates": "",
+ "cities": "",
+ "hotel": "",
+ "practice": "لقاء ممارسة كل شهر لمدة 3 أشهر داخل مجتمع تيك آند توك",
+ "practice_len": "",
+ "session_len": "",
+ "sessions_window": "",
+ "jeddah_121": "",
+ "certificate": "",
+ "refund": "",
+ "postpone": "",
+ "extra_sessions": "",
+ "intro_day": "",
+ "group_offer": "",
+ "company_invoice": "",
+ "client_names": "",
+ "reps": "مكرم\nملك\nرامي",
+ "_at": 0
+}
+</script>
+<title>تيك آند توك · دليل مكالمة البيع</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool for phone-sales reps, used live during calls and for study
+   IDEA a call card from the tick&talk world: black header, white page, one orange mark for "say this"
+   PICTURE the live call card: stage rail + the line to say + the customer's possible answers as buttons
+   COLOUR white ground, ink #111, tick&talk black #0d0d0d, orange #FC7400 (text #B04E00), amber for missing data, red for forbidden
+   TYPE IBM Plex Sans Arabic throughout
+   LAYOUT laptop: call card wide + notes column; phone: stage rail, card, notes under it */
+:root{color-scheme:light;--o:#FC7400;--ot:#B04E00;--ink:#111;--mut:#5b5b58;--line:#e4e4e0;--soft:#fff4ea;--p:#f5f5f3;--blk:#0d0d0d;--miss:#fff6d6;--missi:#5a4300;--missl:#e6c548;--bad:#fdeeee;--badi:#8a1c1c;--ok:#1f6b3a;--okb:#eaf5ee}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:#fff;color:var(--ink);font:400 16.5px/1.75 "IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{line-height:1.3;margin:0}
+p{margin:0 0 .5em}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(16px,3vw)}
+.top{background:var(--blk);color:#fff;position:sticky;top:0;z-index:20}
+.topin{display:flex;align-items:center;gap:18px;padding-block:12px;flex-wrap:wrap}
+.logo{height:24px;width:auto;filter:invert(1);display:block}
+.top h1{font-size:16px;font-weight:600;color:#d6d6d2;margin-inline-end:auto}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{background:transparent;border:1px solid #333;color:#e9e9e6;border-radius:99px;padding:7px 16px;min-height:40px;cursor:pointer;font-weight:600;font-size:15px}
+.tab[aria-selected=true]{background:var(--o);border-color:var(--o);color:#111}
+.view{display:none;padding-block:22px 60px}
+.view.on{display:block}
+.lede{color:var(--mut);max-width:62em;margin-bottom:14px}
+h2.sec{font-size:clamp(24px,2.6vw,32px);margin:6px 0 10px}
+h3{font-size:19px;margin:22px 0 8px}
+.miss{display:inline-block;background:var(--miss);color:var(--missi);border:1px solid var(--missl);border-radius:6px;padding:0 7px;font-weight:600;font-size:.92em}
+.ph{background:var(--p);border:1px dashed #c9c9c3;border-radius:6px;padding:0 6px;color:var(--mut)}
+.v{background:var(--soft);color:var(--ot);border-radius:6px;padding:0 4px;font-weight:600}
+.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer;font-weight:600}
+.btn:hover{border-color:var(--ink)}
+.btn.pri{background:var(--blk);color:#fff;border-color:var(--blk)}
+.btn.pri:hover{background:#333}
+.btn.org{background:var(--o);border-color:var(--o);color:#111}
+.btn.sm{min-height:36px;padding:4px 12px;font-size:14px}
+.btn.ghost{background:transparent}
+/* call view */
+.rail{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px}
+.rail button{flex:none;border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 14px;min-height:40px;cursor:pointer;font-size:14.5px;white-space:nowrap}
+.rail button b{font-weight:700;margin-inline-end:6px;color:var(--mut)}
+.rail button.cur{background:var(--blk);color:#fff;border-color:var(--blk)}
+.rail button.cur b{color:var(--o)}
+.rail button.done{border-color:var(--o)}
+.callgrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.card{border:1px solid var(--line);border-radius:16px;padding:20px 22px;background:#fff}
+.node .stg{font-size:14px;color:var(--mut);font-weight:600}
+.node h3{font-size:22px;margin:2px 0 14px}
+.say{background:var(--soft);border-inline-start:4px solid var(--o);border-radius:10px;padding:14px 16px;font-size:18.5px;line-height:1.85;margin-bottom:12px}
+.say .lab,.tip .lab,.alt .lab{display:block;font-size:13px;font-weight:700;color:var(--ot);margin-bottom:2px}
+.alt{background:var(--p);border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.alt .lab{color:var(--mut)}
+.tip{border:1px dashed #cfcfc9;border-radius:10px;padding:10px 14px;margin-bottom:12px;color:#333;font-size:15.5px}
+.tip .lab{color:var(--mut)}
+.no{background:var(--bad);color:var(--badi);border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:15.5px}
+.no .lab{display:block;font-size:13px;font-weight:700}
+.capt{margin:8px 0 12px}
+.capt label{display:block;font-size:14px;font-weight:600;color:var(--mut);margin-bottom:4px}
+.capt input{width:100%;border:1.5px solid var(--o);border-radius:10px;padding:8px 12px;font-size:16px;min-height:44px}
+.capt textarea{width:100%;min-height:64px;border:1.5px solid var(--o);border-radius:10px;padding:8px 12px;font-size:16px;resize:vertical}
+.ans{margin-top:16px}
+.ans .q{font-size:14px;font-weight:700;color:var(--mut);margin-bottom:8px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.opt{text-align:start;border:1.5px solid var(--ink);background:#fff;border-radius:12px;padding:10px 14px;min-height:48px;cursor:pointer;font-weight:600;font-size:15.5px;line-height:1.45}
+.opt:hover{background:var(--blk);color:#fff}
+.opt small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.opt:hover small{color:#ccc}
+.nav2{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.side{display:grid;gap:14px;position:sticky;top:78px}
+.side h4{font-size:15.5px;margin-bottom:8px}
+.fld{margin-bottom:9px}
+.fld label{display:block;font-size:13.5px;color:var(--mut);font-weight:600;margin-bottom:2px}
+.fld input,.fld select,.fld textarea{width:100%;border:1px solid #cfcfca;border-radius:9px;padding:7px 10px;font-size:16px;background:#fff}
+.fld textarea{min-height:44px;resize:vertical}
+.objs{display:block}
+.objs button{border:1px solid var(--line);background:var(--p);border-radius:99px;padding:5px 12px;min-height:36px;cursor:pointer;font-size:14px}
+.objs button:hover{background:var(--blk);color:#fff}
+.objs .objrow{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.ogh{font-size:13px;font-weight:700;color:var(--mut);margin:4px 0 6px}
+.og{margin-bottom:10px}
+.opt.win{border-color:var(--o);background:var(--soft)}
+.opt.win:hover{background:var(--o);color:#111}
+.logbox{display:grid;gap:6px;border:1.5px solid var(--ink);border-radius:12px;padding:12px 14px;margin-top:14px}
+.logbox span{font-size:14.5px;color:var(--mut)}
+.logbox label{font-size:13.5px;font-weight:600;color:var(--mut)}
+.logbox textarea{width:100%;border:1px solid #cfcfca;border-radius:9px;padding:7px 10px;font-size:15px}
+.logbox.done{border-color:var(--ok);background:var(--okb);color:var(--ok);font-weight:600}
+.retnote{font-size:14px;color:var(--mut);background:var(--p);border-radius:8px;padding:4px 10px;display:inline-block}
+.node{scroll-margin-top:84px}
+.wa{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fff}
+.wa h4{font-size:15px;margin-bottom:6px}
+.wa .txt{white-space:pre-wrap;font-size:15.5px;background:#f0f7f1;border-radius:8px;padding:10px 12px;margin-bottom:8px}
+.crit{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 12px}
+.crit th,.crit td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:start;vertical-align:top}
+.crit th{font-size:13.5px;color:var(--mut)}
+.proofs{display:grid;gap:6px;margin-bottom:12px}
+.proofs label{display:flex;gap:8px;align-items:flex-start;background:var(--p);border-radius:10px;padding:8px 12px;cursor:pointer}
+/* tables */
+.tw{overflow-x:auto;margin:6px 0 14px}
+table.t{border-collapse:collapse;width:100%;font-size:15.5px}
+table.t th{background:var(--blk);color:#fff;font-weight:600;font-size:14px;padding:9px 10px;text-align:start}
+table.t td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top}
+table.t tr:nth-child(even) td{background:#fafaf8}
+td.okc{color:var(--ok)}
+td.noc{color:var(--badi)}
+.refnav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;position:sticky;top:64px;background:#fff;padding:8px 0;z-index:5;border-bottom:1px solid var(--line)}
+.refnav a{font-size:14px;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:4px 12px}
+.refnav a:hover{border-color:var(--o)}
+.refsec{scroll-margin-top:130px;margin-bottom:28px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+ul.clean{margin:0;padding-inline-start:1.2em}
+ul.clean li{margin-bottom:4px}
+/* training */
+.ex{border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.ex .bad{background:var(--bad);border-radius:10px;padding:8px 12px}
+.ex .good{background:var(--okb);border-radius:10px;padding:8px 12px}
+.ex .lab{display:block;font-size:12.5px;font-weight:700}
+.ex .bad .lab{color:var(--badi)}.ex .good .lab{color:var(--ok)}
+.ex h4{font-size:16.5px}
+.ex .why{font-size:14.5px;color:var(--mut)}
+.quiz .qq{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.quiz .qq h4{font-size:16.5px;margin-bottom:10px}
+.quiz .qo{display:block;width:100%;text-align:start;border:1px solid #cfcfca;background:#fff;border-radius:10px;padding:9px 12px;margin-bottom:6px;cursor:pointer;min-height:44px}
+.quiz .qo.r{background:var(--okb);border-color:var(--ok)}
+.quiz .qo.w{background:var(--bad);border-color:var(--badi)}
+.quiz .fb{font-size:15px;margin-top:6px}
+.score{font-size:20px;font-weight:700}
+/* supervisor */
+.gate{max-width:420px;margin:30px auto;text-align:center}
+.gate input{width:100%;border:1.5px solid var(--ink);border-radius:10px;padding:10px 12px;font-size:17px;margin:12px 0;text-align:center}
+.subtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.subtabs button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 16px;min-height:44px;cursor:pointer;font-weight:600}
+.subtabs button[aria-selected=true]{background:var(--blk);color:#fff;border-color:var(--blk)}
+.status{font-size:14px;padding:8px 12px;border-radius:10px;margin-bottom:12px}
+.status.warn{background:var(--miss);color:var(--missi)}
+.status.okk{background:var(--okb);color:var(--ok)}
+.stage{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.stage .sh{display:flex;justify-content:space-between;gap:10px;background:var(--p);padding:9px 14px;font-weight:700}
+.stage .sh span{color:var(--mut);font-weight:600;font-size:14px;white-space:nowrap}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 14px;border-top:1px solid var(--line);flex-wrap:wrap}
+.seg{display:flex;border:1px solid #cfcfca;border-radius:10px;overflow:hidden;flex:none}
+.seg button{border:0;background:#fff;min-width:44px;min-height:40px;cursor:pointer;font-weight:600;border-inline-start:1px solid #cfcfca}
+.seg button:first-child{border-inline-start:0}
+.seg button.on{background:var(--blk);color:#fff}
+.critlist label{display:flex;gap:8px;align-items:flex-start;padding:6px 0}
+.result{position:sticky;top:78px}
+.big{font-size:44px;font-weight:700;line-height:1}
+.band{display:inline-block;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--p)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi b{display:block;font-size:30px;line-height:1.1}
+.kpi span{font-size:14px;color:var(--mut)}
+.bars .row{display:grid;grid-template-columns:150px minmax(0,1fr) 52px;gap:10px;align-items:center;margin-bottom:8px;font-size:15px}
+.bars .tr{height:14px;background:var(--p);border-radius:99px;overflow:hidden}
+.bars .tr i{display:block;height:100%;background:var(--o)}
+.bars .n{font-weight:700;text-align:end;white-space:nowrap}
+.setgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px}
+.setgrid .fld.wide{grid-column:1/-1}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--blk);color:#fff;padding:10px 18px;border-radius:12px;font-weight:600;z-index:50;display:none}
+@media(max-width:980px){.callgrid{grid-template-columns:minmax(0,1fr)}.side,.result{position:static}.g3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:640px){body{font-size:16px}.g2,.g3,.setgrid{grid-template-columns:minmax(0,1fr)}.say{font-size:17px}.card{padding:16px}.top h1{display:none}.bars .row{grid-template-columns:96px minmax(0,1fr) 44px}.refnav{top:100px}}
+@media print{.top,.rail,.nav2,.side{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap topin">
+<img class="logo" src="data:image/png;base64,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" alt="tick&amp;talk">
+<h1>دليل مكالمة البيع</h1>
+<nav class="tabs" role="tablist" aria-label="أقسام الدليل">
+<button class="tab" role="tab" data-v="call" aria-selected="true">المكالمة</button>
+<button class="tab" role="tab" data-v="ref" aria-selected="false">المرجع</button>
+<button class="tab" role="tab" data-v="learn" aria-selected="false">المذاكرة</button>
+<button class="tab" role="tab" data-v="sup" aria-selected="false">المشرف</button>
+</nav>
+</div></header>
+
+<main class="wrap">
+<!-- CALL -->
+<section class="view on" id="v-call">
+<div class="rail" id="rail"></div>
+<div class="callgrid">
+<div>
+<article class="card node" id="node" aria-live="polite"></article>
+</div>
+<aside class="side">
+<div class="card">
+<h4>بيانات المكالمة</h4>
+<p style="font-size:14px;color:var(--mut)">اكتب وإنت بتكلم العميل. الكلام ده بيتحط لوحده في السكريبت ورسايل الواتساب.</p>
+<div class="fld"><label for="f-rep">اسمك في الفريق (بيتسجل بيه في الشيت)</label><select id="f-rep"></select></div>
+<div class="fld"><label for="f-name">اسم العميل</label><input id="f-name" data-k="name" autocomplete="off"></div>
+<div class="fld"><label for="f-me">اسمك (زي ما هتقدّم نفسك)</label><input id="f-me" data-k="me" autocomplete="off"></div>
+<div class="fld"><label for="f-sit">الوضع: شغله ومواقف العرض</label><textarea id="f-sit" data-k="sit"></textarea></div>
+<div class="fld"><label for="f-prob">المشكلة بكلامه</label><textarea id="f-prob" data-k="prob"></textarea></div>
+<div class="fld"><label for="f-impact">الأثر</label><textarea id="f-impact" data-k="impact"></textarea></div>
+<div class="fld"><label for="f-goal">الهدف والتوقيت</label><textarea id="f-goal" data-k="goal"></textarea></div>
+<div class="fld"><label for="f-prog">البرنامج المرشّح</label><select id="f-prog" data-k="prog"><option value="">لسه</option><option value="group">الماستر كلاس الجماعي</option><option value="121">الـ One-to-One</option></select></div>
+<div class="fld"><label for="f-cohort">الموعد أو المجموعة اللي اختارها</label><input id="f-cohort" data-k="cohort" autocomplete="off"></div>
+<div class="fld"><label for="f-email">البريد الإلكتروني</label><input id="f-email" data-k="email" type="email" dir="ltr" autocomplete="off"></div>
+<div class="fld"><label for="f-when">ميعاد المتابعة أو الدفع (يوم وساعة)</label><input id="f-when" data-k="when" placeholder="مثال: الأحد الساعة 7 مساءً" autocomplete="off"></div>
+<button class="btn sm" id="newcall" type="button">مكالمة جديدة (امسح البيانات)</button>
+</div>
+<div class="card">
+<h4>العميل اعترض؟ اضغط على الاعتراض</h4><p style="font-size:13.5px;color:var(--mut);margin-bottom:8px">بعد الرد هترجع لنفس المكان اللي كنت فيه في المكالمة.</p>
+<div class="objs" id="objs"></div>
+</div>
+</aside>
+</div>
+</section>
+
+<!-- REFERENCE -->
+<section class="view" id="v-ref">
+<h2 class="sec">المرجع: كل المعلومات المؤكدة</h2>
+<p class="lede">قول اللي مكتوب هنا بس. أي خانة عليها <span class="miss">⚠ ناقص</span> معناها إن المعلومة لسه ما اتأكدتش: ما تقولش فيها رقم ولا وعد، وقول للعميل «سأتأكد لك وأرسلها مكتوبة اليوم».</p>
+<nav class="refnav" aria-label="أقسام المرجع">
+<a href="#r-co">الشركة والمدرب</a><a href="#r-group">الجماعي</a><a href="#r-121">الـ One-to-One</a><a href="#r-prob">المشكلة ← الحل</a><a href="#r-pick">جماعي ولا فردي</a><a href="#r-price">السعر والسياسات</a><a href="#r-wa">رسايل الواتساب</a><a href="#r-rules">قواعد المكالمة</a>
+</nav>
+<div id="refbody"></div>
+</section>
+
+<!-- LEARN -->
+<section class="view" id="v-learn">
+<h2 class="sec">المذاكرة: اتعلم من مكالمات حقيقية</h2>
+<p class="lede">الأمثلة دي من 31 مكالمة حقيقية للفريق، من غير أسماء. كل مثال فيه اللي اتقال، وليه ضيّع البيعة، والجملة الأحسن. وفي الآخر اختبار قصير تقيس بيه نفسك.</p>
+<div class="g2" id="examples"></div>
+<h3>اختبر نفسك</h3>
+<div class="quiz" id="quiz"></div>
+<p><span class="score" id="qscore"></span> <button class="btn sm" id="qreset" type="button">أعد الاختبار</button></p>
+</section>
+
+<!-- SUPERVISOR -->
+<section class="view" id="v-sup">
+<div class="gate card" id="gate">
+<h2 class="sec" style="font-size:24px">منطقة المشرف</h2>
+<p class="lede" style="margin:0">التقييمات ولوحة الأداء وتعديل الأسعار والبيانات.</p>
+<label for="code" style="display:block;margin-top:10px;font-weight:600">كود الدخول</label>
+<input id="code" type="password" autocomplete="off">
+<button class="btn pri" id="enter" type="button" style="width:100%">دخول</button>
+<p id="gatemsg" style="color:var(--badi);margin-top:8px"></p>
+</div>
+<div id="supin" hidden>
+<div id="dbstatus"></div>
+<div class="subtabs" role="tablist">
+<button data-s="eval" aria-selected="true">تقييم مكالمة</button>
+<button data-s="dash" aria-selected="false">لوحة الأداء</button>
+<button data-s="set" aria-selected="false">الأسعار والبيانات</button>
+<button id="logout" type="button" style="margin-inline-start:auto">خروج</button>
+</div>
+<div id="s-eval"></div>
+<div id="s-dash" hidden></div>
+<div id="s-set" hidden></div>
+</div>
+</section>
+</main>
+<footer class="wrap" style="color:var(--mut);font-size:13.5px;padding-bottom:24px" id="ver"></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ============ DEFAULT DATA (fallback when the shared settings can't load) ============ */
+const SRC = "<!DOCTYPE html>\n" + document.documentElement.outerHTML; // نسخة الملف الأصلية عشان نطلّع منها ملف محدّث
+const DEF = {price_group:"",agent_group:"",max_group:"",price_121:"",agent_121:"",max_121:"",discount_rule:"",offer_group:"",offer_121:"",offer_end:"",payment:"",payment_link:"",dates:"",cities:"",hotel:"",practice:"",practice_len:"",session_len:"",sessions_window:"",jeddah_121:"",certificate:"",refund:"",postpone:"",extra_sessions:"",intro_day:"",group_offer:"",company_invoice:"",client_names:"",reps:""};
+let FILEF = {}; try{ FILEF = JSON.parse(document.getElementById("tt-facts").textContent) }catch(e){}
+const FIELDS = [
+ ["الأسعار (بالريال)",[["price_group","سعر الجماعي","الرقم اللي المستشار يقوله أول مرة"],["agent_group","الجماعي: أقل سعر يقدر المستشار ينزله","من غير موافقة"],["max_group","الجماعي: أقصى خصم","بموافقة المشرف"],["price_121","سعر الـ One-to-One",""],["agent_121","الـ One-to-One: أقل سعر للمستشار",""],["max_121","الـ One-to-One: أقصى خصم",""],["discount_rule","قاعدة الخصم ومين يوافق","مثال: أقصى خصم بموافقة مدير المبيعات بس",1]]],
+ ["عرض الشهر",[["offer_group","سعر عرض الجماعي",""],["offer_121","سعر عرض الـ One-to-One",""],["offer_end","آخر يوم في العرض","مثال: 31 ديسمبر"]]],
+ ["الدفع",[["payment","طرق الدفع والتقسيط",""],["payment_link","لينك الدفع: إزاي المستشار يطلّعه أو يجيبه","مثال: من لوحة الدفع، أو يطلبه من المشرف",1]]],
+ ["الدفعات والمكان",[["dates","مواعيد المجموعات الجاية","مثال: الرياض 9 و10 يناير",1],["cities","مدن المجموعات",""],["hotel","الفندق للدفعة الجاية",""],["practice","لقاءات الممارسة بعد التدريب","",1],["practice_len","مدة لقاء الممارسة",""],["session_len","مدة الجلسة الفردية",""],["sessions_window","الجلسات الفردية تخلص في قد إيه",""],["jeddah_121","الـ One-to-One متاح في جدة؟","اكتب نعم، أو سيبها فاضية"]]],
+ ["السياسات",[["certificate","الشهادة: فيه ولا لأ، ومين بيصدرها","",1],["refund","سياسة الاسترجاع","",1],["postpone","سياسة التأجيل لمجموعة تانية","",1],["extra_sessions","جلسات إضافية وسعرها",""],["intro_day","يوم تعريفي مجاني","سيبها فاضية لو مفيش"],["group_offer","عرض الشركات أو أكتر من شخص","",1],["company_invoice","عرض سعر أو فاتورة للشركات","إزاي ومين بيطلّعها",1],["client_names","مسموح نذكر أسماء العملاء (أرامكو وغيرها)؟","اكتب نعم، أو سيبها فاضية"]]],
+ ["الفريق",[["reps","أسماء المستشارين (اسم في كل سطر)","بتظهر في استمارة التقييم ولوحة الأداء",1]]]
+];
+let F = Object.assign({}, DEF, FILEF);
+/* ============ CLOUD (Google Sheet) ============ */
+let CFG={}; try{CFG=JSON.parse(document.getElementById("tt-config").textContent)}catch(e){}
+const API=(CFG.api||"").trim(), CLOUD=!!API;
+let REMOTE_AT=0;
+try{const c=JSON.parse(localStorage.getItem("tt-remote")||"null"); if(CLOUD&&c&&c.s){F=Object.assign({},DEF,FILEF,c.s);REMOTE_AT=c.t||0;}}catch(e){}
+async function api(body){
+  const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body),redirect:"follow"});
+  const j=await r.json(); if(!j.ok) throw new Error(j.error||"error"); return j;
+}
+async function loadRemote(){
+  if(!CLOUD) return;
+  try{
+    const r=await fetch(API+(API.includes("?")?"&":"?")+"a=settings",{redirect:"follow"}); const j=await r.json();
+    if(j.ok&&j.settings){F=Object.assign({},DEF,FILEF,j.settings);REMOTE_AT=Date.now();try{localStorage.setItem("tt-remote",JSON.stringify({s:j.settings,t:REMOTE_AT}))}catch(e){}
+      renderNode();renderRef();renderFoot();syncRep();if(!$("#s-set").hidden)renderSet();}
+  }catch(e){ toast("مش قادر أوصل للشيت دلوقتي. الدليل شغال بآخر أسعار اتحمّلت"); }
+}
+const fv = k => (F[k] || "").toString().trim();
+
+/* ============ helpers ============ */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toast = m => {const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display="none",2600);};
+function download(text,name,type){const b=new Blob([text],{type:type+";charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);}
+const store = {get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* call notes */
+/* ============ CALL NOTES ============ */
+let N = Object.assign({name:"",me:"",sit:"",prob:"",impact:"",goal:"",prog:"",when:"",topic:"",email:"",cohort:""}, store.get("tt-notes", {}));
+const PH = {name:"[اسم العميل]",me:"[اسمك]",sit:"[وضعه]",prob:"[المشكلة بكلامه]",impact:"[الأثر بكلامه]",goal:"[هدفه وموقفه القريب]",when:"[اليوم والساعة]",topic:"[أهم موضوع له]",prog:"[البرنامج]",email:"[البريد]",cohort:"[الموعد المختار]"};
+const progName = () => N.prog==="121" ? "الماستر كلاس الخاص (One-to-One)" : N.prog==="group" ? "الماستر كلاس الجماعي" : "";
+const is121 = () => N.prog==="121";
+const priceKey = () => is121() ? "price_121" : "price_group";
+const offerKey = () => is121() ? "offer_121" : "offer_group";
+const agentKey = () => is121() ? "agent_121" : "agent_group";
+const maxKey = () => is121() ? "max_121" : "max_group";
+const VAL = {
+ group:"أسبوع تمهيدي يتواصل معك فيه المدرب فردياً ويُضبط المحتوى على مستواك، ثم يومان تدريب حضوري في مجموعة من 15 مشاركاً فقط تقدّم فيهما عرضاً بعد كل محاضرة وتأخذ ملاحظات مباشرة من المدرب، ثم لقاءات ممارسة بعد التدريب حتى تثبت المهارة",
+ "121":"6 جلسات فردية مع المدرب على عروضك الحقيقية من عملك، بمواعيد حسب جدولك، وملاحظات تفصيلية في كل جلسة، ومعها جلستان جماعيتان تطبّق فيهما أمام جمهور حقيقي"
+};
+// conditional pieces: ⟦key|text⟧ shows text only if the fact exists, ⟦!key|text⟧ only if missing. ⟪group text¦One-to-One text⟫
+const factOf = k => k==="price"?fv(priceKey()):k==="offer"?fv(offerKey()):k==="agent"?fv(agentKey()):k==="max"?fv(maxKey()):fv(k);
+function cond(t){
+  let s=t.replace(/⟪([^⟪⟫]*)¦([^⟪⟫]*)⟫/g,(m,a,b)=>is121()?b:a), p;
+  do{ p=s; s=s.replace(/⟦(!?)(\w+)\|([^⟦⟧]*)⟧/g,(m,neg,k,x)=>(!!factOf(k))!==(neg==="!")?x:""); }while(s!==p);
+  return s;
+}
+function fill(t){
+  let s = esc(cond(t)).replace(/\[([^\[\]<>]{1,40})\]/g,'<span class="ph">[$1]</span>');
+  s = s.replace(/\{F:(\w+)\}/g,(m,k)=> fv(k) ? `<span class="v">${esc(fv(k))}</span>` : `<span class="miss">⚠ ناقص</span>`);
+  s = s.replace(/\{(price|offer|agent|max)\}/g,(m,k)=> factOf(k) ? `<span class="v">${esc(factOf(k))}</span>` : `<span class="miss">⚠ ناقص</span>`);
+  s = s.replace(/\{val\}/g,()=> N.prog ? esc(VAL[N.prog]) : `<span class="ph">[اختار البرنامج في بيانات المكالمة]</span>`);
+  s = s.replace(/\{prog\}/g,()=> progName() ? `<span class="v">${esc(progName())}</span>` : `<span class="ph">${PH.prog}</span>`);
+  s = s.replace(/\{(name|me|sit|prob|impact|goal|when|topic|email|cohort)\}/g,(m,k)=> (N[k]||"").trim() ? `<span class="v">${esc(N[k].trim())}</span>` : `<span class="ph">${PH[k]}</span>`);
+  return s;
+}
+function plain(t){ // for copy-to-WhatsApp
+  return cond(t).replace(/\{F:(\w+)\}/g,(m,k)=>fv(k)||"[…]").replace(/\{(price|offer|agent|max)\}/g,(m,k)=>factOf(k)||"[…]").replace(/\{val\}/g,()=>N.prog?VAL[N.prog]:"").replace(/\{prog\}/g,()=>progName()||PH.prog).replace(/\{(name|me|sit|prob|impact|goal|when|topic|email|cohort)\}/g,(m,k)=>(N[k]||"").trim()||PH[k]);
+}
+
+/* ============ CALL TREE ============ */
+const STAGES = ["الافتتاح","الاستكشاف","التلخيص والترشيح","عرض البرنامج","السعر","الاعتراضات","الحجز والدفع"];
+const STAGE_START = ["open","d1","sum","PITCH","price","objmenu","close"];
+const BR = [["توتر أو خوف من الجمهور","b_nerves"],["«التوتر انحل» أو «مش بتوتر»","b_nonerv"],["تحضير المحتوى وترتيب الأفكار","b_content"],["لغة الجسد أو الصوت","b_body"],["الناس بتزهق أو بيشرح حاجات معقدة","b_bored"],["أسئلة صعبة من الإدارة أو الجمهور","b_qa"],["الشرايح","b_slides"],["عايز أسلوبه الخاص","b_style"],["بيعرض قدام إدارة عليا أو عنده عرض قريب","b_exec"],["عايز ترقية أو فرص أحسن","b_promo"],["«مفيش مشكلة، بس حابب أتطور»","b_none"],["طالب أو جدوله صعب","b_sched"],["تجربة سابقة مش كويسة","b_bad"]];
+const toD3 = [["التالي: سؤال الأثر","d3"]];
+const br = (t,fu,link,topic,extra={}) => Object.assign({st:2,t,say:fu,sayLab:"سؤال المتابعة",alt:link,altLab:"جملة الربط: احفظها وقولها في مرحلة العرض",topic,opts:toD3},extra);
+const OBJ_TAIL = "اتأكد إن الرد وصل، وبعدها اطلب الحجز على طول: «هل هذا يجيب عن سؤالك؟ إذن نحجز مقعدك الآن؟»";
+const T = {
+ /* ---------- 1. الافتتاح ---------- */
+ open:{st:1,t:"الافتتاح (حوالي 30 ثانية)",say:"السلام عليكم، أستاذ {name}؟ معك {me} من تيك آند توك. حضرتك سجّلت معنا على لينكدإن بخصوص تطوير مهارات العرض والتقديم. هل عندك دقيقتان أفهم منك ما الذي تحتاجه؟",
+  tip:"هدف المكالمة من أول كلمة: العميل يحجز ويدفع قبل ما تقفل، أو ياخد ميعاد دفع أو مكالمة بيوم وساعة. قدّم نفسك بنفس الاسم اللي هيظهر في الواتساب، وما تشرحش البرنامج في الافتتاح.",
+  q:"العميل قال إيه؟",opts:[["نعم، تفضّل","d1"],["مش فاكر التسجيل","forgot"],["مشغول أو في اجتماع","busy"],["«إنتوا مين؟»","who"],["«بكم الكورس؟» على طول","early_price"],["«ابعتلي على الواتساب»","wa_open"],["دي مكالمة متابعة (كلمته قبل كده)","fu"],["«كلمني حد منكم قبل كده»","colleague"],["ما ردّش","noans"],["رقم غلط أو مش هو","wrong"]]},
+ forgot:{st:1,t:"العميل مش فاكر التسجيل",say:"لا بأس، يصلك الكثير. كان نموذجاً على لينكدإن عن ماستر كلاس العروض والتقديم. هل تقدّم عروضاً أو تتحدث أمام الناس في عملك؟",opts:[["نعم ← الاستكشاف","d1"],["«لا، ومش محتاج»","o_notint"]]},
+ busy:{st:1,t:"مشغول أو في اجتماع",say:"تمام، لن آخذ من وقتك. متى يناسبك أن أتصل بك: اليوم الساعة كم، أم غداً أفضل؟",cap:"when",capLab:"الميعاد اللي اتفقتوا عليه",
+  tip:"لازم تقفل بيوم وساعة محددين، مش «كلمني بعدين». ابعت رسالة (ج) بعد المكالمة على طول. ما تشرحش البرنامج دلوقتي.",opts:[["اتفقنا على يوم وساعة","cb"],["«مش عارف، ابعتلي»","wa_open"]]},
+ cb:{log:"متابعة بيوم وساعة",st:1,t:"ميعاد المكالمة اتحدد",say:"ممتاز، سأتصل بك {when}، وسأرسل لك الآن رسالة على الواتساب حتى يكون رقمي عندك. شكراً لك.",wa:["C"],tip:"سجّل الميعاد في «ميعاد المتابعة» واتصل في الدقيقة نفسها. المكالمة الجاية تبدأها من «مكالمة متابعة».",opts:[["مكالمة جديدة","__new"]]},
+ who:{st:1,t:"«إنتوا مين؟»",say:"تيك آند توك شركة متخصصة في مهارات العرض والتقديم، وتدرّب معنا أكثر من 5000 مشارك، والمدرب د. عمرو صالح لديه أكثر من 20 سنة خبرة في التدريب. وقبل أن أحدثك عن البرنامج، أحب أن أفهم منك أولاً ما الذي تحتاجه: في أي مواقف تقدّم أو تتحدث أمام الناس؟",opts:[["جاوب ← الاستكشاف","d1"],["«مش مهتم»","o_notint"]]},
+ early_price:{st:1,t:"«بكم الكورس؟» قبل أي حاجة",say:"سؤال مهم، وسأخبرك بالسعر بالتأكيد. عندنا برنامجان، جماعي وخاص، ولكل واحد سعره، فاسمح لي بسؤالين لأعرف أيهما يناسبك، ثم أقول لك السعر مباشرة. حضرتك في أي مواقف تقدّم أو تتحدث أمام الناس؟",
+  alt:"⟦price_group|الماستر كلاس الجماعي سعره {F:price_group} ريال، ويشمل تدريباً حضورياً يومين ولقاءات ممارسة بعده. وحتى أتأكد أنه هو المناسب لك وليس الخاص: في أي مواقف تقدّم عروضك؟⟧⟦!price_group|السعر يختلف حسب البرنامج، وسأقوله لك بعد سؤالين فقط حتى لا أعطيك رقماً لبرنامج لا يناسبك. في أي مواقف تقدّم عروضك؟⟧",altLab:"لو أصرّ على الرقم دلوقتي",
+  tip:"قول الرقم مرة واحدة بس لو أصرّ، وارجع للأسئلة في نفس الجملة. ما تسيبش السعر يقفل المكالمة قبل ما العميل يحس بقيمة البرنامج.",opts:[["جاوب ← الاستكشاف","d1"]]},
+ wa_open:{st:1,t:"«ابعتلي على الواتساب» من أولها",say:"أكيد سأرسل لك. لكن حتى أرسل لك ما يفيدك أنت وليس كلاماً عاماً، سؤالان فقط: في أي مواقف تقدّم عروضك؟ وما أكثر شيء تريد تحسينه فيها؟",opts:[["جاوب ← الاستكشاف","d1"],["رفض برضه","o_details2"]]},
+ fu:{st:1,t:"مكالمة متابعة",say:"أهلاً أستاذ {name}، معك {me} من تيك آند توك، أتصل بك كما اتفقنا. هل اطلعت على التفاصيل التي أرسلتها لك؟",tip:"افتح ملاحظات المكالمة الأولى قبل ما تتصل: مشكلته، وهدفه، والبرنامج، وآخر اعتراض قاله. هدف المكالمة دي الحجز والدفع، مش شرح من الأول.",
+  opts:[["شافها ومهتم","fu_yes"],["عنده سؤال أو تردد","objmenu"],["ما شافهاش","fu_no"],["«لسه بفكر»","o_think"],["قرر ما يشتركش","o_notint"],["ما ردّش","noans"]]},
+ fu_yes:{st:7,t:"المتابعة: شافها ومهتم",say:"ممتاز. ما أكثر شيء لفت نظرك فيها؟ … وهل بقي عندك أي سؤال قبل أن نحجز مقعدك؟",tip:"اسمع إجابته، واربطها بمشكلته، وبعدها اطلب الحجز على طول.",opts:[["مفيش أسئلة ← الحجز","close"],["سأل سؤال أو اعترض","objmenu"]]},
+ fu_no:{st:1,t:"المتابعة: ما شافش التفاصيل",say:"لا مشكلة، سأختصرها لك في دقيقة، لأن المهم هو ما يخصك أنت.",tip:"لو عندك بياناته من المكالمة الأولى، روح للتلخيص على طول. لو مش عندك، ابدأ الاستكشاف من الأول.",opts:[["عندي بياناته ← التلخيص","sum"],["ماعنديش بياناته ← الاستكشاف","d1"]]},
+ colleague:{st:1,t:"«كلمني حد منكم قبل كده»",say:"ممتاز، حتى لا أكرر عليك ما سمعته: إلى أين وصلت معه؟ وهل بقي عندك سؤال لم يُجب عنه؟",tip:"راجع ملاحظات زميلك قبل ما تكمل، وكمّل من النقطة اللي وقف عندها. ما تبدأش من الأول.",opts:[["وصلوا للسعر أو قريب منه","close"],["اتكلموا بس عن البرنامج","sum"],["عنده اعتراض","objmenu"],["ماعرفش حاجة ← الاستكشاف","d1"]]},
+ noans:{log:"ما ردّش",st:1,t:"العميل ما ردّش",say:"",tip:"ابعت رسالة (م) على الواتساب على طول. حاول تاني بعد ساعتين، وبعدين في وقت مختلف من اليوم (الصبح، بعد العصر، بعد المغرب). بعد 3 محاولات من غير رد سجّلها وانقل للي بعده.",wa:["M"],opts:[["مكالمة جديدة","__new"]]},
+ wrong:{log:"رقم غلط",st:1,t:"رقم غلط أو مش هو",say:"أعتذر عن الإزعاج، يبدو أن الرقم غير صحيح. يومك سعيد.",tip:"سجّل إن الرقم غلط عشان ما يتكلمش تاني.",opts:[["مكالمة جديدة","__new"]]},
+
+ /* ---------- 2. الاستكشاف ---------- */
+ d1:{st:2,t:"سؤال 1 من 4: الوضع",say:"حضرتك ماذا تعمل؟ وفي أي مواقف تقدّم أو تتحدث أمام الناس: اجتماعات، عملاء، إدارة، أم تدريس؟",cap:"sit",tip:"الأسئلة الأربعة دي هي اللي هتبيع: كلامه هو اللي هتستخدمه في السعر والإغلاق. اكتب كلامه زي ما قاله، وما تشرحش البرنامج قبل السؤال الرابع.",
+  opts:[["جاوب ← سؤال المشكلة","d2"],["بيسأل لحد تاني (ابنه، موظف، زميل)","d_other"],["مستعجل ومش عايز أسئلة","d_rush"]]},
+ d_other:{st:2,t:"بيسأل لحد تاني",say:"جميل. من الشخص الذي تفكر فيه؟ وفي أي مواقف يقدّم؟ وما الذي تلاحظ أنه يحتاج إلى تحسين؟",tip:"كمّل نفس الأسئلة عن الشخص ده. وفي الإغلاق اسأل: «هل القرار والدفع عندك، أم نكلمه سوياً؟» ولو جهة عمل عايزة أكتر من موظف روح لـ«عايز أجيب حد أو فريق».",opts:[["جاوب ← سؤال المشكلة","d2"],["شركة أو فريق","o_group"]]},
+ d_rush:{st:2,t:"مستعجل ومش عايز أسئلة",say:"سأختصر عليك: سؤال واحد فقط، ما أكثر شيء تريد تحسينه عندما تتحدث أمام الناس؟",tip:"اختار الفرع من إجابته، وبعدها اعمل تلخيص في جملة واحدة وروح للترشيح.",q:"إجابته أقرب لأنهي فرع؟",opts:BR},
+ d2:{st:2,t:"سؤال 2 من 4: المشكلة",say:"عندما تقدّم عرضاً، ما أكثر شيء تشعر أنه يحتاج إلى تحسين؟",cap:"prob",q:"إجابته أقرب لأنهي فرع؟",opts:BR},
+ b_nerves:br("فرع: توتر أو خوف من الجمهور","متى يظهر التوتر: قبل العرض، أول ما تبدأ، أم عندما يسألك أحد؟","هذا من أكثر ما نراه، وله جزء كامل في البرنامج: أساليب تيك آند توك التسعة للتعامل مع القلق وإظهار الثقة والحضور. والفرق أنك لا تسمعها نظرياً؛ ففي كل محاضرة تقف وتقدّم عرضاً وتأخذ ملاحظات مباشرة من المدرب.","التغلّب على التوتر والخوف (9 أساليب)"),
+ b_nonerv:{st:2,t:"فرع: «التوتر انحل» أو «مش بتوتر»",say:"ممتاز، هذا يوفّر عليك كثيراً. إذن ما الذي ينقص حتى يصل عرضك إلى المستوى الذي تريده: المحتوى، الأسلوب، أم تفاعل الناس؟",tip:"ما تكملش في موضوع التوتر. روح للفرع اللي يختاره.",opts:[["المحتوى","b_content"],["الأسلوب","b_style"],["تفاعل الناس","b_bored"]]},
+ b_content:br("فرع: تحضير المحتوى وترتيب الأفكار","كم يأخذ منك تحضير العرض؟ وأين الصعوبة: ترتيب الأفكار، كيف تبدأ، أم اختيار ما تقوله؟","البرنامج يبدأ بالعناصر الضرورية لأي عرض مثالي، وفيه جزء كامل لإعداد المحتوى والسرد التفاعلي. ستخرج بطريقة تبني بها أي عرض بهيكل واضح، وتطبّقها على عرض حقيقي داخل التدريب.","إعداد المحتوى والسرد التفاعلي"),
+ b_body:br("فرع: لغة الجسد أو الصوت","ما الذي تلاحظه على نفسك: يداك، وقفتك، أم صوتك منخفض أو على نبرة واحدة؟","في البرنامج موضوعان لهذه النقطة: لغة الجسد (الوقفة وحركة اليدين والحركة على المسرح وتعبيرات الوجه)، والتأثير بنبرة الصوت بالعناصر الأربعة لاستخدام الصوت. وتتمرّن عليهما وأنت تقدّم أمام المدرب.","لغة الجسد ونبرة الصوت"),
+ b_bored:br("فرع: الناس بتزهق أو بيشرح حاجات معقدة","ماذا تشرح بالضبط؟ ومتى تشعر أن الناس فقدوا التركيز؟","هذا يُحل بالسرد القصصي: كيف تحوّل المعلومة المعقدة إلى قصة يتذكرها الناس، ومعه الصوت لتشدّ انتباههم. وستتعرف أيضاً على أسلوبك الخاص من بين 4 أساليب عرض، لتقدّم بطريقتك لا بطريقة غيرك.","السرد القصصي والصوت"),
+ b_qa:br("فرع: أسئلة صعبة","ماذا يحدث عندما يسألك أحد سؤالاً غير متوقع؟","في البرنامج جزء كامل للأسئلة الصعبة: الأنواع الأربعة للأسئلة، وكيف تكسب الجمهور حتى لو لم تكن عندك الإجابة وقتها.","الأسئلة الصعبة (4 أنواع)"),
+ b_slides:br("فرع: الشرايح","هل أنت من يصمم الشرائح؟ وما الذي لا يعجبك فيها؟","في البرنامج جزء عن الشرائح بأهم 11 مبدأ في التصميم، حتى تخدم الشريحة رسالتك بدلاً من أن تشتت الناس.","تصميم الشرائح (11 مبدأ)"),
+ b_style:br("فرع: عايز أسلوبه الخاص","هل تشعر أنك تقلّد أسلوب غيرك؟ وكيف تحب أن يراك الجمهور؟","في البرنامج ستتعرف على أسلوبك الخاص من بين 4 أساليب عرض، الأنسب لشخصيتك، وتتقنه بدلاً من تقليد أحد.","تحديد أسلوبك الخاص"),
+ b_exec:br("فرع: إدارة عليا أو عرض قريب","متى العرض القادم؟ وما أكثر شيء يقلقك فيه؟","في هذه الحالة أرى أن الـ One-to-One أنسب لك، لأن الجلسات تعمل على عرضك الحقيقي نفسه: جلسة للمحتوى والسرد، وجلسة للأسئلة الصعبة والشرائح، وآخر جلسة عرض نهائي.","العمل على عرضه الحقيقي",{tip:"الفردي في The Garage بالرياض حسب البروشور. لو العميل في مدينة تانية: متاح في جدة؟ {F:jeddah_121}"}),
+ b_promo:br("فرع: ترقية أو فرص أحسن","ما الدور الذي تطمح إليه؟ وما مكان العرض والحديث أمام الناس فيه؟","من حضروا البرنامج قالوا إنها مهارة مهمة في المسار المهني وفي الحياة الشخصية. البرنامج يعمل على الثقة والحضور وأسلوبك الخاص، وهذه أول أشياء تظهر في أي اجتماع أو مقابلة.","الثقة والحضور وأسلوبك الخاص"),
+ b_none:{st:2,t:"فرع: «مفيش مشكلة، بس حابب أتطور»",say:"جميل. لو قيّمت نفسك من 10 في العرض أمام الناس، كم تعطي نفسك؟ وما الذي يجعلها 10؟",tip:"إجابته على الجزء التاني هي المشكلة الحقيقية. اختار فرعها.",opts:BR.filter(x=>x[1]!=="b_none")},
+ b_sched:br("فرع: طالب أو جدوله صعب","متى يكون عندك وقت فراغ خلال الأسبوع؟","الـ One-to-One مواعيده حسب جدولك. والمجموعات لها مواعيد ثابتة، وسأخبرك بالمتاح منها لتختار.","مواعيد مرنة",{tip:"مواعيد المجموعات الجاية: {F:dates}"}),
+ b_bad:br("فرع: تجربة سابقة مش كويسة","ما الذي لم يعجبك فيها بالضبط؟","أفهمك. الطريقة هنا أن كل محاضرة فيها مهارة جديدة، وبعدها تقدّم أنت عرضاً وتأخذ ملاحظات مباشرة، وبعد التدريب لقاءات ممارسة حتى تثبت المهارة.","التطبيق والملاحظات المباشرة",{tip:"ما تتكلمش وحش عن أي جهة تانية."}),
+ d3:{st:2,t:"سؤال 3 من 4: الأثر",say:"كيف يؤثر هذا عليك في العمل؟ هل حصل موقف قريب شعرت فيه بذلك؟",cap:"impact",tip:"ده أهم سؤال في المكالمة: الأثر هو اللي هيخلي السعر صغير في عين العميل. لو جاوب بكلام عام، اسأل: «مثل ماذا؟»",opts:[["التالي: سؤال الهدف","d4"]]},
+ d4:{st:2,t:"سؤال 4 من 4: الهدف والتوقيت",say:"لو بعد 3 أشهر انحلّت هذه النقطة، ما الذي سيتغير عندك؟ وهل عندك عرض أو موقف مهم قريب؟",cap:"goal",alt:"وقبل أول محاضرة في الجماعي هناك أسبوع تمهيدي: المدرب يتواصل معك فردياً، يعرف مستواك وأهدافك وتحدياتك، ويُضبط المحتوى على ذلك، وتحضّر أنت عرضاً مدته 3 دقائق.",altLab:"لو قال «حالتي مختلفة» أو «مش عايز كلام عام»",tip:"الموقف القريب ده هو سبب الحجز دلوقتي مش بعدين. اكتب تاريخه لو قاله.",opts:[["التالي: التلخيص","sum"]]},
+
+ /* ---------- 3. التلخيص والترشيح ---------- */
+ sum:{st:3,t:"التلخيص (لازم قبل أي عرض)",say:"دعني أتأكد أني فهمتك: حضرتك {sit}، وأكثر ما يزعجك {prob}، وهذا يؤثر عليك في {impact}، وهدفك {goal}. صحيح؟",tip:"استنى «نعم». كل «نعم» هنا خطوة ناحية «نعم» على الدفع. لو صحّح حاجة، عدّلها في بيانات المكالمة وكرر الجملة.",opts:[["نعم، صحيح ← الترشيح","rec"],["صحّح حاجة ← عدّل وكرر","sum"]]},
+ rec:{st:3,t:"الترشيح: برنامج واحد بس",say:"من كلامك أن {prob}، وعندك {goal}، أرى أن [البرنامج] هو الأنسب لك، لأن [سبب واحد من الجدول]. هل تحب أن أشرح لك كيف يسير؟",table:"pick",no:"ما تعرضش البرنامجين مع بعض وتسيب العميل يحتار، وما تقولش إن برنامج «أرخص» من التاني.",q:"رشّحت إيه؟",opts:[["الماستر كلاس الجماعي","pg"],["الـ One-to-One","p121"]]},
+
+ /* ---------- 4. عرض البرنامج ---------- */
+ pg:{st:4,t:"عرض الماستر كلاس الجماعي (حوالي 90 ثانية)",setProg:"group",say:"البرنامج يسير على 3 مراحل. الأولى أسبوع تمهيدي: المدرب يتواصل معك فردياً، يعرف مستواك وأهدافك، وتحضّر عرضاً مدته 3 دقائق، أي أن المحتوى يُضبط على {topic}. الثانية تدريب حضوري يومين كاملين في مجموعة من 15 مشاركاً فقط: في كل محاضرة مهارة جديدة، وبعدها تقدّم عرضاً وتأخذ ملاحظات مباشرة من المدرب. والثالثة لقاءات ممارسة بعد التدريب⟦practice| ({F:practice})⟧ حتى تثبت المهارة وتصبح جزءاً من أسلوبك. والمدرب د. عمرو صالح، معتمد من Gallup، ولديه أكثر من 20 سنة خبرة في التدريب.",
+  proofs:1,tip:"قول جملة الربط بتاعة الفرع اللي العميل اختاره (هتلاقيها في فرعه في الاستكشاف) بعد المرحلة التانية.",no:"ممنوع في العرض: «ضمان 100%»، أي ادعاء اعتماد (وزارة الثقافة أو غيرها)، أي رقم أو ميزة مش مكتوبة في المرجع.",opts:[["التالي: سؤال الاختبار","test"]]},
+ p121:{st:4,t:"عرض الـ One-to-One (حوالي 90 ثانية)",setProg:"121",say:"هذا تدريب على مقاسك، لا على مقاس المجموعة: 6 جلسات فردية مع المدرب في The Garage بالرياض، مواعيدها حسب جدولك، وفي كل جلسة مهارة جديدة تطبّقها على عرض حقيقي من عملك وتأخذ عليها ملاحظات تفصيلية. أول جلسة تشخيص وتحديد أهداف، وآخر جلسة عرض نهائي وخطة تطوير لك. ومعها جلستان جماعيتان داخل مجتمع تيك آند توك تطبّق فيهما أمام جمهور حقيقي.",
+  proofs:1,tip:"مدة الجلسة الفردية: {F:session_len}. الجلسات تخلص خلال: {F:sessions_window}.",no:"ممنوع في العرض: «ضمان 100%»، أي ادعاء اعتماد، أي رقم أو ميزة مش مكتوبة في المرجع.",opts:[["التالي: سؤال الاختبار","test"]]},
+ test:{st:4,t:"سؤال الاختبار قبل السعر",say:"ما رأيك؟ هل ترى أن هذا يحل {prob}؟",tip:"لو قال «أيوه» روح للسعر على طول. ما تقولش السعر لعميل لسه مش مقتنع بالبرنامج.",opts:[["نعم، مناسب ← السعر","price"],["متردد","hes"],["سأل سؤال أو اعترض","objmenu"]]},
+ hes:{st:4,t:"العميل متردد",say:"ما الجزء الذي تحتاج أن أوضحه أكثر؟",tip:"وضّح النقطة دي بجملة الربط بتاعتها، وبعدين اسأل سؤال الاختبار تاني. لو ظهر إن البرنامج التاني أنسب له، اعرضه هو بدل ما تضغط.",opts:[["وضّحت ووافق ← السعر","price"],["طلع اعتراض","objmenu"],["الجماعي أنسب له","pg"],["الـ One-to-One أنسب له","p121"]]},
+
+ /* ---------- 5. السعر ---------- */
+ price:{st:5,t:"عرض السعر",say:"قبل أن أخبرك بالسعر، دعني أجمع لك ما ستحصل عليه: حضرتك قلت إن {prob}، و{prog} فيه: {val}، وأهم جزء لك فيه {topic}.⟦price| سعر البرنامج {price} ريال.⟧",offer:1,
+  tip:"الترتيب ثابت: القيمة بكلامه ← رقم واحد ← العرض لو موجود ← الدفع ← سكوت. بعد الرقم اسكت تماماً لحد ما العميل يتكلم. لو قال «تمام» أو سكت أو سأل «أسجّل إزاي؟» ده موافقة: روح للحجز على طول.",
+  no:"رقم واحد بس. ممنوع «حوالي» أو رقمين، وممنوع «آخر سعر» أو «العرض خلصان النهاردة» إلا لو مكتوب. الاستعجال الحقيقي الوحيد: «المجموعة 15 مشاركاً فقط».",
+  q:"العميل قال إيه بعد السعر؟",opts:[["«تمام» أو سكت أو «أسجّل إزاي؟» ← الحجز","close"],["«غالي»","o_price"],["«فيه خصم؟»","disc"],["«فيه تقسيط؟»","o_install"],["«هفكر» أو «هستشير»","o_think"],["اعتراض تاني","objmenu"]]},
+ disc:{st:5,t:"«فيه خصم؟» (المحاولة الأولى)",say:"هذا هو السعر المعتمد⟦offer|، وعليه حالياً عرض بسعر {offer} ريال⟦offer_end| حتى {F:offer_end}⟧⟧. ودعني أوضح لك ما يشمله حتى تقارن بشكل صحيح: {val}. فالسؤال الحقيقي: هل هذا يحل {prob}؟",
+  tip:"أول مرة يطلب خصم: ما تنزلش. ارجع للقيمة. أغلب العملاء بيسألوا عن الخصم كعادة، مش لأن السعر مانع. لو كرر الطلب للمرة التانية، روح للخطوة الجاية.",opts:[["اقتنع ← الحجز","close"],["كرر طلب الخصم","disc2"],["«غالي عليا»","o_price"]]},
+ disc2:{st:5,t:"الخصم مقابل حجز فوري (المحاولة الثانية)",say:"⟦agent|أقدّر هذا، وأريد أن أساعدك. إذا أكّدنا حجزك الآن في هذه المكالمة وأرسلت لك رابط الدفع، أستطيع أن أجعل السعر {agent} ريال. هل نكمل؟⟧⟦!agent|أقدّر هذا، ولن أعدك بشيء لست متأكداً منه. دعني أسأل مشرفي الآن، خلّيك معي على الخط دقيقة. وإذا وافق، هل نكمل الحجز والدفع مباشرة؟⟧",discount:1,
+  tip:"الخصم ما يتقالش إلا بشرط: حجز ودفع في نفس المكالمة. لو وافق روح للحجز على طول. ما تعرضش الخصم ده لعميل هيفكر أو هيستشير.",opts:[["وافق ← الحجز","close"],["لسه بيفاوض","disc3"],["رفض","hold"]]},
+ disc3:{st:5,t:"آخر خصم بموافقة المشرف",say:"دعني أستأذن مشرفي الآن، خلّيك معي على الخط دقيقة واحدة. … ⟦max|وافق المشرف على {max} ريال، بشرط أن نكمل الحجز والدفع الآن. هل نبدأ؟⟧⟦!max|هذا هو أفضل ما أستطيع تقديمه لك اليوم. هل نكمل الحجز؟⟧",discount:1,
+  tip:"كلّم المشرف فعلاً قبل ما تقول الرقم. أقصى خصم ده للي هيدفع في نفس المكالمة بس. قاعدة الخصم: {F:discount_rule}",opts:[["وافق ← الحجز","close"],["رفض","hold"]]},
+
+ /* ---------- 6. الاعتراضات ---------- */
+ objmenu:{st:6,t:"الاعتراضات",say:"",tip:"كل اعتراض بنفس الخطوات: اسمع للآخر من غير مقاطعة ← وضّح بسؤال ← رد ← اتأكد إن الرد وصل ← اطلب الحجز. الاعتراض معناه إن العميل مهتم بس محتاج يطمن.",q:"العميل اعترض بإيه؟",objs:1},
+ o_price:{st:6,ob:1,t:"«غالي» أو «الميزانية مش متاحة»",say:"أقدّر صراحتك. هل تقصد أن المبلغ أعلى مما توقعت مقارنةً بما ستحصل عليه، أم أن المبلغ مناسب لكن توقيت الدفع الآن صعب؟",sayLab:"وضّح الأول",
+  tip:"ما تنزلش السعر قبل ما تعرف السبب الحقيقي.",q:"السبب الحقيقي إيه؟",opts:[["بيقارن بالقيمة","o_price_v"],["الفلوس مش جاهزة دلوقتي","o_install"],["شاف أرخص في مكان تاني","o_compare"],["عايز خصم وخلاص","disc"]]},
+ o_price_v:{st:6,ob:1,t:"«غالي» مقارنةً بالقيمة",say:"لو رجعنا لكلامك: {impact}. كم يكلّفك أن يستمر هذا سنة أخرى، في فرصة أو اجتماع أو ترقية؟ البرنامج ليس محاضرات وتنتهي: {val}. إذا نظرنا إليه بهذا الشكل، هل ترى أنه يستحق؟",tip:OBJ_TAIL},
+ o_install:{st:6,ob:1,t:"«فيه تقسيط؟» أو «الفلوس مش جاهزة»",say:"⟦payment|ولا يهمك، يمكنك الدفع عن طريق {F:payment}، فلا تحتاج أن تدفع المبلغ كله مرة واحدة. إذا قسّمناه بهذا الشكل، هل يناسبك أن نحجز الآن؟⟧⟦!payment|سؤال مهم، ولن أعدك بشيء لست متأكداً منه. سأتأكد لك من طرق الدفع المتاحة وأرسلها مكتوبة اليوم الساعة [الوقت]. وإذا كان التقسيط متاحاً، هل نحجز مباشرة؟⟧",tip:"لو قال «أول الشهر» أو «لما ينزل الراتب»: خد يوم محدد للدفع وروح لـ«هيدفع بعدين» في الحجز. "+OBJ_TAIL},
+ o_time:{st:6,ob:1,t:"«مش فاضي» أو «مواعيدي صعبة»",say:"ما الأيام والأوقات التي تناسبك؟",sayLab:"وضّح الأول",alt:"⟪الجماعي يومان فقط، ثم لقاءات ممارسة قصيرة. ⟦dates|والمواعيد القادمة: {F:dates}. أيّها أقرب لجدولك؟⟧⟦!dates|وسأرسل لك المواعيد المتاحة اليوم لتختار.⟧ وإذا كان الويك إند صعباً عليك، فالـ One-to-One مواعيده حسب جدولك.¦الـ One-to-One مواعيده حسب جدولك أنت، فنختار معاً الأيام والأوقات التي تناسبك.⟫ إذا وجدنا موعداً يناسبك، هل نحجز لك مباشرة؟",altLab:"قول",
+  tip:"الحجز المشروط («لو لقينا ميعاد مناسب، نحجز؟») بيحوّل الاعتراض لموافقة.",opts:[["الويك إند مش مناسب ← اعرض الـ One-to-One","p121"]]},
+ o_later:{st:6,ob:1,t:"«مش دلوقتي» أو «الشهر الجاي» أو «بعد الإجازة»",say:"أفهمك. ما الذي سيتغير بعد [الموعد] ويجعل الوقت أنسب؟",sayLab:"وضّح الأول",alt:"حضرتك قلت إن عندك {goal}. كل شهر تأجيل يعني أن تدخل هذا الموقف بنفس المستوى الحالي. والمجموعة 15 مشاركاً فقط، فما رأيك أن نحجز لك الآن في الموعد الذي يناسبك⟦dates| ({F:dates})⟧ حتى لا يضيع عليك المقعد؟",altLab:"قول",tip:OBJ_TAIL},
+ o_details:{st:6,ob:1,t:"«ابعتلي التفاصيل على الواتساب»",say:"أكيد سأرسلها الآن. وقبلها، أهم ما فيها أقوله لك في دقيقة: {val}. ما أكثر شيء تريد أن تتأكد منه حتى تقرر؟",
+  tip:"«ابعتلي التفاصيل» غالباً معناها إن فيه سؤال ما اتقالش. اعرف السؤال ورد عليه دلوقتي، بدل ما تبعت وتستنى.",opts:[["سأل سؤال ← رد عليه","objmenu"],["أصرّ يستلم مكتوب","o_details2"]]},
+ o_details2:{st:6,t:"أصرّ يستلم التفاصيل مكتوبة",say:"تمام، سأرسلها لك الآن. ومتى أتصل بك لنراجعها معاً ونحجز إذا كانت مناسبة لك، اليوم مساءً أم غداً الساعة كم؟",cap:"when",capLab:"ميعاد المكالمة (خلال 24 ساعة)",tip:"ابعت رسالة (ب) وإنت لسه على الخط. الميعاد خلال 24 ساعة بالكتير، لأن الاهتمام بيبرد بسرعة.",wa:["B"],opts:[["اتفقنا على يوم وساعة","next"],["رفض ياخد ميعاد","end"]]},
+ o_think:{st:6,ob:1,t:"«هفكر»",say:"طبيعي، قرار مهم. وحتى أساعدك: هل هناك شيء في البرنامج نفسه غير واضح، أم المواعيد، أم السعر؟",sayLab:"وضّح الأول",tip:"«هفكر» نادراً ما تكون السبب الحقيقي. اعرف السبب ورد عليه من فرعه.",q:"السبب الحقيقي إيه؟",opts:[["البرنامج نفسه","hes"],["المواعيد","o_time"],["السعر","o_price"],["هيستشير حد","o_consult"],["«مفيش حاجة، بس عايز أفكر»","o_think2"]]},
+ o_think2:{st:6,ob:1,t:"«مفيش حاجة، بس عايز أفكر»",say:"أفهمك. إذا كان البرنامج مناسباً لك، والمواعيد مناسبة، والسعر مناسباً، فما الشيء الذي يجعلك تتردد؟ … ما رأيك أن نسجّل طلبك الآن حتى لا يضيع عليك مقعد في المجموعة، وأرسل لك رابط الدفع لتكمله في الموعد الذي يناسبك؟",tip:"لو وافق: روح للحجز واختار «هيدفع بعدين» وحدد يوم الدفع. "+OBJ_TAIL},
+ o_consult:{st:6,ob:1,t:"«هستشير» (الزوج، الأهل، المدير)",say:"من الشخص الذي ستستشيره؟ وما أكثر شيء سيهمه أن يعرفه؟",sayLab:"وضّح الأول",alt:"سأرسل لك الآن ملخصاً قصيراً تعرضه عليه. وما رأيك أن أتصل بك {when} بعد أن تتحدثا؟ وإذا وافق، نكمل الحجز في نفس المكالمة. اتفقنا؟",altLab:"قول",
+  tip:"ابعت رسالة (س) الملخص. لو ينفع، اقترح مكالمة قصيرة مع الشخص ده. الميعاد خلال 24 لـ48 ساعة.",wa:["S"],opts:[["الشركة هي اللي هتدفع","o_company"],["اتفقنا على ميعاد","next"]]},
+ o_company:{st:6,ob:1,t:"«الشركة هتدفع» أو «محتاج موافقة جهة العمل»",say:"ممتاز، وهذا يحدث كثيراً. ما الذي تحتاجه جهتك للموافقة: عرض سعر، أم فاتورة، أم تفاصيل البرنامج؟ ومن المسؤول عن الموافقة؟",tip:"عرض السعر أو الفاتورة للشركات: {F:company_invoice}. خد اسم المسؤول وميعاد. لو الشركة عايزة أكتر من موظف روح لـ«عايز أجيب حد أو فريق».",opts:[["اتفقنا على ميعاد","next"],["أكتر من موظف","o_group"]]},
+ o_compare:{st:6,ob:1,t:"Toastmasters أو كورس أونلاين أو «شفته أرخص»",say:"كيف كانت تجربتك معهم؟ أو: أين رأيته؟ وماذا كان يشمل بالضبط؟",sayLab:"وضّح الأول",alt:"Toastmasters مكان جيد للممارسة. الفرق هنا أن معك مدرباً يعطيك ملاحظات مباشرة على كل عرض، ومنهجاً من 8 موضوعات، في مجموعة من 15 مشاركاً فقط، ثم لقاءات ممارسة بعد التدريب. فأنت تقارن ممارسة وحدك بتدريب كامل مع متابعة.",altLab:"قول",tip:"قارن بالمحتوى والطريقة، مش بالسعر. ما تقولش حاجة وحشة عن أي جهة. "+OBJ_TAIL},
+ o_selflearn:{st:6,ob:1,t:"«أتعلم لوحدي من يوتيوب أو الكتب»",say:"يوتيوب مفيد للمعلومة، وأكيد شاهدت منه الكثير. لكن العرض مهارة مثل السباحة: لا تتحسن بالمشاهدة، بل بأن تقف وتقدّم ويخبرك مدرب بالضبط ما الذي يجب أن يتغير. وهذا ما يحدث في كل محاضرة عندنا. وبصراحة، لو كانت المشاهدة كافية، هل كانت {prob} ستظل موجودة؟",tip:OBJ_TAIL},
+ o_online:{st:6,ob:1,t:"«فيه أونلاين؟»",say:"البرنامج حضوري، وهذا مقصود: المهارة تُبنى بأن تقف أمام ناس حقيقيين وتقدّم وتأخذ ملاحظات مباشرة على وقفتك وصوتك، وهذا لا يظهر بنفس الدقة من خلف شاشة. ⟪والتدريب يومان فقط.¦وجلسات الـ One-to-One مواعيدها حسب جدولك.⟫ هل المشكلة في المكان أم في الوقت؟",opts:[["المكان بعيد","o_city"],["الوقت","o_time"]]},
+ o_city:{st:6,ob:1,t:"«أنا في جدة» أو مدينة تانية",say:"⟦cities|المجموعات متاحة في: {F:cities}. ⟧هل تستطيع الحضور في [المدينة] يومين؟ وإذا وجدنا لك مجموعة في مدينتك أو في موعد يناسبك، هل نحجز لك مباشرة؟",
+  tip:"مدن المجموعات: {F:cities}. الـ One-to-One في The Garage بالرياض حسب البروشور، ومتاح في جدة؟ {F:jeddah_121}. لو مش متأكد: «سأتأكد لك وأتصل بك اليوم الساعة [الوقت]» وخد الميعاد."},
+ o_coach:{st:6,ob:1,t:"«المدرب مين؟»",say:"د. عمرو صالح، مدرب معتمد من Gallup، أكثر من 20 سنة في التدريب في 5 قارات، وقدّم أكثر من 100 تدريب للشركات، ومنهجه يجمع بين علم السلوك وعلم النفس. وهو بنفسه من يعطيك الملاحظات على عروضك.",tip:"ما تقولش «أحسن مدرب في السعودية» ولا «درّب جوجل» لوحدها. "+OBJ_TAIL},
+ o_guar:{st:6,ob:1,t:"«إيه الضمان؟» أو «لو ما استفدتش؟»",say:"لن أقول لك ضمان 100%، لأن النتيجة تعتمد على تطبيقك أنت. ما أستطيع قوله أن البرنامج مبني على أن تقدّم عرضاً في كل محاضرة وتأخذ ملاحظات مباشرة، ثم لقاءات ممارسة بعده، وهدفنا أن يستفيد كل مشارك من المحتوى. ما الذي تحتاج أن تراه حتى تطمئن؟",tip:"سياسة الاسترجاع: {F:refund}. "+OBJ_TAIL,no:"ممنوع «أضمنلك 100%» أو «هتطلع شخص تاني». ده خطأ جسيم."},
+ o_refund:{st:6,ob:1,t:"«لو حصل ظرف ومقدرتش أحضر؟»",say:"⟦postpone|سؤال في محله: {F:postpone}.⟧⟦!postpone|سؤال في محله، ولن أعطيك إجابة لست متأكداً منها. سأرسل لك سياسة التأجيل مكتوبة اليوم الساعة [الوقت].⟧ وبعيداً عن الظروف، هل الموعد نفسه مناسب لك؟",tip:"سياسة التأجيل: {F:postpone}. سياسة الاسترجاع: {F:refund}. "+OBJ_TAIL},
+ o_cert:{st:6,ob:1,t:"«فيه شهادة؟» أو «معتمد من مين؟»",say:"هل تحتاج الشهادة لجهة معينة، أم للسيرة الذاتية ولينكدإن؟",sayLab:"وضّح الأول بأدب",alt:"بصراحة البرنامج ليس معتمداً من جهة رسمية، ولن أقول لك شيئاً غير صحيح. هذا برنامج مهارات عملي: تتدرب وتقدّم أمام المدرب وتأخذ ملاحظات مباشرة. قيمته في الفرق الذي سيظهر في عرضك أمام مديرك وعملائك، وليس في ورقة.",altLab:"لو سأل عن الاعتماد: قول الحقيقة بثقة",
+  alt2:"إذا كانت جهتك تطلب اعتماداً رسمياً، فهذا البرنامج لن يحقق هذا الشرط، وأفضّل أن أكون واضحاً معك من الآن. أما إذا كان هدفك المهارة نفسها فهو مصمم لذلك تماماً.",alt2Lab:"لو قال «محتاج اعتماد لجهة معينة»",tip:"الشهادة: {F:certificate}. لو ناقصة: «تفاصيل الشهادة سأؤكدها لك كتابةً اليوم».",no:"ممنوع «معتمد من وزارة الثقافة» أو من أي جهة، وممنوع التلميح إن فيه اعتماد. ده خطأ جسيم."},
+ o_free:{st:6,ob:1,t:"«هو مجاني؟»",say:"لا، البرنامج مدفوع، وسأوضح لك لماذا يستحق: {val}. ⟦intro_day|وهناك أيضاً يوم تعريفي مجاني: {F:intro_day}.⟧",tip:"لو العميل كان فاكره مجاني، ارجع للاستكشاف واعرف مشكلته قبل السعر. "+OBJ_TAIL},
+ o_level:{st:6,ob:1,t:"«مستواي مبتدئ جداً» أو «أنا أصلاً كويس»",say:"⟪هذا بالضبط سبب الأسبوع التمهيدي: المدرب يتواصل معك فردياً قبل التدريب، يعرف مستواك وأهدافك، ويُضبط المحتوى على ذلك، فلن تكون متأخراً ولن تكرر ما تعرفه.¦الـ One-to-One يبدأ بجلسة تشخيص لمستواك وأهدافك، والخطة كلها تُبنى عليك أنت، فلن تكون متأخراً ولن تكرر ما تعرفه.⟫",tip:OBJ_TAIL},
+ o_shy:{st:6,ob:1,t:"«مش مرتاح أعرض قدام ناس غريبة»",say:"هذا شعور طبيعي جداً، وهو نفسه ما يتدرب عليه الناس عندنا. وإذا كنت تفضّل أن تبدأ بعيداً عن المجموعة، فالـ One-to-One جلسات فردية مع المدرب فقط، على عروضك أنت.",opts:[["اعرض الـ One-to-One","p121"]]},
+ o_urgent:{st:6,ob:1,t:"«عندي عرض قريب، هلحق؟»",say:"متى العرض بالضبط؟ … ⟪⟦dates|أقرب مجموعة: {F:dates}. ⟧¦⟫وفي هذه الحالة الـ One-to-One يبدأ حسب جدولك ويعمل على عرضك الحقيقي نفسه. فكلما حجزنا أسرع، كان عندك وقت أكثر قبل العرض.",tip:"الجلسات الفردية تخلص خلال: {F:sessions_window}. ما توعدش إنه «هيلحق» من غير ما تتأكد. "+OBJ_TAIL,opts:[["اعرض الـ One-to-One","p121"]]},
+ o_trust:{st:6,ob:1,t:"«مضمونين؟» أو «أدفع أونلاين إزاي؟»",say:"سؤالك في محله. تيك آند توك متخصصة في مهارات العرض والتقديم، وتدرّب معنا أكثر من 5000 مشارك، وموقعنا www.tickandtalk.com. ⟦payment|والدفع عن طريق {F:payment}، وتصلك رسالة تأكيد بعده.⟧ وسأبقى معك على الخط حتى تكمل الدفع وتتأكد بنفسك.",tip:OBJ_TAIL},
+ o_bad:{st:6,ob:1,t:"«جربت كورس قبل كده وما استفدتش»",say:"ما الذي لم يعجبك فيه بالضبط؟ … أفهمك. الطريقة هنا مختلفة: كل محاضرة فيها مهارة جديدة، وبعدها تقدّم أنت عرضاً وتأخذ ملاحظات مباشرة، وبعد التدريب لقاءات ممارسة حتى تثبت المهارة.",tip:"ما تتكلمش وحش عن أي جهة تانية. "+OBJ_TAIL},
+ o_group:{st:6,ob:1,t:"«عايز أجيب حد معايا» أو فريق من الشغل",say:"هذا ممتاز، والتدريب مع زميل يصنع فرقاً. كم شخصاً؟ ⟦group_offer|وعندنا عرض لأكثر من شخص: {F:group_offer}.⟧ ما رأيك أن نحجز مقعدك أنت الآن، وأتصل بزميلك اليوم؟",tip:"عرض المجموعات والشركات: {F:group_offer}. خد رقم الزميل أو المسؤول. ما تأجلش حجز العميل نفسه عشان الزميل."},
+ o_notint:{st:6,t:"«مش مهتم»",say:"تمام، شكراً على وقتك. سؤال واحد فقط حتى نتعلم: هل الموضوع ليس أولوية الآن، أم هناك شيء في البرنامج غير مناسب لك؟",q:"قال إيه؟",opts:[["مش أولوية دلوقتي","notnow"],["فيه حاجة مش مناسبة ← اعرف هي إيه","objmenu"],["مش مناسب خالص ← اقفل بأدب","end"]]},
+ notnow:{st:6,t:"مش أولوية دلوقتي",say:"أفهمك. متى تتوقع أن يصبح أولوية: بعد شهر، أم بداية الربع القادم؟ هل تحب أن أتصل بك وقتها وأخبرك بالمجموعة المتاحة؟",cap:"when",capLab:"الميعاد اللي اتفقتوا عليه",opts:[["وافق على ميعاد","next"],["رفض ← اقفل بأدب","end"]]},
+
+ /* ---------- 7. الحجز والدفع ---------- */
+ close:{st:7,t:"اطلب الحجز",say:"ممتاز يا أستاذ {name}، خلّينا نحجز مقعدك الآن. ⟪⟦dates|المجموعات القادمة: {F:dates}. أيّها تناسبك أكثر؟⟧⟦!dates|وسنؤكد معك موعد المجموعة عند تأكيد المقعد.⟧¦ما الأيام والأوقات الأنسب لك لأول جلسة؟⟫ وأحتاج منك الاسم الكامل والبريد الإلكتروني، وأتأكد أن هذا رقم الواتساب الصحيح لأرسل لك عليه رابط الدفع.",
+  cap:[["cohort","الموعد أو المجموعة اللي اختارها"],["email","البريد الإلكتروني"]],
+  tip:"اتكلم بثقة إن القرار اتاخد («خلّينا نحجز»)، مش «تحب تحجز؟». الاختيار بين موعدين أسهل على العميل من «أيوه أو لأ». بعدها على طول: رابط الدفع وإنت لسه على الخط.",
+  q:"العميل عمل إيه؟",opts:[["إدّاني البيانات ← رابط الدفع","paylink"],["«هدفع بعدين»","pay_later"],["اتردد أو سأل","objmenu"]]},
+ paylink:{st:7,t:"رابط الدفع وإنت على الخط",say:"سأرسل لك الآن رابط الدفع على الواتساب، خلّيك معي على الخط دقيقة حتى يصلك ونتأكد أنه يعمل. … وصلك؟ ⟦payment|ويمكنك اختيار {F:payment} من صفحة الدفع.⟧",wa:["D"],
+  tip:"ما تقفلش المكالمة قبل ما الرابط يوصل ويفتح. لو العميل قال «تمام هدفع»، خليك معاه لحد ما يدفع. لينك الدفع: {F:payment_link}",
+  q:"حصل إيه؟",opts:[["دفع على الخط","paid"],["وصله وهيدفع بعدين","pay_later"],["مشكلة في الدفع","pay_issue"],["سأل عن التقسيط","o_install"]]},
+ pay_issue:{st:7,t:"مشكلة في الدفع",say:"لا مشكلة، يحدث هذا أحياناً. ⟦payment|يمكنك أن تجرب بطاقة أخرى أو {F:payment}.⟧ وإن لم ينجح، سأرسل لك الرابط مرة أخرى بعد قليل وأتصل بك لنكمل معاً. متى يناسبك خلال الساعة القادمة؟",cap:"when",capLab:"ميعاد استكمال الدفع",
+  tip:"جرّب: تبعت الرابط تاني، كارت تاني، تابي أو تمارا لو معتمدة. لو المشكلة استمرت كلّم المشرف. ما تقترحش تحويل بنكي غير لو مكتوب في طرق الدفع.",opts:[["اتحلت ودفع","paid"],["اتفقنا على ميعاد نكمل","pay_later"]]},
+ pay_later:{st:7,t:"«هدفع بعدين»",say:"تمام. متى تستطيع أن تكمل الدفع: اليوم مساءً أم غداً صباحاً؟ سأرسل لك الرابط الآن، وأتصل بك {when} لأتأكد أن كل شيء تم. وكما ذكرت لك، المجموعة 15 مشاركاً فقط.",cap:"when",capLab:"ميعاد الدفع (خلال 24 ساعة)",
+  tip:"اعرف السبب الأول: لو «الفلوس مش جاهزة» اعرض التقسيط من «فيه تقسيط؟». الميعاد خلال 24 ساعة بالكتير، وابعت الرابط دلوقتي مش في ميعاد المتابعة.",wa:["D"],opts:[["اتفقنا على ميعاد الدفع","next_pay"],["طلع السبب: الفلوس","o_install"]]},
+ next_pay:{log:"رابط دفع اتبعت بميعاد دفع",st:7,t:"ميعاد الدفع اتحدد",say:"ممتاز، الرابط عندك الآن، وسأتصل بك {when}. وإن كان لديك أي سؤال قبلها، راسلني على نفس الرقم.",tip:"في الميعاد: اتصل، واسأل «هل أكملت الدفع؟». لو لأ، كمّل معاه على الخط. النتيجة في التقييم: «لينك دفع اتبعت بميعاد».",opts:[["مكالمة جديدة","__new"]]},
+ paid:{log:"دفع على الخط",st:7,t:"العميل دفع",say:"مبروك يا أستاذ {name}، وأهلاً بك في تيك آند توك. هل يمكن أن ترسل لي صورة من إيصال الدفع على الواتساب؟ الخطوة القادمة: الفريق سيتواصل معك لتأكيد المقعد⟪، ثم يبدأ الأسبوع التمهيدي مع المدرب. ومن الآن فكّر في موضوع لعرض مدته 3 دقائق تقدّمه في أول التدريب.¦ وترتيب موعد أول جلسة.⟫ وسؤال أخير: هل هناك زميل أو صديق يحتاج هذا البرنامج؟",wa:["E"],
+  tip:"خد صورة الإيصال وسجّل البيع. لو رشّح حد، خد اسمه ورقمه واتصل بيه النهاردة وقوله إن فلان رشّحه.",opts:[["مكالمة جديدة","__new"]]},
+ hold:{st:7,t:"لسه مش جاهز",say:"أفهمك. ما الشيء الوحيد الذي لو اتضح لك الآن لقررت؟",tip:"آخر محاولة قبل الميعاد: السبب الحقيقي غالباً هيطلع هنا. لو قاله، روح لاعتراضه. لو لأ، خد يوم وساعة.",opts:[["قال السبب","objmenu"],["محتاج وقت ← ميعاد","next"],["«مش مهتم»","o_notint"]]},
+ next:{log:"متابعة بيوم وساعة",st:7,t:"المتابعة بيوم وساعة",say:"تمام، سأتصل بك {when}. وسأرسل لك الآن رسالة فيها ملخص ما تحدثنا عنه والبرنامج المناسب لك.",cap:"when",capLab:"الميعاد (يوم وساعة)",
+  tip:"ده آخر اختيار مش أوله: الأحسن دفع، بعده لينك دفع بميعاد، بعده متابعة بيوم وساعة. الرسالة تتبعت في نفس اليوم وبنفس اسمك.",wa:["A"],opts:[["مكالمة جديدة","__new"]]},
+ end:{log:"قفل بأدب مع السبب",st:7,t:"قفل بأدب",say:"شكراً جزيلاً على وقتك أستاذ {name}، وأتمنى لك التوفيق. وإذا احتجت أي شيء في العروض والتقديم، هذا رقمي على الواتساب.",tip:"سجّل سبب الرفض بكلام العميل عشان الفريق يتعلم منه.",opts:[["مكالمة جديدة","__new"]]}
+};
+const OBJG = [
+ ["السعر والدفع",[["غالي","o_price"],["فيه خصم؟","disc"],["تقسيط؟ الفلوس مش جاهزة","o_install"],["مجاني؟","o_free"],["شفته أرخص / Toastmasters","o_compare"],["مضمونين؟ الدفع أونلاين","o_trust"]]],
+ ["الوقت والمكان",[["مش فاضي / المواعيد","o_time"],["مش دلوقتي / الشهر الجاي","o_later"],["مدينة تانية","o_city"],["فيه أونلاين؟","o_online"],["عندي عرض قريب","o_urgent"],["لو حصل ظرف؟","o_refund"]]],
+ ["الثقة والقيمة",[["المدرب مين؟","o_coach"],["الضمان؟","o_guar"],["شهادة؟ اعتماد؟","o_cert"],["هتعلم من يوتيوب","o_selflearn"],["جربت قبل كده","o_bad"],["مستواي مبتدئ / متقدم","o_level"],["مش مرتاح قدام ناس","o_shy"]]],
+ ["القرار",[["ابعتلي التفاصيل","o_details"],["هفكر","o_think"],["هستشير حد","o_consult"],["الشركة هتدفع","o_company"],["عايز أجيب حد / فريق","o_group"],["مش مهتم","o_notint"]]]
+];
+const PROOFS = ["تدرّب معنا أكثر من 5000 مشارك.","قال أحد المشاركين في فيديو التجارب: «المحتوى هو الذي فاجأنا… عرفنا أن كل صغيرة وكبيرة وراءها شيء.»","دربنا موظفين من جهات مثل أرامكو وSTC وموبايلي وبنك الرياض. {CLIENTS}"];
+const WA = {
+ A:["(أ) ملخص بعد مكالمة فيها اهتمام","أهلاً أستاذ {name}، معك {me} من تيك آند توك. سعدت بحديثنا اليوم. كما اتفقنا، حضرتك تحتاج إلى العمل على {prob} قبل {goal}، والبرنامج المناسب لك: {prog}. سأتصل بك {when} لنكمل الحجز، وإن كان لديك أي سؤال قبلها راسلني هنا."],
+ B:["(ب) لما العميل يطلب التفاصيل","أهلاً أستاذ {name}، معك {me} من تيك آند توك. هذه تفاصيل البرنامج كما طلبت. أهم جزء لك حسب حديثنا: {topic}. سأتصل بك {when} لنراجعها معاً ونحجز مقعدك إذا كانت مناسبة."],
+ C:["(ج) تأكيد ميعاد المكالمة","أهلاً أستاذ {name}، معك {me} من تيك آند توك بخصوص تسجيلك على لينكدإن عن مهارات العرض والتقديم. كما اتفقنا، سأتصل بك {when}. هذا رقمي إن احتجت شيئاً قبلها."],
+ M:["(م) لما العميل ما يردش","أهلاً أستاذ {name}، معك {me} من تيك آند توك بخصوص تسجيلك على لينكدإن عن مهارات العرض والتقديم. حاولت الاتصال بك ولم أوفّق. متى يناسبك أن أتصل بك اليوم أو غداً؟"],
+ S:["(س) ملخص للشخص اللي هيستشيره","أهلاً أستاذ {name}، هذا الملخص الذي اتفقنا عليه لتعرضه: {prog}. ما ستحصل عليه: {val}. وأهم جزء لك فيه: {topic}. ⟦price|السعر: {price} ريال.⟧ سأتصل بك {when} كما اتفقنا."],
+ D:["(د) رابط الدفع","أهلاً أستاذ {name}، معك {me} من تيك آند توك. كما اتفقنا، هذا رابط الدفع لحجز مقعدك في {prog}: [الصق رابط الدفع هنا]. ⟦payment|ويمكنك الدفع عن طريق {F:payment}.⟧ بعد الدفع أرسل لي صورة الإيصال هنا، والفريق سيتواصل معك لتأكيد المقعد."],
+ E:["(هـ) ترحيب بعد الدفع","أهلاً أستاذ {name}، مبروك وأهلاً بك في تيك آند توك. وصلنا الدفع، والفريق سيتواصل معك لتأكيد المقعد⟪ ثم يبدأ الأسبوع التمهيدي مع المدرب. ومن الآن فكّر في موضوع لعرض مدته 3 دقائق تقدّمه في أول التدريب.¦ وترتيب موعد أول جلسة.⟫ أنا معك على هذا الرقم لأي سؤال."]
+};
+let cur = store.get("tt-node","open"); if(!T[cur]) cur="open";
+let hist = [];
+let ret = store.get("tt-ret",""); // آخر مكان في المكالمة قبل ما العميل يعترض
+const RET_OK = id => T[id] && T[id].st!==6;
+
+function waBlock(k){
+  const [h,t]=WA[k];
+  return `<div class="wa"><h4>رسالة واتساب ${esc(h)}</h4><div class="txt">${fill(t)}</div><button class="btn sm" type="button" data-copy="${k}">انسخ الرسالة</button></div>`;
+}
+function pickTable(){
+  const rows=[["عايز يتمرّن قدام ناس حقيقيين ويسمع رأيهم","عنده عرض حقيقي قريب (اجتماع إدارة، مقابلة، مؤتمر) وعايز يشتغل عليه هو بالذات"],["يقدر يلتزم بمواعيد مجموعة ثابتة","جدوله مزدحم ومحتاج المواعيد على مقاسه"],["بيحب يتعلم من تجارب غيره","منصبه أو شغله حساس ومش عايز يعرض قدام غرباء"],["أول مرة يتدرب على العرض ومحتاج الأساس كله","عنده مشكلة واحدة واضحة ومحتاج تركيز عليها"],["مدينته فيها مجموعة متاحة","ساكن في الرياض أو يقدر يحضر هناك (The Garage)"]];
+  return `<div class="tw"><table class="t"><thead><tr><th>رشّح الجماعي لو…</th><th>رشّح الـ One-to-One لو…</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</tbody></table></div>`;
+}
+function tailOpts(){ // بعد أي اعتراض: يرجع للمكالمة أو يروح للحجز
+  const o=[];
+  if(ret && T[ret] && T[ret].st<=4) o.push(["اتحل ← كمّل من حيث وقفت ("+STAGES[T[ret].st-1]+")",ret]);
+  else if(ret && T[ret] && T[ret].st===7 && ret!=="close") o.push(["اتحل ← ارجع: "+T[ret].t,ret]);
+  else o.push(["اتحل ← اطلب الحجز","close"]);
+  o.push(["طلع اعتراض تاني","objmenu"],["لسه مش جاهز","hold"]);
+  return o;
+}
+function capBox(k,lab){const one=["when","email","cohort"].includes(k);return `<div class="capt"><label for="cap-${k}">${esc(lab)}</label>${one?`<input id="cap-${k}" data-k="${k}" value="${esc(N[k]||"")}" autocomplete="off" ${k==="email"?'type="email" dir="ltr"':""}>`:`<textarea id="cap-${k}" data-k="${k}" rows="2">${esc(N[k]||"")}</textarea>`}</div>`;}
+const CAPLAB={sit:"اكتب إجابته هنا (الوضع)",prob:"اكتب إجابته هنا (المشكلة بكلامه)",impact:"اكتب إجابته هنا (الأثر)",goal:"اكتب إجابته هنا (الهدف والموقف القريب)",when:"الميعاد (يوم وساعة)"};
+function renderNode(){
+  const n=T[cur]; if(n.setProg && N.prog!==n.setProg){N.prog=n.setProg;syncInputs();saveN();}
+  if(n.topic && N.topic!==n.topic){N.topic=n.topic;saveN();}
+  let h=`<div class="stg">المرحلة ${n.st} من 7 · ${esc(STAGES[n.st-1])}</div><h3>${esc(n.t)}</h3>`;
+  if(n.st===6 && ret && T[ret] && cur!=="objmenu") h+=`<p class="retnote">العميل اعترض وإنت في: ${esc(T[ret].t)}</p>`;
+  if(n.say) h+=`<div class="say"><span class="lab">${esc(n.sayLab||"قول")}</span>${fill(n.say)}</div>`;
+  if(n.offer){
+    const ok=offerKey();
+    if(fv(ok)) h+=`<div class="say"><span class="lab">العرض الحالي</span>${fill("⟦offer_end|وحتى {F:offer_end} ⟧السعر بعد العرض {offer} ريال.")}</div>`;
+    if(fv("payment")) h+=`<div class="say"><span class="lab">الدفع</span>${fill("ويمكن الدفع عن طريق {F:payment}.")}</div>`;
+    if(!fv(priceKey())) h+=`<div class="no"><span class="lab">السعر مش متسجّل في الدليل</span>ما تقولش أي رقم. قول: «سؤال مهم، ولن أذكر رقماً لست متأكداً منه. سأرسل لك السعر مكتوباً اليوم الساعة [الوقت] وأتصل بك بعدها». وبلّغ المشرف.</div>`;
+  }
+  if(n.discount){
+    h+=`<div class="tip"><span class="lab">سلّم الخصم (للمستشار بس، ما يتقالش للعميل)</span>${fill("السعر المعلن {price}. تقدر تنزل لحد {agent} ريال بشرط الحجز في نفس المكالمة. أقصى خصم {max} ريال بموافقة المشرف بس.")}</div>`;
+  }
+  if(n.cap){ const caps=Array.isArray(n.cap)?n.cap:[[n.cap,n.capLab||CAPLAB[n.cap]]]; h+=caps.map(c=>capBox(c[0],c[1])).join(""); }
+  if(n.alt) h+=`<div class="alt"><span class="lab">${fill(n.altLab||"")}</span>${fill(n.alt)}</div>`;
+  if(n.alt2) h+=`<div class="alt"><span class="lab">${esc(n.alt2Lab||"")}</span>${fill(n.alt2)}</div>`;
+  if(n.table==="pick") h+=pickTable();
+  if(n.proofs){
+    const cl = /^(نعم|ايوه|أيوه|yes)/i.test(fv("client_names")) ? "" : " (⚠ أسماء العملاء ما تتقالش غير بعد موافقة الشركة)";
+    h+=`<div class="tip"><span class="lab">دليل واحد بس بعد العرض، اختار:</span><div class="proofs">${PROOFS.map(p=>`<label><input type="radio" name="pf"> <span>${fill(p.replace("{CLIENTS}",cl))}</span></label>`).join("")}</div></div>`;
+  }
+  if(n.tip) h+=`<div class="tip"><span class="lab">للمستشار</span>${fill(n.tip)}</div>`;
+  if(n.no) h+=`<div class="no"><span class="lab">ممنوع</span>${esc(n.no)}</div>`;
+  if(n.wa) h+=n.wa.map(waBlock).join("");
+  if(n.objs){
+    h+=`<div class="ans"><div class="q">${esc(n.q)}</div>${OBJG.map(g=>`<div class="og"><div class="ogh">${esc(g[0])}</div><div class="opts">${g[1].map(o=>`<button class="opt" type="button" data-go="${o[1]}">${esc(o[0])}</button>`).join("")}</div></div>`).join("")}</div>`;
+    if(ret && T[ret]) h+=`<div class="ans"><div class="q">ولا مش اعتراض؟</div><div class="opts"><button class="opt" type="button" data-go="${ret}">ارجع لمكانك: ${esc(T[ret].t)}</button></div></div>`;
+  } else {
+    const opts=(n.opts||[]).concat(n.ob?tailOpts():[]);
+    if(opts.length) h+=`<div class="ans"><div class="q">${esc(n.q||"الخطوة الجاية")}</div><div class="opts">${opts.map(o=>`<button class="opt ${o[1]==="close"||o[1]==="paylink"||o[1]==="paid"?"win":""}" type="button" data-go="${o[1]}">${esc(o[0])}</button>`).join("")}</div></div>`;
+  }
+  if(n.log && CLOUD){
+    h+= N.logged ? `<div class="logbox done">✓ المكالمة اتسجلت في الشيت (${esc(N.logged)})</div>` :
+      `<div class="logbox"><b>سجّل المكالمة في الشيت</b><span>النتيجة: ${esc(n.log)}${N.when&&n.log!=="دفع على الخط"?" · الميعاد: "+esc(N.when):""}</span><label for="lognote">ملاحظة (سبب الرفض أو آخر اعتراض)</label><textarea id="lognote" rows="2"></textarea><button class="btn pri" type="button" id="logcall" data-out="${esc(n.log)}">سجّل المكالمة</button></div>`;
+  }
+  h+=`<div class="nav2"><button class="btn sm" type="button" id="back" ${hist.length?"":"disabled"}>رجوع خطوة</button><button class="btn sm ghost" type="button" data-go="objmenu">العميل اعترض</button><button class="btn sm org" type="button" data-go="close">اطلب الحجز</button></div>`;
+  $("#node").innerHTML=h;
+  const s=n.st;
+  $("#rail").innerHTML=STAGES.map((x,i)=>`<button type="button" class="${i+1===s?"cur":i+1<s?"done":""}" data-go="${STAGE_START[i]}"><b>${i+1}</b>${esc(x)}</button>`).join("");
+  store.set("tt-node",cur);
+  const rc=$("#rail .cur"), rl=$("#rail"); if(rc){const rr=rl.getBoundingClientRect(); if(rr.bottom>0&&rr.top<window.innerHeight) rc.scrollIntoView({block:"nearest",inline:"center"});}
+}
+function go(id,push=true){
+  if(id==="__new"){newCall();return;}
+  if(id==="PITCH") id = N.prog==="121" ? "p121" : N.prog==="group" ? "pg" : "rec";
+  if(!T[id]) return;
+  if(T[id].st===6 && T[cur] && RET_OK(cur)){ ret=cur; store.set("tt-ret",ret); }
+  if(T[id].st!==6 && id!=="hold"){ /* رجع للمكالمة */ }
+  if(push && id!==cur) hist.push(cur);
+  cur=id; renderNode();
+  const r=$("#node").getBoundingClientRect(); if(r.top<70||r.top>window.innerHeight*.6) window.scrollTo({top:window.scrollY+r.top-80,behavior:"smooth"});
+}
+function saveN(){store.set("tt-notes",N);}
+function syncInputs(){document.querySelectorAll(".side [data-k]").forEach(el=>{el.value=N[el.dataset.k]||"";});}
+function newCall(){const me=N.me;N={name:"",me,sit:"",prob:"",impact:"",goal:"",prog:"",when:"",topic:"",email:"",cohort:""};saveN();syncInputs();hist=[];ret="";store.set("tt-ret","");cur="open";renderNode();window.scrollTo({top:0});toast("بدأت مكالمة جديدة");}
+
+document.addEventListener("click",e=>{
+  const g=e.target.closest("[data-go]"); if(g && g.closest("#v-call")){go(g.dataset.go);return;}
+  if(e.target.closest("#back")){if(hist.length){cur=hist.pop();renderNode();}return;}
+  const lc=e.target.closest("#logcall");
+  if(lc){ const rep=(store.get("tt-rep","")||"").trim(); if(!rep){toast("اختار اسمك في الفريق من بيانات المكالمة الأول");$("#f-rep").focus();return;}
+    const d=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+    const rec={date:d,rep,client:N.name,prog:progName(),outcome:lc.dataset.out,when:lc.dataset.out==="دفع على الخط"?"":N.when,prob:N.prob,cohort:N.cohort,email:N.email,note:($("#lognote")||{}).value||""};
+    lc.disabled=true; lc.textContent="بيتسجل…";
+    api({a:"logCall",rec}).then(()=>{N.logged=lc.dataset.out;saveN();renderNode();toast("اتسجلت في الشيت");},()=>{lc.disabled=false;lc.textContent="سجّل المكالمة";toast("ما اتسجلتش. اتأكد من النت وجرّب تاني");});
+    return; }
+  const c=e.target.closest("[data-copy]");
+  if(c){const t=plain(WA[c.dataset.copy][1]);const ok=()=>toast("اتنسخت. الصقها في الواتساب");try{navigator.clipboard.writeText(t).then(ok,()=>fallbackCopy(t));}catch(err){fallbackCopy(t);}return;}
+});
+function fallbackCopy(t){const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("اتنسخت");}catch(e){toast("حدد النص وانسخه يدوي");}ta.remove();}
+document.addEventListener("input",e=>{
+  const k=e.target.dataset && e.target.dataset.k; if(!k || !e.target.closest("#v-call")) return;
+  N[k]=e.target.value; saveN();
+  if(e.target.closest(".side")){ if(k==="prog"){renderNode();} else { const cap=document.getElementById("cap-"+k); if(cap) cap.value=N[k]; refreshFills(); } }
+  else { const side=document.querySelector(`.side [data-k="${k}"]`); if(side) side.value=N[k]; }
+});
+function refreshFills(){ // re-render keeping focus on side inputs
+  const a=document.activeElement; const id=a&&a.id; const pos=a&&a.selectionStart;
+  renderNode(); if(id){const el=document.getElementById(id); if(el&&el!==document.activeElement){el.focus(); try{el.setSelectionRange(pos,pos)}catch(e){}}}
+}
+$("#newcall").addEventListener("click",newCall);
+function syncRep(){ const s=$("#f-rep"); if(!s) return; const cur=store.get("tt-rep",""); const list=reps(); if(cur&&!list.includes(cur)) list.push(cur);
+  s.innerHTML=`<option value="">اختار اسمك</option>`+list.map(r=>`<option ${r===cur?"selected":""}>${esc(r)}</option>`).join(""); }
+document.addEventListener("change",e=>{ if(e.target.id==="f-rep"){ store.set("tt-rep",e.target.value); } });
+$("#objs").innerHTML=OBJG.map(g=>`<div class="ogh">${esc(g[0])}</div><div class="objrow">${g[1].map(o=>`<button type="button" data-go="${o[1]}">${esc(o[0])}</button>`).join("")}</div>`).join("");
+if(location.search.includes("test")) window.__tt={T,go,get cur(){return cur},N,OBJG,WA,fill,plain,get ret(){return ret},setF:o=>{F=Object.assign({},DEF,o);}};
+
+
+/* ============ REFERENCE ============ */
+function renderRef(){
+  const say=[["«تيك آند توك أول شركة في الشرق الأوسط وشمال أفريقيا متخصصة في العروض التقديمية»","«إحنا موجودين من 10 سنين» أو «في السعودية من 2024» (سنين الشركة مش مكتوبة)"],["«دربنا أكثر من 5000 مشارك»","أي رقم تاني للمتدربين أو الدفعات"],["«دربنا موظفين من جهات مثل أرامكو، وSTC، وموبايلي، وبنك الرياض، والبنك الأول، ووزارة الثقافة، والمدفوعات السعودية، وسيرا، وواجهة الرياض، والماجدية ريزدنس» (بعد موافقة الشركة على ذكر الأسماء)","«معتمدين من وزارة الثقافة» أو «من التدريب التقني» أو من أي جهة. البرنامج مالوش جهة اعتماد، ووزارة الثقافة عميل مش جهة اعتماد"],["«المدرب د. عمرو صالح، مدرب معتمد من Gallup العالمية، ولديه أكثر من 20 سنة خبرة في التدريب في 5 قارات»","«درّب جوجل» لوحدها كأن جوجل عميل للشركة. الصح: شريك تدريبي لشركات مثل Microsoft وAramco وGoogle"],["«قدّم أكثر من 100 تدريب مؤسسي، ومنهجه يجمع بين علم السلوك وعلم النفس»","«هو أحسن مدرب في السعودية» أو أي تفضيل مش موجود"],["«هدفنا أن يستفيد كل مشارك من المحتوى، ولذلك هناك 3 أشهر ممارسة بعد التدريب»","«أضمنلك 100%»، «هتطلع شخص مختلف 180 درجة»، «مفيش حد ما وصلش للنتيجة»"]];
+  const grp=[["حجم المجموعة","15 متدرب في كل مجموعة"],["المرحلة 1: أسبوع التهيئة","قبل التدريب. المدرب يتواصل مع كل متدرب لوحده يفهم مستواه وأهدافه وتحدياته، ويضبط المحتوى على مستواه. كل متدرب يحضّر عرض 3 دقايق يقدمه في أول التدريب"],["المرحلة 2: التدريب الحضوري","يومين تدريب كاملين ضمن مجموعة. مهارة جديدة في كل محاضرة، وبعدها كل متدرب يقدّم عرض يطبّق فيه اللي اتعلمه، مع ملاحظات مباشرة من المدرب"],["المرحلة 3: بعد التدريب",fv("practice")?"{F:practice}":"{F:practice}"],["مدة لقاء الممارسة","{F:practice_len}"],["الأنشطة","ممارسة حية، وتدريبات، وفيديوهات مرجعية، وخطة عمل، وتحليل فيديوهات لمشاهير وقادة وإعلاميين لشرح كل مهارة"],["الموضوعات","8 موضوعات في جزئين (تحت في جدول «المشكلة ← الحل»)"],["طريقة الانضمام","العميل يقدّم طلب انضمام، والفريق يراجع الطلب ويتواصل معاه يأكّد المقعد"],["المدن","{F:cities}"],["الفندق للدفعة الجاية","{F:hotel}"],["مواعيد الدفعات الجاية","{F:dates}"],["الشهادة","{F:certificate}"]];
+  const one=[["الصيغة","One-to-One مصمم على أهداف العميل: «تدريب على مقاسك، لا على مقاس المجموعة»"],["الجلسات","6 جلسات فردية + جلستين جماعيتين داخل مجتمع تيك آند توك"],["المكان","The Garage، الرياض"],["المواعيد","على حسب جدول العميل"],["في كل جلسة","مهارة جديدة، وتطبيق على عروض العميل الحقيقية، وملاحظات مفصلة على أدائه"],["الجلستين الجماعيتين","العميل يطبّق قدام جمهور حقيقي من مشاركين من جهات مختلفة، ويسمع ملاحظاتهم ويتعلم من عروضهم"],["مدة الجلسة الفردية","{F:session_len}"],["الجلسات تخلص في","{F:sessions_window}"],["متاح في جدة؟","{F:jeddah_121}"]];
+  const sess=["التشخيص وتحديد الأهداف: مستواه وأهدافه ومواقفه الحقيقية، ويقدّم عرض قصير تتبني عليه خطته","الثقة والتغلّب على التوتر: أساليب عملية للتعامل مع القلق وإظهار الحضور والثقة","لغة الجسد والصوت: الوضعية والحركة وتعبيرات الوجه ونبرة الصوت","بناء المحتوى والسرد: هيكل العرض والرسالة والسرد القصصي على عرض من شغله الفعلي","الأسئلة الصعبة والشرائح: التعامل مع الأسئلة والاعتراضات، وتصميم شرائح تخدم رسالته","العرض النهائي وخطة التطوير: يقدّم عرضه الكامل مع ملاحظات مفصلة، وخطة يكمل بيها"];
+  const gains=["الثقة والتمكّن أثناء العرض، والتغلّب على الخوف من مواجهة الجمهور","التواصل الفعّال بالجسد والصوت، وتوصيل رسالة واضحة","معرفة أسلوبك الأمثل في العرض والإلقاء وإتقانه","إعداد محتوى جذاب وبناء قصة تروّج لفكرتك","أساليب متقدمة للتعامل مع الأسئلة الصعبة","شرائح عرض جذابة ترسّخ أفكارك عند الجمهور"];
+  const prob=[["«بتوتر»، «بخاف من الجمهور»، «صوتي بيرتعش»","02 التغلّب على التوتر والخوف: 9 أساليب للتعامل مع القلق وإظهار الثقة والحضور","الجلسة 2","تقف أمام الناس وأنت متحكم في أعصابك، ويظهر ذلك في صوتك وحركتك"],["«مش عارف أرتّب كلامي»، «بتوه»، «التحضير بياخد وقت»","01 العناصر الضرورية لعرض مثالي + 06 إعداد المحتوى والسرد","الجلسة 4","تبني أي عرض بهيكل واضح ورسالة واحدة، فتختصر وقت التحضير"],["«الناس بتزهق»، «بشرح حاجات معقدة»","06 السرد القصصي + 04 الصوت","الجلسة 4 + 3","تحوّل المعلومة المعقدة إلى قصة يتذكرها الناس، وتشدّ انتباههم بصوتك"],["«مش عارف أقف ولا أحرك إيدي»","03 لغة الجسد: الوضعية وحركة اليدين والتحرك على المسرح وتعبيرات الوجه","الجلسة 3","جسمك يقول ما يقوله لسانك، فيصبح كلامك أكثر إقناعاً"],["«صوتي واطي»، «نبرتي واحدة»","04 التأثير بنبرة الصوت: العناصر الأربعة لاستخدام الصوت","الجلسة 3","يسمعك الناس ويتابعونك لآخر العرض"],["«بخاف من أسئلة الإدارة»","07 الأسئلة الصعبة: 4 أنواع، وإزاي تكسب الجمهور حتى لو ما عندكش الإجابة","الجلسة 5","تنهي العرض وأنت مسيطر حتى في الأسئلة غير المتوقعة"],["«الشرايح بتاعتي زحمة»","08 شرائح العرض: أهم 11 مبدأ في التصميم","الجلسة 5","شرائح بسيطة تخدم رسالتك بدلاً من أن تشتت الناس"],["«عايز أطلع بأسلوبي»، «بقلّد غيري»","05 تحديد أسلوبك الخاص من 4 أساليب عرض","الجلسة 1","تعرف أسلوبك وتتقنه بدلاً من تقليد أحد"],["«بعرض قدام الإدارة العليا»، «عندي عرض مهم قريب»","01 + 06 + 07 (هيكل، رسالة، أسئلة صعبة)","الجلسات 4 و5 و6 على عرضه الحقيقي","تدخل اجتماعك القادم بعرض متماسك ورد جاهز على أي سؤال"]];
+  const pol=[["سعر الجماعي","{F:price_group}"],["سعر الـ One-to-One","{F:price_121}"],["العرض الحالي (جماعي / فردي)","{F:offer_group} / {F:offer_121}"],["العرض لحد","{F:offer_end}"],["قاعدة الخصم ومين يوافق","{F:discount_rule}"],["طرق الدفع والتقسيط","{F:payment}"],["لينك الدفع","{F:payment_link}"],["سياسة التأجيل لمجموعة تانية","{F:postpone}"],["سياسة الاسترجاع","{F:refund}"],["جلسات إضافية وسعرها","{F:extra_sessions}"],["يوم تعريفي مجاني","{F:intro_day}"],["عرض الشركات أو أكتر من شخص","{F:group_offer}"],["الشهادة","{F:certificate}"],["الاعتماد الرسمي","مفيش جهة اعتماد. ممنوع أي ادعاء اعتماد. «وزارة الثقافة» في البروشور عميل، مش جهة اعتماد"],["مدة البرنامج","يومين حضوري، كل يوم يوم تدريب كامل"]];
+  const tbl=(head,rows)=>`<div class="tw"><table class="t"><thead><tr>${head.map(x=>`<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${fill(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  $("#refbody").innerHTML=`
+  <section class="refsec" id="r-co"><h3>الشركة والمدرب</h3><p>قول الجمل اللي في العمود الأول بس. أي معلومة عن الشركة مش في الجدول ده ما تتقالش. الموقع: www.tickandtalk.com</p>
+  <div class="tw"><table class="t"><thead><tr><th>قولها</th><th>ما تقولهاش</th></tr></thead><tbody>${say.map(r=>`<tr><td class="okc">${esc(r[0])}</td><td class="noc">${esc(r[1])}</td></tr>`).join("")}</tbody></table></div></section>
+  <section class="refsec" id="r-group"><h3>الماستر كلاس الجماعي (Presentation MasterClass)</h3><p>برنامج جماعي لتطوير مهارات العرض والإلقاء، رحلته 3 مراحل: تهيئة، ثم تدريب حضوري يومين، ثم لقاءات ممارسة.</p>${tbl(["البند","المعلومة"],grp)}
+  <p><b>المكاسب الستة اللي البروشور بيوعد بيها (قولها كما هي):</b></p><ul class="clean">${gains.map(g=>`<li>${esc(g)}</li>`).join("")}</ul></section>
+  <section class="refsec" id="r-121"><h3>الماستر كلاس الخاص (One-to-One)</h3>${tbl(["البند","المعلومة"],one)}<p><b>الجلسات الست:</b></p><ol class="clean">${sess.map(g=>`<li>${esc(g)}</li>`).join("")}</ol></section>
+  <section class="refsec" id="r-prob"><h3>المشكلة ← الحل في البرنامج</h3><p>اختار موضوع أو اتنين بس واربطهم بكلام العميل. ما تسردش الـ8 موضوعات. كل الأرقام هنا (9 أساليب، 4 عناصر، 4 أساليب، 4 أنواع، 11 مبدأ) من البروشور ومسموح تتقال.</p>${tbl(["لما العميل يقول","الموضوع في الجماعي","في الـ One-to-One","الفايدة اللي تقولها"],prob)}</section>
+  <section class="refsec" id="r-pick"><h3>جماعي ولا فردي: إزاي ترشّح</h3><p>رشّح برنامج واحد بس بعد ما تلخّص كلام العميل.</p>${pickTable()}<div class="say"><span class="lab">جملة الترشيح</span>من كلامك أن [المشكلة بكلامه]، وعندك [العرض أو الهدف]، أرى أن [البرنامج] هو الأنسب لك، لأن [سبب واحد من الجدول]. هل تحب أن أشرح لك كيف يسير؟</div></section>
+  <section class="refsec" id="r-price"><h3>السعر والدفع والسياسات</h3><p>الأسعار دي بيعدّلها المشرف كل شهر، فارجعلها قبل الشيفت. أي خانة ناقصة: ما تقولش فيها رقم ولا وعد.</p>${tbl(["البند","القيمة المعتمدة"],pol)}
+  <div class="say"><span class="lab">لو العميل سأل عن حاجة لسه ناقصة</span>سؤال مهم، ولن أذكر لك رقماً أو معلومة لست متأكداً منها. سأرسل لك التفاصيل مكتوبة على الواتساب اليوم الساعة [الوقت]، وأتصل بك غداً [اليوم والساعة] لنكمل. هل يناسبك؟</div></section>
+  <section class="refsec" id="r-wa"><h3>رسايل الواتساب</h3><p>بتتبعت في نفس يوم المكالمة، وبنفس الاسم اللي قدّمت بيه نفسك. من شاشة «المكالمة» بتتملي بكلام العميل لوحدها. كل رسالة بتنتهي بخطوة: ميعاد، أو رابط دفع.</p><div class="g3">${Object.keys(WA).map(k=>`<div class="wa"><h4>${esc(WA[k][0])}</h4><div class="txt">${fill(WA[k][1])}</div></div>`).join("")}</div></section>
+  <section class="refsec" id="r-rules"><h3>قواعد المكالمة في سطور</h3><ol class="clean">
+  <li><b>هدف كل مكالمة: العميل يحجز ويدفع.</b> كل سؤال وكل جملة في المكالمة بتقرّبه من الدفع، مش مجرد كلام.</li>
+  <li>7 مراحل بالترتيب: افتتاح ← استكشاف (4 أسئلة) ← تلخيص وترشيح ← عرض 90 ثانية ← سعر ← اعتراضات ← حجز ودفع.</li>
+  <li>ما تشرحش البرنامج قبل ما تسأل الأسئلة الأربعة وتلخّص كلام العميل. كلامه هو اللي هيبيع في السعر والإغلاق.</li>
+  <li>برنامج واحد بس، بسبب واحد من كلام العميل.</li>
+  <li>السعر: القيمة بكلامه ← رقم واحد معتمد ← العرض لو موجود ← الدفع ← سكوت. «تمام» أو سكوت أو «أسجّل إزاي؟» معناها: اطلب الحجز على طول.</li>
+  <li>الخصم: أول طلب ما تنزلش وارجع للقيمة. تاني طلب: خصم المستشار بشرط الحجز في نفس المكالمة. أقصى خصم بموافقة المشرف بس.</li>
+  <li>كل اعتراض: اسمع ← وضّح بسؤال ← رد ← اتأكد إن الرد وصل ← اطلب الحجز أو ارجع لمكانك في المكالمة.</li>
+  <li>الإغلاق: «خلّينا نحجز مقعدك الآن» ← الموعد والاسم والإيميل ← رابط الدفع وإنت لسه على الخط ← ما تقفلش قبل ما الرابط يفتح.</li>
+  <li>ترتيب نهايات المكالمة من الأحسن للأضعف: دفع على الخط ← رابط دفع بميعاد دفع خلال 24 ساعة ← متابعة بيوم وساعة ← قفل بأدب مع تسجيل السبب. «كلمني لما تقرر» مش نهاية.</li>
+  <li>الكلام مع العميل بعربي أبيض واضح، من غير «فاهمني؟» و«أو كده» ومن غير حلفان.</li>
+  <li>الأخطاء الجسيمة (المكالمة تبقى راسبة): سعر غلط أو مش معتمد، ضمان أو نتيجة مضمونة، ادعاء اعتماد، خصم أو ميزة مش معتمدة، معلومة مش في المرجع تتقال كأنها مؤكدة.</li></ol></section>`;
+}
+
+/* ============ LEARN ============ */
+const EX=[
+ ["الشرح قبل الاستكشاف","«الدورة هتكون يوم الجمعة من 2 لـ7 ويوم السبت…» أول ما العميل رد","العميل سمع نفس الكلام العام، وما حسّش إن حد فهم مشكلته. ولما جه السعر كان غالي في عينه.","حضرتك ماذا تعمل؟ وفي أي مواقف تقدّم أو تتحدث أمام الناس؟"],
+ ["حسبة سعر مستحيلة","«كان 1800… بعد الخصم بقى 2500»","العميل المحترف بيشك في المصداقية على طول لما الرقم بعد الخصم أعلى.","قبل أن أخبرك بالسعر، دعني أجمع لك ما ستحصل عليه… سعر البرنامج [الرقم المعتمد] ريال. ثم اسكت."],
+ ["ضمان مطلق","«أضمنلك ده 100%»، «هتطلعي 180 درجة شخص مختلف»","وعد مش في إيد الشركة، وخطأ جسيم في التقييم.","لن أقول لك ضمان 100%، لأن النتيجة تعتمد على تطبيقك. البرنامج مبني على أن تقدّم في كل محاضرة وتأخذ ملاحظات مباشرة."],
+ ["ادعاء اعتماد","«معتمدين من وزارة الثقافة»","مش حقيقي: وزارة الثقافة عميل. لو العميل اتأكد، الثقة بتروح كلها.","بصراحة البرنامج ليس معتمداً من جهة رسمية. قيمته في الفرق الذي سيظهر في عرضك، وليس في ورقة."],
+ ["شرح حاجة العميل قال إنها مش مشكلته","المستشار شرح التوتر بالتفصيل لعميل قال «التوتر متجاوزينه الحمد لله»","العميل حس إنه بيسمع سكريبت محفوظ، مش حد سامعه.","ممتاز، هذا يوفّر عليك كثيراً. إذن ما الذي ينقص حتى يصل عرضك إلى المستوى الذي تريده؟"],
+ ["اعتراض السعر اتساب","العميل: «مش متأكد إني هدفع المبلغ ده» ← المستشار: «هرسلك التفاصيل»","السبب الحقيقي ما اتعرفش، والعميل راح.","غالٍ مقارنةً بماذا؟ أم أن الميزانية غير متاحة الآن؟"],
+ ["خصومات ورا بعض","نزل من 2500 لـ2250، وبعدين عرض الفردي بـ1500 عشان العميل قال غالي","العميل اتعلم إن السعر بيتفاوض عليه، والقيمة ما اتبنتش.","ارجع للقيمة بكلامه الأول. الخصم حسب القاعدة المعتمدة بس، ومن المسموح له."],
+ ["قبول «مش مهتم» من غير سؤال","«قوليلي اسمك» ← «لا مو مهتمة» ← المستشار قفل","ضاعت فرصة نعرف السبب، أو نرجع للعميل في وقت أنسب.","تمام، شكراً على وقتك. سؤال واحد فقط: هل الموضوع ليس أولوية الآن، أم هناك شيء غير مناسب؟"],
+ ["نهاية مفتوحة","«خد وقتك خالص، وكلمني لما تقرر»","المتابعة بقت في إيد العميل، وأغلب العملاء ما بيرجعوش.","تمام، سأتصل بك [اليوم] الساعة [الساعة]، وسأرسل لك الآن ملخص ما تحدثنا عنه."],
+ ["وعد من غير صلاحية","«الجلسة الزيادة مجانية» وبعدها في نفس المكالمة «أكيد هتدفعي»، و«احضري أول جلسة وبعدين ادفعي»","العميل اتلخبط، والوعد ممكن يعمل مشكلة بعد البيع.","أي سياسة مش مكتوبة في المرجع: «سأتأكد لك وأرسلها مكتوبة اليوم»."],
+ ["الحلفان بدل القيمة","«والله» 8 مرات وهو بيدافع عن السعر","بيبان إن المستشار بيترجّى، مش واثق في المنتج.","اجمع القيمة بكلام العميل في جملة، وقول الرقم، واسكت."],
+ ["إشارة شراء ما اتلقطتش","العميل قال «بستثمر في نفسي»، والمستشار كمّل شرح، والمكالمة خلصت بـ«ابعتلي وأنا أكلمك لو قررت»","العميل كان بيقول إنه جاهز، والمتابعة بقت في إيده هو.","ممتاز يا أستاذ [الاسم]، خلّينا نحجز مقعدك الآن. أحتاج الاسم الكامل والبريد، وأرسل لك رابط الدفع وأنت معي على الخط."],
+ ["الدفع اتساب لبعدين","بعد الاتفاق: «هرسلك وهستنى ردك خلال ساعة»، والمكالمة اتقفلت","العميل خرج من المكالمة من غير ما يدفع، والقرار رجع مفتوح تاني.","خلّيك معي دقيقة حتى يصلك الرابط ونتأكد أنه يعمل. … متى تكمل الدفع؟ سأتصل بك [اليوم والساعة]."],
+ ["المقارنة ما اترد عليهاش","«توستماسترز بـ500 في الشهر» وعدّت من غير رد","العميل قارن بالسعر بس، لأن الفرق في القيمة ما اتقالش.","Toastmasters مكان جيد للممارسة. الفرق هنا أن معك مدرباً يعطيك ملاحظات مباشرة على كل عرض، ومنهجاً من 8 موضوعات، في مجموعة من 15 فقط."]
+];
+const GOOD=[["استكشاف ممتاز","مستشارة سمعت محاضرة جامعية للآخر، ولخّصت مشكلتها (الملل وتبسيط المعقد)، وربطت كل جزء في البرنامج بحالتها. العميلة حجزت مبدئياً."],["إغلاق واضح","«حجزتلك مقعد باسمك دلوقتي» ← لينك الدفع ← صورة التحويل ← الفورم. العميل عارف هيعمل إيه بالظبط."],["حل اعتراض المواعيد","طالبة عندها جامعة في الويك إند اتحوّلت لبرنامج فردي في يوم من أيام الأسبوع، ووافقت على لينك الدفع."]];
+const QZ=[
+ ["بعد ما قلت السعر، العميل قال «تمام». تعمل إيه؟",["تقوله «هبعتلك التفاصيل وتفكر»","تطلب الحجز على طول: الموعد والاسم والإيميل، وبعدين رابط الدفع","تعرض عليه خصم"],1,"«تمام» موافقة. اطلب الحجز في نفس اللحظة."],
+ ["العميل طلب خصم لأول مرة.",["تنزل لأقل سعر على طول","ترجع للقيمة بكلامه وتسأل هل ده بيحل مشكلته","تقول إن الخصم آخر النهاردة"],1,"أول طلب: ما تنزلش. الخصم بعد كده بس بشرط الحجز في نفس المكالمة."],
+ ["العميل قال «هدفع بعدين».",["تقوله براحتك وتقفل","تبعت الرابط دلوقتي وتاخد منه ميعاد دفع خلال 24 ساعة وتكلمه فيه","تلغي الحجز"],1,"الرابط يتبعت دلوقتي، والدفع ليه يوم وساعة."],
+ ["العميل وافق يكمل المكالمة. إيه أول حاجة تعملها؟",["تشرح مراحل البرنامج","تسأل عن شغله ومواقف العرض عنده","تقوله السعر والعرض"],1,"الاستكشاف الأول. ما تشرحش البرنامج قبل الأسئلة الأربعة."],
+ ["العميل سأل: «البرنامج معتمد من وزارة الثقافة؟»",["أيوه، وزارة الثقافة من عملائنا","البرنامج ليس معتمداً من جهة رسمية، وقيمته في المهارة","معتمد من التدريب التقني"],1,"قول الحقيقة بثقة. أي ادعاء اعتماد خطأ جسيم."],
+ ["العميل قال «غالي». أول خطوة؟",["تنزل للسعر اللي بعده","تعرض الفردي لأنه أرخص","تسأل: غالٍ مقارنةً بماذا؟ أم الميزانية غير متاحة الآن؟"],2,"وضّح الاعتراض الأول قبل ما ترد."],
+ ["العميل قال «ابعتلي التفاصيل على الواتساب».",["تبعت وتستنى يرد","تبعت وتتفق معاه على يوم وساعة تكلمه تراجعوها","تقفل المكالمة على طول"],1,"كل مكالمة تخلص بخطوة تالية بيوم وساعة."],
+ ["إمتى ترشّح الـ One-to-One؟",["عنده عرض حقيقي قريب وجدوله مزدحم","عايز يتمرّن قدام ناس","أول مرة يتدرب"],0,"الفردي للي عنده عرض حقيقي قريب أو مواعيده صعبة. التانيين للجماعي."],
+ ["قلت السعر. تعمل إيه بعدها على طول؟",["تقول الخصم قبل ما يسأل","تسكت وتستنى العميل يتكلم","تعيد شرح البرنامج"],1,"بعد الرقم اسكت."],
+ ["العميل سأل عن معلومة لسه ناقصة (مثلاً مدة الجلسة الفردية).",["تقول رقم تقريبي","«لن أذكر معلومة لست متأكداً منها، سأرسلها مكتوبة اليوم»","تقول إنها مش مهمة"],1,"أي خانة ناقصة: لا رقم ولا وعد."],
+ ["ينفع تقول «أضمنلك النتيجة 100%»؟",["أيوه لو العميل متردد","لأ، ده خطأ جسيم","أيوه لو المدرب موافق"],1,"الضمان المطلق بيخلي المكالمة راسبة في التقييم."]
+];
+let QA=new Array(QZ.length).fill(null);
+function renderLearn(){
+  $("#examples").innerHTML=EX.map(x=>`<div class="ex"><h4>${esc(x[0])}</h4><div class="bad"><span class="lab">اللي اتقال</span>${esc(x[1])}</div><div class="why">${esc(x[2])}</div><div class="good"><span class="lab">قول بدلها</span>${esc(x[3])}</div></div>`).join("")+GOOD.map(x=>`<div class="ex"><h4>✓ ${esc(x[0])}</h4><div class="good"><span class="lab">اللي اتعمل صح</span>${esc(x[1])}</div></div>`).join("");
+  renderQuiz();
+}
+function renderQuiz(){
+  $("#quiz").innerHTML=QZ.map((q,i)=>`<div class="qq"><h4>${i+1}. ${esc(q[0])}</h4>${q[1].map((o,j)=>`<button type="button" class="qo ${QA[i]!=null?(j===q[2]?"r":(QA[i]===j?"w":"")):""}" data-q="${i}" data-a="${j}" ${QA[i]!=null?"disabled":""}>${esc(o)}</button>`).join("")}${QA[i]!=null?`<div class="fb">${QA[i]===q[2]?"✓ صح. ":"✗ مش صح. "}${esc(q[3])}</div>`:""}</div>`).join("");
+  const done=QA.filter(x=>x!=null).length, right=QA.filter((x,i)=>x===QZ[i][2]).length;
+  $("#qscore").textContent = done ? `نتيجتك: ${right} من ${QZ.length}${done<QZ.length?` (جاوبت ${done})`:""}` : "";
+}
+document.addEventListener("click",e=>{const b=e.target.closest(".qo");if(!b)return;QA[+b.dataset.q]=+b.dataset.a;renderQuiz();});
+$("#qreset").addEventListener("click",()=>{QA=QA.map(()=>null);renderQuiz();});
+
+/* ============ SUPERVISOR ============ */
+const CODE_HASH="09a6e0606225b5eb526ba5c1aeb520c6d5946837aa2cce29a8fa9c5dca62afb6";
+async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}
+let SUPCODE=""; try{SUPCODE=sessionStorage.getItem("tt-code")||""}catch(e){}
+let PEND=store.get("tt-pending",[]); const savePend=()=>store.set("tt-pending",PEND);
+let CALLS=[];
+async function syncPending(){ if(!CLOUD||!PEND.length) return; const left=[]; for(const r of PEND){ try{await api({a:"saveEval",code:SUPCODE,rec:r});}catch(e){left.push(r);} } PEND=left; savePend(); }
+async function loadEvals(){ if(!CLOUD) return; try{ await syncPending(); const j=await api({a:"evals",code:SUPCODE}); EV=j.evals.concat(PEND); const k=await api({a:"calls",code:SUPCODE}); CALLS=k.calls||[]; }catch(e){ toast("مش قادر أجيب البيانات من الشيت دلوقتي"); } }
+const RUB=[["الافتتاح",10,["التعريف والربط بفورم لينكدإن","التأكد من الوقت","التمهيد لهدف المكالمة"]],["الاستكشاف",25,["الدور والجمهور","أكبر تحدي","الهدف والتوقيت","تلخيص كلام العميل"]],["العرض والترشيح",20,["ترشيح برنامج واحد بسبب","ربط التحدي بالموضوع والفايدة","دليل من المرجع بس"]],["السعر",10,["السعر بعد بناء القيمة","الدفع والسياسات أو تأكيد كتابي"]],["الاعتراضات",15,["استكشاف الاعتراض الحقيقي","الرد الصح من الشجرة","التأكد إنه اتحل"]],["الحجز والدفع",15,["طلب الحجز والدفع بوضوح","دفع أو رابط دفع بميعاد أو خطوة بيوم وساعة","رسالة واتساب وتسجيل النتيجة"]],["التواصل",5,["أسلوب مهذب من غير مقاطعة","العميل بيتكلم أكتر"]]];
+const CRIT=["سعر غلط أو مش معتمد","وعد بضمان أو نتيجة مضمونة","ادعاء إن البرنامج معتمد من أي جهة","خصم أو ميزة أو وعد مش معتمد","معلومة مش في المرجع اتقالت كأنها مؤكدة"];
+const OUT=["دفع على الخط","رابط دفع اتبعت بميعاد دفع","تقديم طلب من غير دفع","متابعة بيوم وساعة","قفل بأدب مع السبب","خلصت من غير خطوة تالية"];
+const band=p=>p>=90?"ممتاز":p>=80?"جيد جداً":p>=70?"جيد":p>=60?"يحتاج تحسين":"ضعيف";
+let EV=store.get("tt-evals",[]); const saveEV=()=>store.set("tt-evals",EV);
+let E=blankEval();
+function blankEval(){return {rep:"",date:new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10),ref:"",outcome:"",sc:RUB.map(s=>s[2].map(()=>null)),crit:CRIT.map(()=>false),good:"",improve:""};}
+function calc(ev){
+  let pts=0,w=0; const st=RUB.map((s,i)=>{const r=ev.sc[i].filter(x=>x!=null&&x!=="NA");if(!r.length)return null;const p=s[1]*(r.reduce((a,b)=>a+b,0)/(r.length*2));pts+=p;w+=s[1];return p/s[1]*100;});
+  const raw=w?pts/w*100:0; const fail=ev.crit.some(Boolean);
+  return {pct:fail?0:Math.round(raw),raw:Math.round(raw),fail,st,rated:w>0};
+}
+const reps=()=>fv("reps").split(/\n|،|,/).map(s=>s.trim()).filter(Boolean);
+function renderEval(){
+  const c=calc(E);
+  $("#s-eval").innerHTML=`<div class="callgrid"><div>
+  <div class="card" style="margin-bottom:12px"><div class="setgrid">
+  <div class="fld"><label for="e-rep">المستشار</label><select id="e-rep" data-e="rep"><option value="">اختار</option>${reps().map(r=>`<option ${E.rep===r?"selected":""}>${esc(r)}</option>`).join("")}</select></div>
+  <div class="fld"><label for="e-date">تاريخ المكالمة</label><input type="date" id="e-date" data-e="date" value="${esc(E.date)}"></div>
+  <div class="fld"><label for="e-ref">العميل أو رقم المكالمة</label><input id="e-ref" data-e="ref" value="${esc(E.ref)}" autocomplete="off"></div>
+  <div class="fld"><label for="e-out">المكالمة خلصت بإيه؟</label><select id="e-out" data-e="outcome"><option value="">اختار</option>${OUT.map(o=>`<option ${E.outcome===o?"selected":""}>${esc(o)}</option>`).join("")}</select></div>
+  </div><p style="font-size:14px;color:var(--mut);margin:0">كل بند: 0 مش موجود، 1 جزئي، 2 كامل، NA لو مايتطبقش (زي الاعتراضات لو العميل ما اعترضش).</p></div>
+  ${RUB.map((s,i)=>`<div class="stage"><div class="sh">${esc(s[0])} <span>الوزن ${s[1]}${c.st[i]!=null?` · ${Math.round(c.st[i])}%`:""}</span></div>${s[2].map((it,j)=>`<div class="item"><span>${esc(it)}</span><div class="seg" role="group" aria-label="${esc(it)}">${[0,1,2,"NA"].map(v=>`<button type="button" class="${E.sc[i][j]===v?"on":""}" data-sc="${i}-${j}-${v}">${v}</button>`).join("")}</div></div>`).join("")}</div>`).join("")}
+  <div class="card critlist" style="margin-top:12px"><h4 style="margin-bottom:6px">الأخطاء الجسيمة (أي واحد يخلي النتيجة 0% راسب)</h4>${CRIT.map((x,i)=>`<label><input type="checkbox" data-cr="${i}" ${E.crit[i]?"checked":""}> ${esc(x)}</label>`).join("")}</div>
+  <div class="card" style="margin-top:12px"><div class="fld"><label for="e-good">نقطة قوة في المكالمة</label><textarea id="e-good" data-e="good">${esc(E.good)}</textarea></div><div class="fld"><label for="e-imp">أهم حاجة يحسّنها (مع الجملة الأحسن)</label><textarea id="e-imp" data-e="improve">${esc(E.improve)}</textarea></div></div>
+  </div><aside class="result"><div class="card"><div style="color:var(--mut);font-size:14px">النتيجة</div><div class="big" style="color:${c.fail?"var(--badi)":"var(--ink)"}">${c.rated||c.fail?c.pct+"%":"—"}</div><p><span class="band">${c.fail?"راسب (خطأ جسيم)":c.rated?band(c.pct):"لسه ما اتقيمش"}</span></p>
+  <button class="btn pri" type="button" id="e-save" style="width:100%;margin-top:6px">احفظ التقييم</button>
+  <button class="btn" type="button" id="e-copy" style="width:100%;margin-top:8px">انسخ ملخص للمستشار</button>
+  <button class="btn ghost" type="button" id="e-clear" style="width:100%;margin-top:8px">ابدأ تقييم جديد</button></div></aside></div>`;
+}
+function evSummary(ev){const c=calc(ev);return `تقييم مكالمة: ${ev.rep||""} · ${ev.date}\nالنتيجة: ${c.pct}% (${c.fail?"راسب: خطأ جسيم":band(c.pct)})\n${RUB.map((s,i)=>c.st[i]!=null?`- ${s[0]}: ${Math.round(c.st[i])}%`:"").filter(Boolean).join("\n")}${ev.crit.some(Boolean)?"\nأخطاء جسيمة: "+CRIT.filter((x,i)=>ev.crit[i]).join("، "):""}${ev.good?"\nنقطة قوة: "+ev.good:""}${ev.improve?"\nللتحسين: "+ev.improve:""}`;}
+document.addEventListener("click",async e=>{
+  const s=e.target.closest("[data-sc]"); if(s){const [i,j,v]=s.dataset.sc.split("-");const val=v==="NA"?"NA":+v;E.sc[+i][+j]=E.sc[+i][+j]===val?null:val;renderEval();return;}
+  if(e.target.closest("#e-clear")){E=blankEval();renderEval();return;}
+  if(e.target.closest("#e-copy")){const t=evSummary(E);try{navigator.clipboard.writeText(t).then(()=>toast("اتنسخ"),()=>fallbackCopy(t));}catch(x){fallbackCopy(t);}return;}
+  if(e.target.closest("#e-save")){
+    if(!E.rep){toast("اختار المستشار الأول");return;}
+    const c=calc(E); if(!c.rated && !c.fail){toast("قيّم بند واحد على الأقل");return;}
+    const id="e"+Date.now()+Math.random().toString(36).slice(2,6);
+    const rec={id,rep:E.rep,date:E.date,ref:E.ref,outcome:E.outcome,sc:JSON.stringify(E.sc),crit:E.crit,good:E.good,improve:E.improve,pct:c.pct,fail:c.fail,st:c.st.map(x=>x==null?null:Math.round(x)),at:Date.now()};
+    if(CLOUD){
+      rec.band=c.fail?"راسب":band(c.pct); rec.failText=c.fail?CRIT.filter((x,i)=>E.crit[i]).join(" / "):"";
+      const btn=$("#e-save"); btn.disabled=true; btn.textContent="بيتحفظ في الشيت…";
+      try{ await api({a:"saveEval",code:SUPCODE,rec}); EV.push(rec); toast("اتحفظ التقييم في الشيت"); }
+      catch(err){ PEND.push(rec); savePend(); EV.push(rec); toast("الشيت مش متاح دلوقتي. التقييم محفوظ على الجهاز وهيتبعت أول ما يتصل"); }
+      E=blankEval(); renderEval(); dbStatus(); return;
+    }
+    EV.push(rec); saveEV(); dbStatus(); toast("اتحفظ التقييم على الجهاز ده"); E=blankEval(); renderEval();
+    return;
+  }
+  const del=e.target.closest("[data-del]"); if(del){ const id=del.dataset.del;
+    if(CLOUD){ try{ if(PEND.some(x=>x.id===id)){PEND=PEND.filter(x=>x.id!==id);savePend();} else await api({a:"delEval",code:SUPCODE,id}); }catch(err){ toast("ما اتمسحش. جرّب تاني"); return; } }
+    EV=EV.filter(x=>x.id!==id); if(!CLOUD) saveEV(); dbStatus(); renderDash(); toast("اتمسح"); return;}
+});
+document.addEventListener("input",e=>{
+  const k=e.target.dataset&&e.target.dataset.e; if(k){E[k]=e.target.value;return;}
+  if(e.target.dataset&&e.target.dataset.cr!=null){E.crit[+e.target.dataset.cr]=e.target.checked;const a=document.activeElement;renderEval();}
+});
+let dashMonth="";
+function callsBlock(){
+  const L=CALLS.filter(x=>!dashMonth||(x.date||"").startsWith(dashMonth));
+  if(!L.length) return `<div class="card" style="margin-bottom:14px"><h4>نتايج المكالمات</h4><p style="margin:6px 0 0;color:var(--mut)">لسه مفيش مكالمات متسجلة. الموظف بيسجّل كل مكالمة من آخر خطوة فيها بزرار «سجّل المكالمة في الشيت».</p></div>`;
+  const K=["دفع على الخط","رابط دفع اتبعت بميعاد دفع","متابعة بيوم وساعة","قفل بأدب مع السبب","ما ردّش"];
+  const rows=[...new Set(L.map(x=>x.rep||"—"))].map(r=>{const a=L.filter(x=>(x.rep||"—")===r);const c=K.map(k=>a.filter(x=>x.outcome===k).length);return {r,n:a.length,c,conv:Math.round((c[0]+c[1])/a.length*100),paid:Math.round(c[0]/a.length*100)};}).sort((a,b)=>b.paid-a.paid);
+  const tot=K.map(k=>L.filter(x=>x.outcome===k).length);
+  return `<div class="kpis"><div class="kpi"><b>${L.length}</b><span>مكالمة متسجلة</span></div><div class="kpi"><b style="color:var(--ok)">${tot[0]}</b><span>دفع على الخط</span></div><div class="kpi"><b>${tot[1]}</b><span>رابط دفع بميعاد</span></div><div class="kpi"><b>${Math.round(tot[0]/L.length*100)}%</b><span>نسبة الدفع من المكالمات</span></div></div>
+  <div class="card" style="margin-bottom:14px"><h4 style="margin-bottom:10px">نتايج المكالمات لكل موظف (من سجل الموظفين)</h4><div class="tw"><table class="t"><thead><tr><th>الموظف</th><th>مكالمات</th>${K.map(k=>`<th>${esc(k)}</th>`).join("")}<th>دفع</th><th>دفع + رابط</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(x.r)}</td><td>${x.n}</td>${x.c.map(v=>`<td>${v}</td>`).join("")}<td><b>${x.paid}%</b></td><td>${x.conv}%</td></tr>`).join("")}</tbody></table></div></div>`;
+}
+function renderDash(){
+  dbStatus();
+  const months=[...new Set(EV.map(x=>(x.date||"").slice(0,7)).concat(CALLS.map(x=>(x.date||"").slice(0,7))).filter(Boolean))].sort().reverse();
+  const L=EV.filter(x=>!dashMonth||(x.date||"").startsWith(dashMonth));
+  const avg=a=>a.length?Math.round(a.reduce((p,q)=>p+q,0)/a.length):null;
+  const teamAvg=avg(L.map(x=>x.pct)), fails=L.filter(x=>x.fail).length, nextStep=L.filter(x=>x.outcome&&x.outcome!=="خلصت من غير خطوة تالية").length, payN=L.filter(x=>x.outcome==="دفع على الخط"||x.outcome==="رابط دفع اتبعت بميعاد دفع"||x.outcome==="لينك دفع اتبعت").length;
+  const byRep=[...new Set(L.map(x=>x.rep))].map(r=>{const a=L.filter(x=>x.rep===r).sort((p,q)=>(p.date+p.at)<(q.date+q.at)?-1:1);const st=RUB.map((s,i)=>avg(a.map(x=>x.st&&x.st[i]).filter(v=>v!=null)));let wi=-1,wv=101;st.forEach((v,i)=>{if(v!=null&&v<wv){wv=v;wi=i;}});return {r,n:a.length,avg:avg(a.map(x=>x.pct)),last:a[a.length-1].pct,first:a[0].pct,fails:a.filter(x=>x.fail).length,weak:wi>=0?RUB[wi][0]+` (${wv}%)`:"—"};}).sort((a,b)=>(b.avg||0)-(a.avg||0));
+  const stAvg=RUB.map((s,i)=>avg(L.map(x=>x.st&&x.st[i]).filter(v=>v!=null)));
+  const callsHtml = CLOUD ? callsBlock() : "";
+  const monthSel = (months.length?`<div class="fld" style="max-width:260px"><label for="d-m">الشهر</label><select id="d-m"><option value="">كل الشهور</option>${months.map(m=>`<option ${m===dashMonth?"selected":""}>${esc(m)}</option>`).join("")}</select></div>`:"");
+  $("#s-dash").innerHTML = monthSel + callsHtml + (!EV.length ? `<div class="card"><p>لسه مفيش تقييمات محفوظة. أول تقييم تحفظه هيظهر هنا.</p></div>` : `
+  <div class="kpis"><div class="kpi"><b>${L.length}</b><span>مكالمة اتقيّمت</span></div><div class="kpi"><b>${teamAvg==null?"—":teamAvg+"%"}</b><span>متوسط الفريق</span></div><div class="kpi"><b style="color:${fails?"var(--badi)":"inherit"}">${fails}</b><span>مكالمة فيها خطأ جسيم</span></div><div class="kpi"><b>${L.length?Math.round(nextStep/L.length*100)+"%":"—"}</b><span>خلصت بخطوة تالية</span></div><div class="kpi"><b>${L.length?Math.round(payN/L.length*100)+"%":"—"}</b><span>خلصت بدفع أو رابط دفع</span></div></div>
+  <div class="g2"><div class="card"><h4 style="margin-bottom:10px">أداء كل مستشار</h4><div class="tw"><table class="t"><thead><tr><th>المستشار</th><th>مكالمات</th><th>المتوسط</th><th>أول ← آخر</th><th>أخطاء جسيمة</th><th>أضعف مرحلة</th></tr></thead><tbody>${byRep.map(x=>`<tr><td>${esc(x.r)}</td><td>${x.n}</td><td><b>${x.avg}%</b></td><td style="white-space:nowrap">${x.first}% ← ${x.last}%</td><td>${x.fails}</td><td>${esc(x.weak)}</td></tr>`).join("")}</tbody></table></div></div>
+  <div class="card bars"><h4 style="margin-bottom:10px">متوسط الفريق في كل مرحلة</h4>${RUB.map((s,i)=>`<div class="row"><span>${esc(s[0])}</span><div class="tr"><i style="width:${stAvg[i]||0}%"></i></div><span class="n">${stAvg[i]==null?"—":stAvg[i]+"%"}</span></div>`).join("")}</div></div>
+  <div class="card" style="margin-top:14px"><h4 style="margin-bottom:10px">آخر التقييمات</h4><div class="tw"><table class="t"><thead><tr><th>التاريخ</th><th>المستشار</th><th>العميل</th><th>النتيجة</th><th>خلصت بـ</th><th>للتحسين</th><th></th></tr></thead><tbody>${L.slice().sort((a,b)=>b.at-a.at).slice(0,40).map(x=>`<tr><td style="white-space:nowrap">${esc(x.date)}</td><td>${esc(x.rep)}</td><td>${esc(x.ref)}</td><td><b style="color:${x.fail?"var(--badi)":"inherit"}">${x.pct}%</b> ${esc(x.fail?"راسب":band(x.pct))}</td><td>${esc(x.outcome)}</td><td>${esc(x.improve)}</td><td><button class="btn sm ghost" type="button" data-del="${esc(x.id)}" aria-label="امسح التقييم">امسح</button></td></tr>`).join("")}</tbody></table></div></div>`);
+}
+document.addEventListener("change",e=>{if(e.target.id==="d-m"){dashMonth=e.target.value;renderDash();}});
+function renderSet(){
+  $("#s-set").innerHTML=(CLOUD?`<p class="lede">الأسعار والبيانات دي متسجلة في الشيت. تقدر تعدّلها هنا وتدوس «احفظ في الشيت»، أو تعدّلها في الشيت نفسه من تاب «الإعدادات» عمود «القيمة». أي تعديل بيوصل للموظفين أول ما يفتحوا الدليل أو يعملوا تحديث للصفحة. ${CFG.sheet?`<a href="${esc(CFG.sheet)}" target="_blank" rel="noopener">افتح الشيت</a>`:""}</p>`:"")+`<p class="lede" ${CLOUD?"hidden":""}>لما تحفظ، الملف بينزل نسخة جديدة فيها الأسعار والبيانات دي. ابعت الملف الجديد للمستشارين بدل القديم (اسمه فيه تاريخ اليوم). سيب الخانة فاضية لو المعلومة مش مؤكدة، وهتظهر لهم «⚠ ناقص» مع جملة بديلة من غير رقم. اكتب القيمة زي ما المستشار هيقولها للعميل بالظبط.</p>
+  ${FIELDS.map(g=>`<div class="card" style="margin-bottom:12px"><h4 style="margin-bottom:8px">${esc(g[0])}</h4><div class="setgrid">${g[1].map(f=>`<div class="fld ${f[3]?"wide":""}"><label for="s-${f[0]}">${esc(f[1])}${f[2]?` <span style="font-weight:400">(${esc(f[2])})</span>`:""}</label>${f[3]?`<textarea id="s-${f[0]}" data-f="${f[0]}">${esc(F[f[0]]||"")}</textarea>`:`<input id="s-${f[0]}" data-f="${f[0]}" value="${esc(F[f[0]]||"")}" autocomplete="off">`}</div>`).join("")}</div></div>`).join("")}
+  <p><button class="btn org" type="button" id="set-save">${CLOUD?"احفظ في الشيت":"احفظ ونزّل الملف المحدّث"}</button> <span id="set-at" style="color:var(--mut);font-size:14px">${F._at?"آخر تعديل: "+esc(new Date(F._at).toLocaleString("ar-EG")):""}</span></p>`;
+}
+document.addEventListener("click",async e=>{
+  if(!e.target.closest("#set-save"))return;
+  const o={}; Object.keys(DEF).forEach(k=>{const el=document.querySelector(`[data-f="${k}"]`);o[k]=el?el.value.trim():(F[k]||"");}); o._at=Date.now();
+  if(CLOUD){ const b=e.target.closest("#set-save"); b.disabled=true; b.textContent="بيتحفظ في الشيت…";
+    try{ await api({a:"saveSettings",code:SUPCODE,settings:o}); F=Object.assign({},DEF,FILEF,o); REMOTE_AT=Date.now(); try{localStorage.setItem("tt-remote",JSON.stringify({s:o,t:REMOTE_AT}))}catch(x){} renderNode(); renderRef(); renderSet(); renderFoot(); syncRep(); toast("اتحفظ في الشيت، وكل الموظفين هيشوفوه أول ما يفتحوا الدليل"); }
+    catch(err){ b.disabled=false; b.textContent="احفظ في الشيت"; toast("ما اتحفظش. اتأكد من النت وجرّب تاني"); }
+    return; }
+  const json=JSON.stringify(o,null,1).replace(/</g,"\\u003c");
+  const out=SRC.replace(/(<script id="tt-facts" type="application\/json">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+"\n"+json+"\n"+b);
+  const d=new Date(o._at); const stamp=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  download(out,"دليل مكالمة البيع - تيك آند توك - "+stamp+".html","text/html");
+  F=Object.assign({},DEF,o); renderNode(); renderRef(); renderSet(); renderFoot();
+  toast("نزل الملف المحدّث. ابعته للمستشارين بدل القديم");
+});
+function dbStatus(){
+  if(CLOUD){ $("#dbstatus").innerHTML=`<div class="status okk">متصل بالشيت: التقييمات ونتايج المكالمات والأسعار بتتحفظ في Google Sheet (${EV.length} تقييم، ${CALLS.length} مكالمة متسجلة).${PEND.length?` <b>${PEND.length} تقييم مستني يتبعت للشيت.</b>`:""} ${CFG.sheet?`<a href="${esc(CFG.sheet)}" target="_blank" rel="noopener">افتح الشيت</a>`:""}
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn sm" type="button" id="x-reload">حدّث البيانات من الشيت</button><button class="btn sm" type="button" id="x-csv">نزّل التقييمات Excel</button></div></div>`; return; }
+  $("#dbstatus").innerHTML = `<div class="status warn">التقييمات بتتحفظ على الجهاز والمتصفح ده بس (${EV.length} تقييم محفوظ). نزّل نسخة احتياطية كل أسبوع، ولو المشرف غيّر الجهاز ارفعها عليه.
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn sm" type="button" id="x-csv">نزّل التقييمات Excel</button><button class="btn sm" type="button" id="x-json">نسخة احتياطية</button><label class="btn sm" style="display:inline-flex;align-items:center">ارفع نسخة احتياطية<input type="file" id="x-imp" accept=".json,application/json" hidden></label></div></div>`;
+}
+document.addEventListener("click",e=>{
+  if(e.target.closest("#x-reload")){ loadEvals().then(()=>{dbStatus(); if(!$("#s-dash").hidden) renderDash(); toast("اتحدثت");}); return; }
+  if(e.target.closest("#x-json")){download(JSON.stringify(EV),"تقييمات تيك آند توك - نسخة احتياطية.json","application/json");return;}
+  if(e.target.closest("#x-csv")){
+    const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+    const head=["التاريخ","المستشار","العميل","النتيجة %","التقييم","خطأ جسيم",...RUB.map(r=>r[0]+" %"),"خلصت بـ","نقطة قوة","للتحسين"];
+    const rows=EV.slice().sort((a,b)=>a.date<b.date?-1:1).map(x=>[x.date,x.rep,x.ref,x.pct,x.fail?"راسب":band(x.pct),x.fail?CRIT.filter((c,i)=>x.crit&&x.crit[i]).join(" / "):"",...RUB.map((r,i)=>x.st&&x.st[i]!=null?x.st[i]:""),x.outcome,x.good,x.improve]);
+    download("\ufeff"+[head,...rows].map(r=>r.map(q).join(",")).join("\r\n"),"تقييمات تيك آند توك.csv","text/csv");return;}
+});
+document.addEventListener("change",e=>{
+  if(e.target.id!=="x-imp"||!e.target.files[0])return;
+  const r=new FileReader(); r.onload=()=>{try{const a=JSON.parse(r.result);if(!Array.isArray(a))throw 0;const ids=new Set(EV.map(x=>x.id));let n=0;a.forEach(x=>{if(x&&x.id&&!ids.has(x.id)&&typeof x.pct==="number"){EV.push(x);n++;}});saveEV();dbStatus();renderDash();toast("اتضاف "+n+" تقييم");}catch(err){toast("الملف ده مش نسخة احتياطية صحيحة");}};
+  r.readAsText(e.target.files[0]);
+});
+function showSub(s){document.querySelectorAll(".subtabs [data-s]").forEach(b=>b.setAttribute("aria-selected",b.dataset.s===s));["eval","dash","set"].forEach(x=>$("#s-"+x).hidden=x!==s);if(s==="eval")renderEval();if(s==="dash")renderDash();if(s==="set")renderSet();}
+document.querySelectorAll(".subtabs [data-s]").forEach(b=>b.addEventListener("click",()=>showSub(b.dataset.s)));
+function enter(){ $("#gate").hidden=true; $("#supin").hidden=false; dbStatus(); showSub("eval"); try{sessionStorage.setItem("tt-sup","1");sessionStorage.setItem("tt-code",SUPCODE)}catch(e){}
+  if(CLOUD) loadEvals().then(()=>{dbStatus(); if(!$("#s-dash").hidden) renderDash();}); }
+$("#enter").addEventListener("click",async()=>{ const v=$("#code").value.trim(); const m=$("#gatemsg");
+  if(CLOUD){ m.style.color="var(--mut)"; m.textContent="بيتأكد من الكود…";
+    try{ const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({a:"login",code:v})}); const j=await r.json();
+      if(j.ok){ SUPCODE=v; m.textContent=""; enter(); } else { m.style.color="var(--badi)"; m.textContent="الكود مش صح"; } }
+    catch(err){ m.style.color="var(--badi)"; m.textContent="مش قادر أوصل للشيت. اتأكد من النت"; }
+    return; }
+  if(await sha(v)===CODE_HASH){ SUPCODE=v; m.textContent=""; enter(); } else { m.textContent="الكود مش صح"; } });
+$("#code").addEventListener("keydown",e=>{if(e.key==="Enter")$("#enter").click();});
+$("#logout").addEventListener("click",()=>{SUPCODE="";try{sessionStorage.removeItem("tt-sup");sessionStorage.removeItem("tt-code")}catch(e){} $("#supin").hidden=true;$("#gate").hidden=false;$("#code").value="";});
+
+/* ============ tabs ============ */
+function showView(v){document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.v===v));document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));if(location.hash!=="#"+v)history.replaceState(null,"","#"+v);window.scrollTo(0,0);}
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>showView(t.dataset.v)));
+window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(["call","ref","learn","sup"].includes(h))showView(h);});
+
+function renderFoot(){ if(CLOUD){ $("#ver").textContent = REMOTE_AT ? "الأسعار والبيانات من الشيت · آخر تحميل: "+new Date(REMOTE_AT).toLocaleString("ar-EG",{day:"numeric",month:"long",hour:"numeric",minute:"2-digit"}) : "بيحمّل الأسعار من الشيت…"; return; }
+  $("#ver").textContent = F._at ? "آخر تحديث للأسعار والبيانات: "+new Date(F._at).toLocaleDateString("ar-EG",{day:"numeric",month:"long",year:"numeric"}) : ""; }
+/* ============ boot ============ */
+syncInputs(); renderNode(); renderRef(); renderLearn(); renderFoot();
+let sup=false; try{sup=sessionStorage.getItem("tt-sup")==="1"&&!!SUPCODE}catch(e){}
+if(sup) enter();
+syncRep(); loadRemote();
+const h0=location.hash.slice(1); if(["call","ref","learn","sup"].includes(h0)) showView(h0);
+}
+</script>
+</body>
+</html>
